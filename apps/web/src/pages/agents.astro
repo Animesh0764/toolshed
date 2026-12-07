@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { meta, SITE_NAME } from "../lib/data";
+
+const agentTools = meta.filter((m) => m.runtime !== "browser");
+---
+<Base title={`MCP server & CLI for AI agents | ${SITE_NAME}`} description="Give Claude Code, Cursor, Codex or Windsurf deterministic developer tools over MCP: JWT verification, cron schedules, JSON formatting. One install command.">
+  <div class="mx-auto max-w-[860px] px-4 pt-10">
+    <h1 class="text-[26px] font-semibold tracking-tight">Use Toolshed from your AI agent</h1>
+    <p class="mt-3 text-[14.5px] leading-relaxed text-dim">
+      Every tool on this site is also an MCP tool and a CLI command, built from the same definition and tested against the same examples.
+      Agents get exact answers about tokens, schedules and signatures instead of guessing. Everything runs locally on your machine, and there is no telemetry.
+    </p>
+
+    <h2 class="mt-10 text-[17px] font-semibold">Install</h2>
+    <div class="mt-4 flex flex-col gap-5 text-[13px]">
+      <div class="flex flex-col gap-1.5"><span class="text-dim">Claude Code</span><pre class="code-block">claude mcp add toolshed -- npx -y toolshed-mcp</pre></div>
+      <div class="flex flex-col gap-1.5"><span class="text-dim">Cursor, Windsurf and other clients (mcp.json)</span><pre class="code-block">{`{
+  "mcpServers": {
+    "toolshed": { "command": "npx", "args": ["-y", "toolshed-mcp"] }
+  }
+}`}</pre></div>
+      <div class="flex flex-col gap-1.5"><span class="text-dim">Codex (~/.codex/config.toml)</span><pre class="code-block">{`[mcp_servers.toolshed]
+command = "npx"
+args = ["-y", "toolshed-mcp"]`}</pre></div>
+    </div>
+
+    <h2 class="mt-10 text-[17px] font-semibold">How it works</h2>
+    <div class="prose-ts mt-3">
+      <p>To keep your agent's context small, the server registers only three tools by default:</p>
+      <ul>
+        <li><code>search_tools(query, category?)</code> finds a tool by intent, for example "verify jwt".</li>
+        <li><code>describe_tool(id)</code> returns the input and output JSON Schema and examples.</li>
+        <li><code>run_tool(id, input)</code> runs it and returns structured output, plus a text summary for clients that don't read structured content.</li>
+      </ul>
+      <p>To register specific tools directly, with their own names and schemas, use <code>--expose jwt-decoder,cron-explainer</code> or <code>--category security</code>. Tools that make network requests are off unless you pass <code>--allow-network</code>.</p>
+    </div>
+
+    <h2 class="mt-10 text-[17px] font-semibold">CLI</h2>
+    <pre class="code-block mt-3">{`npx toolshed-cli list
+npx toolshed-cli jwt "$TOKEN" --key "$JWT_SECRET"     # exit code 1 if invalid
+cat payload.json | npx toolshed-cli json - --sort-keys --raw
+npx toolshed-cli cron "0 9 * * 1-5" --schedule-timezone Asia/Kolkata --json`}</pre>
+    <p class="mt-3 text-[13.5px] text-dim">Exit codes: 0 ok · 1 a validation answer of <code class="font-mono text-fg">valid: false</code> · 2 bad input · 3 tool error · 4 network error.</p>
+
+    <h2 class="mt-10 text-[17px] font-semibold">Available tools ({agentTools.length})</h2>
+    <ul class="mt-3 flex flex-col divide-y divide-line border-y border-line text-[13px]">
+      {agentTools.map((t) => (
+        <li class="flex gap-4 py-2"><code class="w-[200px] shrink-0 font-mono text-fg">{t.id}</code><span class="text-dim">{t.short}</span></li>
+      ))}
+    </ul>
+    <p class="mt-4 text-[13px] text-dim">Machine-readable index: <a class="link" href="/llms.txt">/llms.txt</a> · <a class="link" href="/llms-full.txt">/llms-full.txt</a></p>
+  </div>
+</Base>

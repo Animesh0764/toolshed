@@ -1,0 +1,123 @@
+---
+import { categoryName } from "@toolshed/core";
+import { ToolWorkspace } from "@toolshed/ui";
+import Base from "../../layouts/Base.astro";
+import { md, meta, SITE_NAME, shippedRelated, toolPageData, workspaceTool } from "../../lib/data";
+
+export function getStaticPaths() {
+  return meta.map((m) => ({ params: { slug: m.id }, props: { m } }));
+}
+
+const { m } = Astro.props;
+const { fields, initialResult } = await toolPageData(m.id);
+const related = shippedRelated(m);
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const url = `${site}/tools/${m.id}/`;
+const cliName = m.aliases[0] ?? m.id;
+// The full <title> must stay ≤ 60 chars; drop the site suffix when it would not fit.
+const withSuffix = `${m.seo.title} | ${SITE_NAME}`;
+const pageTitle = withSuffix.length <= 60 ? withSuffix : m.seo.title;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: m.name,
+    description: m.seo.description,
+    url,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: m.seo.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: categoryName(m.category), item: `${site}/${m.category}/` },
+      { "@type": "ListItem", position: 3, name: m.name, item: url },
+    ],
+  },
+];
+---
+<Base title={pageTitle} description={m.seo.description} jsonLd={jsonLd} ogImage={`/og/${m.id}.png`}>
+  <div class="mx-auto max-w-[1240px] px-4">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint">
+      <a href="/" class="hover:text-fg">Tools</a>
+      <span class="mx-1.5">/</span>
+      <a href={`/${m.category}/`} class="hover:text-fg">{categoryName(m.category)}</a>
+    </nav>
+    <div class="flex flex-wrap items-end justify-between gap-3 pb-4 pt-2">
+      <div class="flex flex-col gap-1.5">
+        <h1 class="text-[22px] font-semibold tracking-tight">{m.seo.h1 ?? m.name}</h1>
+        <p class="max-w-[80ch] text-[14px] text-dim">{m.seo.intro}</p>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-[12px] text-faint">
+        {m.status === "beta" && <span class="rounded border border-warn/30 px-1.5 text-warn">beta</span>}
+        <span title="Also available in the CLI">$ toolshed {cliName}</span>
+      </div>
+    </div>
+
+    <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} />
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose-ts" set:html={md(m.seo.body)} />
+
+      <aside class="flex flex-col gap-8 text-[13px]">
+        {related.length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Related tools</h2>
+            <ul class="flex flex-col">
+              {related.map((r) => (
+                <li>
+                  <a href={`/tools/${r.id}/`} class="group flex flex-col rounded-md px-2 py-1.5 -mx-2 hover:bg-elev">
+                    <span class="text-fg">{r.name}</span>
+                    <span class="text-[12px] text-dim">{r.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {m.references.length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">References</h2>
+            <ul class="flex flex-col gap-1.5">
+              {m.references.map((r) => (
+                <li><a class="link" href={r.url} rel="noopener">{r.label}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">In your terminal</h2>
+          <pre class="code-block">npx toolshed-cli {cliName} --help</pre>
+          <p class="mt-2 text-dim">Or let your agent call it over <a class="link" href="/agents/">MCP</a>.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="mt-14 max-w-[72ch]" aria-labelledby="faq">
+      <h2 id="faq" class="mb-4 text-[17px] font-semibold">FAQ</h2>
+      <div class="flex flex-col divide-y divide-line border-y border-line">
+        {m.seo.faq.map((f) => (
+          <details class="group py-3">
+            <summary class="cursor-pointer list-none text-[14px] text-fg marker:hidden">
+              <span class="mr-2 inline-block text-faint transition-transform duration-150 group-open:rotate-90">›</span>{f.q}
+            </summary>
+            <p class="mt-2 pl-5 text-[14px] leading-relaxed text-dim">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

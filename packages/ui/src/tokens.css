@@ -1,0 +1,48 @@
+/* Design tokens. Dark is the default; light via [data-theme="light"]. Never hard-code colors in components. */
+:root {
+  --bg: #0b0c0e;
+  --bg-elev: #121316;
+  --bg-hover: #191a1e;
+  --bg-input: #0e0f12;
+  --border: #23252b;
+  --border-strong: #31343c;
+  --text: #e8e9ec;
+  --text-dim: #8b8f99;
+  --text-faint: #5d616b;
+  --accent: #7c9cff;
+  --accent-dim: #7c9cff26;
+  --ok: #3ecf8e;
+  --ok-dim: #3ecf8e1f;
+  --warn: #f5b84a;
+  --warn-dim: #f5b84a1f;
+  --err: #ff6b6b;
+  --err-dim: #ff6b6b1f;
+  --focus: #7c9cff;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 6px;
+  --radius-lg: 8px;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-elev: #f7f7f8;
+  --bg-hover: #efeff1;
+  --bg-input: #ffffff;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text: #18181b;
+  --text-dim: #5f6068;
+  --text-faint: #8e8f97;
+  --accent: #3b5bdb;
+  --accent-dim: #3b5bdb1a;
+  --ok: #1a8f5a;
+  --ok-dim: #1a8f5a1a;
+  --warn: #a86400;
+  --warn-dim: #a864001a;
+  --err: #d0333a;
+  --err-dim: #d0333a14;
+  --focus: #3b5bdb;
+  color-scheme: light;
+}

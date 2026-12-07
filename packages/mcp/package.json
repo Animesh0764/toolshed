@@ -1,0 +1,28 @@
+{
+  "name": "toolshed-mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing Toolshed's deterministic developer tools (JWT, cron, JSON\u2026) to Claude Code, Cursor and other agents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "toolshed-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@toolshed/core": "workspace:*",
+    "tsup": "^9.0.0",
+    "zod": "^4.6.7"
+  }
+}

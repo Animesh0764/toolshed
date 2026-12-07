@@ -1,0 +1,56 @@
+---
+import chmod from "../../content/chmod.json";
+import Base from "../../layouts/Base.astro";
+import { pageTitle, SITE_NAME } from "../../lib/data";
+
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const modes = chmod as { mode: string; title: string }[];
+const groups = [
+  { name: "Common modes", items: modes.filter((m) => m.mode.length === 3) },
+  { name: "With setuid, setgid or sticky bit", items: modes.filter((m) => m.mode.length === 4) },
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "chmod modes", item: `${site}/chmod/` },
+    ],
+  },
+];
+---
+<Base
+  title={pageTitle("chmod Modes — 755, 644, 600 and more explained")}
+  description={`${modes.length} chmod modes explained: who can read, write and execute, what each means for files and directories, and when to use it.`}
+  jsonLd={jsonLd}
+  ogImage="/og/chmod-calculator.png"
+>
+  <div class="mx-auto max-w-[1240px] px-4 pb-16">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint"><a href="/" class="hover:text-fg">Tools</a></nav>
+    <div class="flex flex-col gap-1.5 pb-8 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">chmod modes</h1>
+      <p class="max-w-[80ch] text-[14px] text-dim">
+        What each common Unix permission mode allows, for files and for directories, and where it's used. Work out any other mode with the{" "}
+        <a class="link" href="/tools/chmod-calculator/">chmod calculator</a>.
+      </p>
+    </div>
+    <div class="grid gap-10 md:grid-cols-2">
+      {groups.map((g) => (
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">{g.name}</h2>
+          <ul class="flex flex-col">
+            {g.items.map((m) => (
+              <li>
+                <a href={`/chmod/${m.mode}/`} class="-mx-2 flex gap-3 rounded-md px-2 py-1 hover:bg-elev">
+                  <span class="w-10 font-mono text-[13px] text-dim">{m.mode}</span>
+                  <span class="text-[13.5px] text-fg">{m.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

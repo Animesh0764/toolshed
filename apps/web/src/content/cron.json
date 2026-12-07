@@ -1,0 +1,842 @@
+[
+  {
+    "slug": "every-minute",
+    "expression": "* * * * *",
+    "title": "Every minute",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-2-minutes",
+    "expression": "*/2 * * * *",
+    "title": "Every 2 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-3-minutes",
+    "expression": "*/3 * * * *",
+    "title": "Every 3 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-4-minutes",
+    "expression": "*/4 * * * *",
+    "title": "Every 4 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-5-minutes",
+    "expression": "*/5 * * * *",
+    "title": "Every 5 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-6-minutes",
+    "expression": "*/6 * * * *",
+    "title": "Every 6 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-7-minutes",
+    "expression": "*/7 * * * *",
+    "title": "Every 7 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-10-minutes",
+    "expression": "*/10 * * * *",
+    "title": "Every 10 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-12-minutes",
+    "expression": "*/12 * * * *",
+    "title": "Every 12 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-15-minutes",
+    "expression": "*/15 * * * *",
+    "title": "Every 15 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-20-minutes",
+    "expression": "*/20 * * * *",
+    "title": "Every 20 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-30-minutes",
+    "expression": "*/30 * * * *",
+    "title": "Every 30 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-45-minutes",
+    "expression": "*/45 * * * *",
+    "title": "Every 45 minutes",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-5-minutes-business-hours",
+    "expression": "*/5 9-17 * * 1-5",
+    "title": "Every 5 minutes during business hours (Mon\u2013Fri, 9\u20135)",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-15-minutes-business-hours",
+    "expression": "*/15 9-17 * * 1-5",
+    "title": "Every 15 minutes during business hours (Mon\u2013Fri, 9\u20135)",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-10-minutes-on-weekdays",
+    "expression": "*/10 * * * 1-5",
+    "title": "Every 10 minutes on weekdays",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-30-minutes-between-9am-and-5pm",
+    "expression": "*/30 9-16 * * *",
+    "title": "Every 30 minutes between 9 AM and 5 PM",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-minute-during-one-hour",
+    "expression": "* 13 * * *",
+    "title": "Every minute from 1:00 to 1:59 PM",
+    "family": "minutes"
+  },
+  {
+    "slug": "at-minutes-0-and-30",
+    "expression": "0,30 * * * *",
+    "title": "Twice an hour, on the hour and half past",
+    "family": "minutes"
+  },
+  {
+    "slug": "every-hour",
+    "expression": "0 * * * *",
+    "title": "Every hour, on the hour",
+    "family": "hours"
+  },
+  {
+    "slug": "every-hour-at-30-minutes-past",
+    "expression": "30 * * * *",
+    "title": "Every hour at half past",
+    "family": "hours"
+  },
+  {
+    "slug": "every-2-hours",
+    "expression": "0 */2 * * *",
+    "title": "Every 2 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-3-hours",
+    "expression": "0 */3 * * *",
+    "title": "Every 3 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-4-hours",
+    "expression": "0 */4 * * *",
+    "title": "Every 4 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-5-hours",
+    "expression": "0 */5 * * *",
+    "title": "Every 5 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-6-hours",
+    "expression": "0 */6 * * *",
+    "title": "Every 6 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-8-hours",
+    "expression": "0 */8 * * *",
+    "title": "Every 8 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-12-hours",
+    "expression": "0 */12 * * *",
+    "title": "Every 12 hours",
+    "family": "hours"
+  },
+  {
+    "slug": "every-hour-on-weekdays",
+    "expression": "0 * * * 1-5",
+    "title": "Every hour on weekdays",
+    "family": "hours"
+  },
+  {
+    "slug": "every-hour-during-business-hours",
+    "expression": "0 9-17 * * 1-5",
+    "title": "Every hour during business hours (Mon\u2013Fri, 9\u20135)",
+    "family": "hours"
+  },
+  {
+    "slug": "every-hour-between-8am-and-8pm",
+    "expression": "0 8-20 * * *",
+    "title": "Every hour from 8 AM to 8 PM",
+    "family": "hours"
+  },
+  {
+    "slug": "every-2-hours-during-the-day",
+    "expression": "0 8-20/2 * * *",
+    "title": "Every 2 hours from 8 AM to 8 PM",
+    "family": "hours"
+  },
+  {
+    "slug": "every-hour-at-night",
+    "expression": "0 0-6 * * *",
+    "title": "Every hour from midnight to 6 AM",
+    "family": "hours"
+  },
+  {
+    "slug": "every-day-at-midnight",
+    "expression": "0 0 * * *",
+    "title": "Every day at midnight",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-12-30am",
+    "expression": "30 0 * * *",
+    "title": "Every day at 12:30 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-1am",
+    "expression": "0 1 * * *",
+    "title": "Every day at 1:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-2am",
+    "expression": "0 2 * * *",
+    "title": "Every day at 2:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-3am",
+    "expression": "0 3 * * *",
+    "title": "Every day at 3:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-4am",
+    "expression": "0 4 * * *",
+    "title": "Every day at 4:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-5am",
+    "expression": "0 5 * * *",
+    "title": "Every day at 5:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-6am",
+    "expression": "0 6 * * *",
+    "title": "Every day at 6:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-7am",
+    "expression": "0 7 * * *",
+    "title": "Every day at 7:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-8am",
+    "expression": "0 8 * * *",
+    "title": "Every day at 8:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-9am",
+    "expression": "0 9 * * *",
+    "title": "Every day at 9:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-9-30am",
+    "expression": "30 9 * * *",
+    "title": "Every day at 9:30 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-10am",
+    "expression": "0 10 * * *",
+    "title": "Every day at 10:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-11am",
+    "expression": "0 11 * * *",
+    "title": "Every day at 11:00 AM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-noon",
+    "expression": "0 12 * * *",
+    "title": "Every day at noon",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-1pm",
+    "expression": "0 13 * * *",
+    "title": "Every day at 1:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-2pm",
+    "expression": "0 14 * * *",
+    "title": "Every day at 2:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-3pm",
+    "expression": "0 15 * * *",
+    "title": "Every day at 3:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-4pm",
+    "expression": "0 16 * * *",
+    "title": "Every day at 4:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-5pm",
+    "expression": "0 17 * * *",
+    "title": "Every day at 5:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-6pm",
+    "expression": "0 18 * * *",
+    "title": "Every day at 6:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-7pm",
+    "expression": "0 19 * * *",
+    "title": "Every day at 7:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-8pm",
+    "expression": "0 20 * * *",
+    "title": "Every day at 8:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-9pm",
+    "expression": "0 21 * * *",
+    "title": "Every day at 9:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-10pm",
+    "expression": "0 22 * * *",
+    "title": "Every day at 10:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-11pm",
+    "expression": "0 23 * * *",
+    "title": "Every day at 11:00 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "every-day-at-11-59pm",
+    "expression": "59 23 * * *",
+    "title": "Every day at 11:59 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "twice-a-day",
+    "expression": "0 0,12 * * *",
+    "title": "Twice a day (midnight and noon)",
+    "family": "daily"
+  },
+  {
+    "slug": "twice-a-day-9am-and-5pm",
+    "expression": "0 9,17 * * *",
+    "title": "Twice a day at 9 AM and 5 PM",
+    "family": "daily"
+  },
+  {
+    "slug": "three-times-a-day",
+    "expression": "0 8,14,20 * * *",
+    "title": "Three times a day (8 AM, 2 PM, 8 PM)",
+    "family": "daily"
+  },
+  {
+    "slug": "four-times-a-day",
+    "expression": "0 0,6,12,18 * * *",
+    "title": "Four times a day, every 6 hours",
+    "family": "daily"
+  },
+  {
+    "slug": "every-2-days",
+    "expression": "0 0 */2 * *",
+    "title": "Every 2 days at midnight",
+    "family": "daily"
+  },
+  {
+    "slug": "every-3-days",
+    "expression": "0 0 */3 * *",
+    "title": "Every 3 days at midnight",
+    "family": "daily"
+  },
+  {
+    "slug": "every-weekday-at-midnight",
+    "expression": "0 0 * * 1-5",
+    "title": "Every weekday at midnight",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-6am",
+    "expression": "0 6 * * 1-5",
+    "title": "Every weekday at 6:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-7am",
+    "expression": "0 7 * * 1-5",
+    "title": "Every weekday at 7:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-8am",
+    "expression": "0 8 * * 1-5",
+    "title": "Every weekday at 8:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-8-30am",
+    "expression": "30 8 * * 1-5",
+    "title": "Every weekday at 8:30 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-9am",
+    "expression": "0 9 * * 1-5",
+    "title": "Every weekday at 9:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-9-30am",
+    "expression": "30 9 * * 1-5",
+    "title": "Every weekday at 9:30 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-10am",
+    "expression": "0 10 * * 1-5",
+    "title": "Every weekday at 10:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-noon",
+    "expression": "0 12 * * 1-5",
+    "title": "Every weekday at noon",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-5pm",
+    "expression": "0 17 * * 1-5",
+    "title": "Every weekday at 5:00 PM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-6pm",
+    "expression": "0 18 * * 1-5",
+    "title": "Every weekday at 6:00 PM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekday-at-11pm",
+    "expression": "0 23 * * 1-5",
+    "title": "Every weekday at 11:00 PM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekend-at-midnight",
+    "expression": "0 0 * * 0,6",
+    "title": "Every Saturday and Sunday at midnight",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekend-at-9am",
+    "expression": "0 9 * * 0,6",
+    "title": "Every Saturday and Sunday at 9:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekend-at-10am",
+    "expression": "0 10 * * 0,6",
+    "title": "Every Saturday and Sunday at 10:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-weekend-at-6pm",
+    "expression": "0 18 * * 0,6",
+    "title": "Every Saturday and Sunday at 6:00 PM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "monday-wednesday-friday-at-9am",
+    "expression": "0 9 * * 1,3,5",
+    "title": "Monday, Wednesday and Friday at 9:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "tuesday-and-thursday-at-10am",
+    "expression": "0 10 * * 2,4",
+    "title": "Tuesday and Thursday at 10:00 AM",
+    "family": "weekdays"
+  },
+  {
+    "slug": "every-sunday-at-midnight",
+    "expression": "0 0 * * 0",
+    "title": "Every Sunday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-monday-at-midnight",
+    "expression": "0 0 * * 1",
+    "title": "Every Monday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-tuesday-at-midnight",
+    "expression": "0 0 * * 2",
+    "title": "Every Tuesday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-wednesday-at-midnight",
+    "expression": "0 0 * * 3",
+    "title": "Every Wednesday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-thursday-at-midnight",
+    "expression": "0 0 * * 4",
+    "title": "Every Thursday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-friday-at-midnight",
+    "expression": "0 0 * * 5",
+    "title": "Every Friday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-saturday-at-midnight",
+    "expression": "0 0 * * 6",
+    "title": "Every Saturday at midnight",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-monday-at-9am",
+    "expression": "0 9 * * 1",
+    "title": "Every Monday at 9:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-monday-at-8am",
+    "expression": "0 8 * * 1",
+    "title": "Every Monday at 8:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-friday-at-5pm",
+    "expression": "0 17 * * 5",
+    "title": "Every Friday at 5:00 PM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-friday-at-4pm",
+    "expression": "0 16 * * 5",
+    "title": "Every Friday at 4:00 PM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-sunday-at-2am",
+    "expression": "0 2 * * 0",
+    "title": "Every Sunday at 2:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-sunday-at-3am",
+    "expression": "0 3 * * 0",
+    "title": "Every Sunday at 3:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-saturday-at-4am",
+    "expression": "0 4 * * 6",
+    "title": "Every Saturday at 4:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-wednesday-at-noon",
+    "expression": "0 12 * * 3",
+    "title": "Every Wednesday at noon",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-sunday-at-6pm",
+    "expression": "0 18 * * 0",
+    "title": "Every Sunday at 6:00 PM",
+    "family": "weekly"
+  },
+  {
+    "slug": "every-monday-at-6am",
+    "expression": "0 6 * * 1",
+    "title": "Every Monday at 6:00 AM",
+    "family": "weekly"
+  },
+  {
+    "slug": "once-a-week",
+    "expression": "0 0 * * 0",
+    "title": "Once a week (Sunday at midnight)",
+    "family": "weekly"
+  },
+  {
+    "slug": "first-day-of-every-month",
+    "expression": "0 0 1 * *",
+    "title": "First day of every month at midnight",
+    "family": "monthly"
+  },
+  {
+    "slug": "first-day-of-the-month-at-9am",
+    "expression": "0 9 1 * *",
+    "title": "First day of every month at 9:00 AM",
+    "family": "monthly"
+  },
+  {
+    "slug": "15th-of-every-month",
+    "expression": "0 0 15 * *",
+    "title": "15th of every month at midnight",
+    "family": "monthly"
+  },
+  {
+    "slug": "1st-and-15th-of-every-month",
+    "expression": "0 0 1,15 * *",
+    "title": "1st and 15th of every month",
+    "family": "monthly"
+  },
+  {
+    "slug": "28th-of-every-month",
+    "expression": "0 0 28 * *",
+    "title": "28th of every month (safe for every month)",
+    "family": "monthly"
+  },
+  {
+    "slug": "31st-of-the-month",
+    "expression": "0 0 31 * *",
+    "title": "31st of the month (skips short months)",
+    "family": "monthly"
+  },
+  {
+    "slug": "first-monday-of-the-month",
+    "expression": "0 9 1-7 * 1",
+    "title": "First Monday of the month? (a classic cron trap)",
+    "family": "monthly"
+  },
+  {
+    "slug": "first-7-days-of-the-month",
+    "expression": "0 9 1-7 * *",
+    "title": "9:00 AM on each of the first 7 days of the month",
+    "family": "monthly"
+  },
+  {
+    "slug": "every-2-months",
+    "expression": "0 0 1 */2 *",
+    "title": "Every 2 months, on the 1st",
+    "family": "monthly"
+  },
+  {
+    "slug": "every-quarter",
+    "expression": "0 0 1 1,4,7,10 *",
+    "title": "Every quarter (1 Jan, Apr, Jul, Oct)",
+    "family": "monthly"
+  },
+  {
+    "slug": "every-6-months",
+    "expression": "0 0 1 1,7 *",
+    "title": "Every 6 months (1 January and 1 July)",
+    "family": "monthly"
+  },
+  {
+    "slug": "once-a-year",
+    "expression": "0 0 1 1 *",
+    "title": "Once a year on 1 January at midnight",
+    "family": "monthly"
+  },
+  {
+    "slug": "every-year-on-april-1",
+    "expression": "0 0 1 4 *",
+    "title": "Every year on 1 April (Indian financial year start)",
+    "family": "monthly"
+  },
+  {
+    "slug": "every-december-31-at-11-59pm",
+    "expression": "59 23 31 12 *",
+    "title": "Every 31 December at 11:59 PM",
+    "family": "monthly"
+  },
+  {
+    "slug": "weekdays-in-january",
+    "expression": "0 9 * 1 1-5",
+    "title": "Weekdays in January at 9:00 AM",
+    "family": "monthly"
+  },
+  {
+    "slug": "payroll-last-working-days",
+    "expression": "0 10 25-31 * 1-5",
+    "title": "Days 25\u201331 OR weekdays at 10:00 AM (another day-field trap)",
+    "family": "monthly"
+  },
+  {
+    "slug": "at-hourly",
+    "expression": "@hourly",
+    "title": "@hourly: every hour",
+    "family": "macros"
+  },
+  {
+    "slug": "at-daily",
+    "expression": "@daily",
+    "title": "@daily: every day at midnight",
+    "family": "macros"
+  },
+  {
+    "slug": "at-midnight",
+    "expression": "@midnight",
+    "title": "@midnight: every day at midnight",
+    "family": "macros"
+  },
+  {
+    "slug": "at-weekly",
+    "expression": "@weekly",
+    "title": "@weekly: every sunday at midnight",
+    "family": "macros"
+  },
+  {
+    "slug": "at-monthly",
+    "expression": "@monthly",
+    "title": "@monthly: first day of every month",
+    "family": "macros"
+  },
+  {
+    "slug": "at-yearly",
+    "expression": "@yearly",
+    "title": "@yearly: every 1 january",
+    "family": "macros"
+  },
+  {
+    "slug": "at-annually",
+    "expression": "@annually",
+    "title": "@annually: every 1 january",
+    "family": "macros"
+  },
+  {
+    "slug": "nightly-backup-at-2am",
+    "expression": "0 2 * * *",
+    "title": "Nightly backup at 2:00 AM",
+    "family": "jobs"
+  },
+  {
+    "slug": "certificate-renewal-twice-daily",
+    "expression": "0 0,12 * * *",
+    "title": "Certificate renewal check, twice a day",
+    "family": "jobs"
+  },
+  {
+    "slug": "log-rotation-daily",
+    "expression": "0 0 * * *",
+    "title": "Daily log rotation at midnight",
+    "family": "jobs"
+  },
+  {
+    "slug": "weekly-report-monday-9am",
+    "expression": "0 9 * * 1",
+    "title": "Weekly report every Monday at 9:00 AM",
+    "family": "jobs"
+  },
+  {
+    "slug": "cache-warmup-every-10-minutes",
+    "expression": "*/10 * * * *",
+    "title": "Cache warm-up every 10 minutes",
+    "family": "jobs"
+  },
+  {
+    "slug": "database-vacuum-sunday-3am",
+    "expression": "0 3 * * 0",
+    "title": "Database maintenance every Sunday at 3:00 AM",
+    "family": "jobs"
+  },
+  {
+    "slug": "health-check-every-minute",
+    "expression": "* * * * *",
+    "title": "Health check every minute",
+    "family": "jobs"
+  },
+  {
+    "slug": "monthly-invoice-run",
+    "expression": "0 6 1 * *",
+    "title": "Monthly invoice run on the 1st at 6:00 AM",
+    "family": "jobs"
+  },
+  {
+    "slug": "github-actions-nightly-build",
+    "expression": "0 3 * * *",
+    "title": "Nightly CI build at 3:00 AM UTC",
+    "family": "jobs"
+  },
+  {
+    "slug": "kubernetes-cleanup-every-6-hours",
+    "expression": "0 */6 * * *",
+    "title": "Cleanup job every 6 hours",
+    "family": "jobs"
+  },
+  {
+    "slug": "ist-9am-in-utc",
+    "expression": "30 3 * * *",
+    "title": "9:00 AM IST, written in UTC",
+    "family": "jobs"
+  },
+  {
+    "slug": "ist-business-hours-in-utc",
+    "expression": "30 3-12 * * 1-5",
+    "title": "Hourly during Indian business hours, written in UTC",
+    "family": "jobs"
+  },
+  {
+    "slug": "every-30-seconds",
+    "expression": "*/30 * * * * *",
+    "title": "Every 30 seconds (6-field cron)",
+    "family": "seconds"
+  },
+  {
+    "slug": "every-10-seconds",
+    "expression": "*/10 * * * * *",
+    "title": "Every 10 seconds (6-field cron)",
+    "family": "seconds"
+  },
+  {
+    "slug": "every-5-seconds",
+    "expression": "*/5 * * * * *",
+    "title": "Every 5 seconds (6-field cron)",
+    "family": "seconds"
+  }
+]

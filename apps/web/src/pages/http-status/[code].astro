@@ -1,0 +1,181 @@
+---
+import { STATUS } from "@toolshed/core/data/http-status";
+import { ToolWorkspace } from "@toolshed/ui";
+import Base from "../../layouts/Base.astro";
+import { metaById, pageTitle, SITE_NAME, toolPageData, workspaceTool } from "../../lib/data";
+
+export function getStaticPaths() {
+  return STATUS.map((row) => ({ params: { code: String(row[0]) } }));
+}
+
+interface Detail {
+  code: number;
+  name: string;
+  class: string;
+  meaning: string;
+  use: string;
+  spec: string;
+  retry: string;
+  cacheableByDefault: boolean;
+  snippets: Record<string, string>;
+}
+
+const code = Number(Astro.params.code);
+const m = metaById["http-status"];
+if (!m) throw new Error("http-status missing from the registry");
+const input = { query: String(code) };
+const { fields, initialResult } = await toolPageData(m.id, input);
+if (!initialResult?.ok) throw new Error(`http-status page ${code}: no result`);
+const d = (initialResult.output as { detail: Detail }).detail;
+const official = !/^unofficial/i.test(d.spec);
+const specLink = (() => {
+  const r = /^RFC (\d+)(?: §([\d.]+))?/.exec(d.spec);
+  return r ? `https://www.rfc-editor.org/rfc/rfc${r[1]}.html${r[2] ? `#section-${r[2]}` : ""}` : undefined;
+})();
+const siblings = STATUS.filter((r) => Math.floor(r[0] / 100) === Math.floor(code / 100) && r[0] !== code);
+const nearby = [...siblings.filter((r) => r[0] > code), ...siblings.filter((r) => r[0] < code).reverse()]
+  .slice(0, 8)
+  .sort((a, b) => a[0] - b[0]);
+const LANG: Record<string, string> = {
+  express: "Express (Node.js)",
+  fastapi: "FastAPI (Python)",
+  go: "Go net/http",
+  spring: "Spring (Java)",
+};
+
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const url = `${site}/http-status/${code}/`;
+const base = `${code} ${d.name} — HTTP status code`;
+const title = pageTitle(base.length <= 60 ? base : `HTTP ${code} ${d.name}`);
+const description = `HTTP ${code} ${d.name}: ${d.meaning.replace(/\.$/, "")}. When to use it, whether to retry, and code for Express, FastAPI, Go and Spring.`;
+const desc =
+  description.length <= 160 ? description : `${`HTTP ${code} ${d.name}: ${d.meaning}`.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+
+const faq = [
+  {
+    q: `What does HTTP ${code} mean?`,
+    a: `${code} ${d.name} is a ${d.class.replace(/^\dxx /, "")} status${official ? ` defined in ${d.spec}` : ` (${d.spec.replace(/^unofficial: /, "unofficial, used by ")})`}. ${d.meaning}`,
+  },
+  { q: `When should an API return ${code}?`, a: d.use },
+  { q: `Should a client retry after a ${code}?`, a: `${d.retry.replace(/^(\w)/, (c) => c.toUpperCase())}.` },
+  {
+    q: `Is a ${code} response cacheable?`,
+    a: d.cacheableByDefault
+      ? `Yes. ${code} is cacheable by default (heuristically, RFC 9111), so caches may store it without explicit freshness headers; send Cache-Control to control that.`
+      : `Not by default. Caches only store a ${code} if Cache-Control or Expires headers explicitly allow it.`,
+  },
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "HTTP status codes", item: `${site}/http-status/` },
+      { "@type": "ListItem", position: 3, name: `${code} ${d.name}`, item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={desc} jsonLd={jsonLd} ogImage={`/og/${m.id}.png`}>
+  <div class="mx-auto max-w-[1240px] px-4">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint">
+      <a href="/" class="hover:text-fg">Tools</a>
+      <span class="mx-1.5">/</span>
+      <a href="/http-status/" class="hover:text-fg">HTTP status codes</a>
+      <span class="mx-1.5">/</span>
+      <span>{d.class}</span>
+    </nav>
+    <div class="flex flex-col gap-2 pb-4 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">HTTP {code} {d.name}</h1>
+      <p class="max-w-[80ch] text-[14px] text-dim">{d.meaning} {d.use}</p>
+      <p class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px] text-faint">
+        <span>{d.class}</span>
+        <span>{specLink ? <a class="link" href={specLink} rel="noopener">{d.spec}</a> : d.spec}</span>
+        <span>retry: {d.retry}</span>
+        <span>{d.cacheableByDefault ? "cacheable by default" : "not cacheable by default"}</span>
+      </p>
+    </div>
+
+    <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} initialInput={input} />
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose-ts">
+        <h2>What {code} means</h2>
+        <p>{d.meaning}</p>
+        <h2>When it's used</h2>
+        <p>{d.use}</p>
+        {!official && (
+          <p>
+            {code} isn't registered with IANA: it's specific to {d.spec.replace(/^unofficial: /, "")}. Clients and libraries may treat it as a generic{" "}
+            {Math.floor(code / 100)}xx response.
+          </p>
+        )}
+        <h2>Retries and caching</h2>
+        <p>
+          <strong>Retry:</strong> {d.retry}. <strong>Caching:</strong>{" "}
+          {d.cacheableByDefault
+            ? `${code} is heuristically cacheable (RFC 9111 §4.2.2): without Cache-Control, a cache may reuse it for a while.`
+            : `caches won't store a ${code} unless Cache-Control or Expires explicitly allows it.`}
+        </p>
+        <h2>Returning {code} in code</h2>
+        {Object.entries(d.snippets).map(([k, v]) => (
+          <>
+            <h3>{LANG[k] ?? k}</h3>
+            <pre class="code-block">{v}</pre>
+          </>
+        ))}
+      </article>
+
+      <aside class="flex flex-col gap-8 text-[13px]">
+        {nearby.length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Other {Math.floor(code / 100)}xx codes</h2>
+            <ul class="flex flex-col">
+              {nearby.map((r) => (
+                <li>
+                  <a href={`/http-status/${r[0]}/`} class="-mx-2 flex gap-2 rounded-md px-2 py-1 hover:bg-elev">
+                    <span class="font-mono text-dim">{r[0]}</span>
+                    <span class="text-fg">{r[1]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="link mt-2 inline-block" href="/http-status/">All {STATUS.length} status codes</a>
+          </section>
+        )}
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Tools</h2>
+          <ul class="flex flex-col gap-1.5">
+            <li><a class="link" href="/tools/http-status/">HTTP Status Code Lookup</a></li>
+            <li><a class="link" href="/tools/http-headers-analyzer/">HTTP Headers Analyzer</a></li>
+            <li><a class="link" href="/tools/curl-converter/">curl Converter</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">In your terminal</h2>
+          <pre class="code-block">npx toolshed-cli http-status {code}</pre>
+        </section>
+      </aside>
+    </div>
+
+    <section class="mt-14 max-w-[72ch]" aria-labelledby="faq">
+      <h2 id="faq" class="mb-4 text-[17px] font-semibold">FAQ</h2>
+      <div class="flex flex-col divide-y divide-line border-y border-line">
+        {faq.map((f) => (
+          <details class="group py-3">
+            <summary class="cursor-pointer list-none text-[14px] text-fg marker:hidden">
+              <span class="mr-2 inline-block text-faint transition-transform duration-150 group-open:rotate-90">›</span>{f.q}
+            </summary>
+            <p class="mt-2 pl-5 text-[14px] leading-relaxed text-dim">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

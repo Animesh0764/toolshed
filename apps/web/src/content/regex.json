@@ -1,0 +1,716 @@
+[
+  {
+    "slug": "email",
+    "name": "Email address (HTML5 spec)",
+    "family": "web",
+    "pattern": "^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$",
+    "flags": "",
+    "description": "The exact rule browsers use for <input type=\"email\">, from the WHATWG HTML standard. It's deliberately more practical than RFC 5322: no quoted local parts, no comments, no IP literals.",
+    "valid": ["asha.rao@example.com", "o'neil+tag@mail.example.co.in", "user@localhost", "a@b-c.example"],
+    "invalid": ["asha@", "@example.com", "asha rao@example.com", "asha@-example.com", "asha@example..com"],
+    "notes": "It accepts addresses without a dot in the domain (user@localhost), as browsers do. The only real test of an address is sending a confirmation email.",
+    "source": "https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address"
+  },
+  {
+    "slug": "email-simple",
+    "name": "Email address (simple)",
+    "family": "web",
+    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+    "flags": "",
+    "description": "A permissive check: something, an @, something, a dot, something, with no spaces. Good enough for a first pass in a form.",
+    "valid": ["asha@example.com", "first.last+tag@sub.example.org"],
+    "invalid": ["asha@example", "asha example.com", "a@b@c.com", "@example.com"],
+    "notes": "It accepts some invalid addresses (a@b.c-) on purpose; prefer the HTML5 rule when you need to match what browsers accept."
+  },
+  {
+    "slug": "url",
+    "name": "URL (http and https)",
+    "family": "web",
+    "pattern": "^https?:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}(?::\\d{1,5})?(?:[/?#][^\\s]*)?$",
+    "flags": "",
+    "description": "An absolute http or https URL with a dotted host name, an optional port and an optional path, query or fragment.",
+    "valid": [
+      "https://example.com",
+      "http://api.example.co.in:8080/v1/users?id=42#top",
+      "https://sub.domain.example.org/path/to/page"
+    ],
+    "invalid": ["ftp://example.com", "https://localhost", "https://exa mple.com", "example.com", "https://-bad.example.com"],
+    "notes": "IP-address hosts and localhost are rejected; in code, new URL() (or your language's URL parser) is stricter and safer than any regex."
+  },
+  {
+    "slug": "domain-name",
+    "name": "Domain name",
+    "family": "web",
+    "pattern": "^(?=.{1,253}$)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}$",
+    "flags": "",
+    "description": "A fully qualified domain name: labels of letters, digits and hyphens (not at either end), at most 63 characters each and 253 in total, ending in an alphabetic TLD.",
+    "valid": ["example.com", "api.example.co.in", "xn--80ak6aa92e.com"],
+    "invalid": ["-example.com", "example", "exa_mple.com", "example.c"]
+  },
+  {
+    "slug": "slug",
+    "name": "URL slug",
+    "family": "web",
+    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "flags": "",
+    "description": "Lowercase letters and digits separated by single hyphens, with no hyphen at either end.",
+    "valid": ["hello-world", "jwt-decoder", "2026-review"],
+    "invalid": ["Hello-World", "hello--world", "-hello", "hello_world", "hello-"]
+  },
+  {
+    "slug": "username",
+    "name": "Username",
+    "family": "web",
+    "pattern": "^[a-zA-Z][a-zA-Z0-9_]{2,15}$",
+    "flags": "",
+    "description": "3 to 16 characters: a letter first, then letters, digits or underscores. Adjust the lengths to your product's rules.",
+    "valid": ["asha_rao", "dev42", "Abc"],
+    "invalid": ["1asha", "ab", "asha.rao", "averyveryverylongname"]
+  },
+  {
+    "slug": "strong-password",
+    "name": "Password with mixed character classes",
+    "family": "web",
+    "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{12,}$",
+    "flags": "",
+    "description": "At least 12 characters with a lowercase letter, an uppercase letter, a digit and a symbol, using lookaheads.",
+    "valid": ["Correct-Horse-9", "P@ssw0rd-2026!"],
+    "invalid": ["password1234", "Short1!", "ALLUPPER123!", "nouppercase1!"],
+    "notes": "NIST SP 800-63B advises against composition rules: they push people to predictable patterns like P@ssw0rd. Prefer a minimum length plus a breached-password check."
+  },
+  {
+    "slug": "hashtag",
+    "name": "Hashtag",
+    "family": "web",
+    "pattern": "^#[\\p{L}\\p{M}\\p{N}_]+$",
+    "flags": "u",
+    "description": "A # followed by letters, digits or underscores in any script, using Unicode property escapes. \\p{M} is needed for the vowel signs of Indic scripts such as Devanagari.",
+    "valid": ["#devtools", "#हिंदी", "#año2026"],
+    "invalid": ["#", "# space", "devtools", "#dev-tools"]
+  },
+  {
+    "slug": "jwt",
+    "name": "JSON Web Token (JWS compact)",
+    "family": "web",
+    "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$",
+    "flags": "",
+    "description": "Three base64url segments separated by dots: header, payload and signature (empty for unsigned tokens).",
+    "valid": ["eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.ZhFhZ2Vk", "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0."],
+    "invalid": ["eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0", "abc.def.ghi=", "a b.c.d"],
+    "notes": "This only checks the shape. Decode it and verify the signature before trusting anything inside."
+  },
+  {
+    "slug": "mime-type",
+    "name": "MIME type",
+    "family": "web",
+    "pattern": "^[a-z]+\\/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}\\s*(?:;\\s*[a-z0-9-]+=[^;\\s]+\\s*)*$",
+    "flags": "i",
+    "description": "A media type like application/json, with optional parameters such as charset.",
+    "valid": ["application/json", "text/html; charset=utf-8", "image/svg+xml", "application/vnd.api+json"],
+    "invalid": ["json", "application/", "text html"]
+  },
+  {
+    "slug": "ipv4",
+    "name": "IPv4 address",
+    "family": "network",
+    "pattern": "^(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$",
+    "flags": "",
+    "description": "Four numbers from 0 to 255 separated by dots, without leading zeros.",
+    "valid": ["192.168.1.1", "10.0.0.255", "0.0.0.0", "255.255.255.255"],
+    "invalid": ["256.1.1.1", "192.168.1", "192.168.01.1", "1.2.3.4.5"],
+    "notes": "Leading zeros are rejected because some parsers read 010 as octal (8)."
+  },
+  {
+    "slug": "ipv6",
+    "name": "IPv6 address",
+    "family": "network",
+    "pattern": "^(?:(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,7}:|(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|(?:[0-9a-fA-F]{1,4}:){1,5}(?::[0-9a-fA-F]{1,4}){1,2}|(?:[0-9a-fA-F]{1,4}:){1,4}(?::[0-9a-fA-F]{1,4}){1,3}|(?:[0-9a-fA-F]{1,4}:){1,3}(?::[0-9a-fA-F]{1,4}){1,4}|(?:[0-9a-fA-F]{1,4}:){1,2}(?::[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:(?::[0-9a-fA-F]{1,4}){1,6}|:(?:(?::[0-9a-fA-F]{1,4}){1,7}|:))$",
+    "flags": "",
+    "description": "IPv6 in full or compressed (::) form.",
+    "valid": ["2001:db8::1", "::1", "::", "fe80::1ff:fe23:4567:890a", "2001:0db8:85a3:0000:0000:8a2e:0370:7334"],
+    "invalid": ["2001:db8:::1", "1:2:3:4:5:6:7:8:9", "gggg::1", "2001:db8::1::2"],
+    "notes": "Zone IDs (fe80::1%eth0) and IPv4-mapped forms (::ffff:192.0.2.1) aren't covered; use your language's IP parser when you need those."
+  },
+  {
+    "slug": "ipv4-cidr",
+    "name": "IPv4 CIDR block",
+    "family": "network",
+    "pattern": "^(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\/(?:3[0-2]|[12]?\\d)$",
+    "flags": "",
+    "description": "An IPv4 address followed by a prefix length from /0 to /32.",
+    "valid": ["10.0.0.0/8", "192.168.1.0/24", "0.0.0.0/0", "203.0.113.7/32"],
+    "invalid": ["10.0.0.0/33", "10.0.0.0", "10.0.0/8", "10.0.0.0/-1"]
+  },
+  {
+    "slug": "mac-address",
+    "name": "MAC address",
+    "family": "network",
+    "pattern": "^(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$",
+    "flags": "",
+    "description": "Six pairs of hex digits separated by colons or hyphens.",
+    "valid": ["00:1A:2B:3C:4D:5E", "00-1a-2b-3c-4d-5e"],
+    "invalid": ["001A2B3C4D5E", "00:1A:2B:3C:4D", "00:1G:2B:3C:4D:5E"],
+    "notes": "It allows mixing : and -; use a backreference, ^[0-9A-F]{2}([:-])(?:[0-9A-F]{2}\\1){4}[0-9A-F]{2}$, to require one separator."
+  },
+  {
+    "slug": "port-number",
+    "name": "Port number",
+    "family": "network",
+    "pattern": "^(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|[1-9]\\d{0,3})$",
+    "flags": "",
+    "description": "A TCP or UDP port from 1 to 65535, without leading zeros.",
+    "valid": ["80", "443", "8080", "65535"],
+    "invalid": ["0", "65536", "080", "-1"]
+  },
+  {
+    "slug": "hostname-port",
+    "name": "Host and port",
+    "family": "network",
+    "pattern": "^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*:(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|[1-9]\\d{0,3})$",
+    "flags": "",
+    "description": "A host name (or single label like localhost) followed by a colon and a port.",
+    "valid": ["localhost:3000", "db.internal.example.com:5432", "redis:6379"],
+    "invalid": ["localhost", ":8080", "example.com:99999", "exa mple:80"]
+  },
+  {
+    "slug": "uuid",
+    "name": "UUID (any version)",
+    "family": "ids",
+    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+    "flags": "",
+    "description": "The 8-4-4-4-12 hex layout of RFC 9562 UUIDs, any version or variant.",
+    "valid": ["123e4567-e89b-12d3-a456-426614174000", "00000000-0000-0000-0000-000000000000"],
+    "invalid": ["123e4567e89b12d3a456426614174000", "123e4567-e89b-12d3-a456-42661417400", "g23e4567-e89b-12d3-a456-426614174000"]
+  },
+  {
+    "slug": "uuid-v4",
+    "name": "UUID v4",
+    "family": "ids",
+    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "flags": "i",
+    "description": "A random (version 4) UUID: the version digit is 4 and the variant digit is 8, 9, a or b.",
+    "valid": ["9b2f6c1e-3d4a-4e5f-8a7b-0c1d2e3f4a5b", "F47AC10B-58CC-4372-A567-0E02B2C3D479"],
+    "invalid": ["9b2f6c1e-3d4a-1e5f-8a7b-0c1d2e3f4a5b", "9b2f6c1e-3d4a-4e5f-7a7b-0c1d2e3f4a5b"]
+  },
+  {
+    "slug": "uuid-v7",
+    "name": "UUID v7",
+    "family": "ids",
+    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    "flags": "i",
+    "description": "A time-ordered (version 7) UUID from RFC 9562: the version digit is 7.",
+    "valid": ["0193a7c4-5b2e-7d1f-9a3c-4e5f6a7b8c9d"],
+    "invalid": ["0193a7c4-5b2e-4d1f-9a3c-4e5f6a7b8c9d", "0193a7c4-5b2e-7d1f-ca3c-4e5f6a7b8c9d"]
+  },
+  {
+    "slug": "semver",
+    "name": "Semantic version (official)",
+    "family": "ids",
+    "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+    "flags": "",
+    "description": "The regular expression published in the Semantic Versioning 2.0.0 specification, with capture groups for major, minor, patch, pre-release and build metadata.",
+    "valid": ["1.0.0", "2.10.3-rc.1", "1.0.0-alpha+001", "0.0.1+20130313144700"],
+    "invalid": ["1.0", "01.0.0", "1.0.0-01", "v1.0.0", "1.0.0-"],
+    "notes": "A leading v (v1.2.3) isn't part of semver; strip it first, as npm does.",
+    "source": "https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string"
+  },
+  {
+    "slug": "git-sha",
+    "name": "Git commit hash",
+    "family": "ids",
+    "pattern": "^[0-9a-f]{7,40}$",
+    "flags": "",
+    "description": "An abbreviated (7+) or full 40-character SHA-1 commit hash in lowercase hex.",
+    "valid": ["a1b2c3d", "e83c5163316f89bfbde7d9ab23ca2e25604af290"],
+    "invalid": ["a1b2c3", "A1B2C3D", "g1b2c3d"],
+    "notes": "Repositories using SHA-256 object format have 64-character hashes; use {7,64} for those."
+  },
+  {
+    "slug": "docker-image",
+    "name": "Docker image reference",
+    "family": "ids",
+    "pattern": "^(?:[a-z0-9.-]+(?::\\d+)?\\/)?[a-z0-9]+(?:[._-][a-z0-9]+)*(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)*(?::[\\w][\\w.-]{0,127})?(?:@sha256:[a-f0-9]{64})?$",
+    "flags": "",
+    "description": "An image name with optional registry, path, tag and sha256 digest, following the OCI distribution naming rules (simplified).",
+    "valid": ["nginx", "nginx:1.27-alpine", "ghcr.io/org/app:v2.1.0", "registry.example.com:5000/team/api"],
+    "invalid": ["Nginx", "nginx:", "/nginx", "nginx@sha256:abc"]
+  },
+  {
+    "slug": "aws-arn",
+    "name": "AWS ARN",
+    "family": "ids",
+    "pattern": "^arn:(?:aws|aws-cn|aws-us-gov):[a-z0-9-]+:[a-z0-9-]*:(?:\\d{12})?:.+$",
+    "flags": "",
+    "description": "An Amazon Resource Name: partition, service, region (may be empty), account ID (may be empty) and resource.",
+    "valid": [
+      "arn:aws:s3:::my-bucket/key.txt",
+      "arn:aws:iam::123456789012:role/deploy",
+      "arn:aws:lambda:ap-south-1:123456789012:function:api"
+    ],
+    "invalid": ["arn:aws:s3:my-bucket", "arn:azure:s3:::bucket", "arn:aws:iam::12345:role/x"]
+  },
+  {
+    "slug": "k8s-name",
+    "name": "Kubernetes object name",
+    "family": "ids",
+    "pattern": "^(?=.{1,253}$)[a-z0-9](?:[-a-z0-9]*[a-z0-9])?(?:\\.[a-z0-9](?:[-a-z0-9]*[a-z0-9])?)*$",
+    "flags": "",
+    "description": "A DNS-1123 subdomain, the rule for most Kubernetes object names: lowercase alphanumerics, '-' and '.', starting and ending with an alphanumeric.",
+    "valid": ["web", "api-v2", "app.example.com"],
+    "invalid": ["Web", "-api", "api_", "api.", "my_app"],
+    "notes": "Service and Namespace names are stricter DNS-1035/1123 labels: no dots, at most 63 characters."
+  },
+  {
+    "slug": "env-var-name",
+    "name": "Environment variable name",
+    "family": "ids",
+    "pattern": "^[A-Z_][A-Z0-9_]*$",
+    "flags": "",
+    "description": "The portable POSIX convention: uppercase letters, digits and underscores, not starting with a digit.",
+    "valid": ["DATABASE_URL", "_PRIVATE", "AWS_REGION"],
+    "invalid": ["database_url", "1PASSWORD", "MY-VAR"]
+  },
+  {
+    "slug": "hex-string",
+    "name": "Hex string",
+    "family": "ids",
+    "pattern": "^(?:0x)?[0-9a-fA-F]+$",
+    "flags": "",
+    "description": "Hexadecimal digits with an optional 0x prefix.",
+    "valid": ["deadbeef", "0xFF", "0123abcd"],
+    "invalid": ["0x", "xyz", "0xGG"]
+  },
+  {
+    "slug": "sha256-hex",
+    "name": "SHA-256 hash (hex)",
+    "family": "ids",
+    "pattern": "^[a-f0-9]{64}$",
+    "flags": "",
+    "description": "A SHA-256 digest as 64 lowercase hex characters.",
+    "valid": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
+    "invalid": ["e3b0c442", "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"]
+  },
+  {
+    "slug": "base64",
+    "name": "Base64 (standard, padded)",
+    "family": "ids",
+    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+    "flags": "",
+    "description": "Standard base64 (RFC 4648 §4) with correct padding.",
+    "valid": ["SGVsbG8=", "SGVsbG8sIFdvcmxkIQ==", "YWJj"],
+    "invalid": ["SGVsbG8", "SGVsbG8===", "SGV$bG8="],
+    "notes": "It matches the empty string. Base64url (- and _ instead of + and /, usually unpadded) needs a different character class."
+  },
+  {
+    "slug": "indian-mobile",
+    "name": "Indian mobile number",
+    "family": "india",
+    "pattern": "^(?:\\+91[\\s-]?|0)?[6-9]\\d{9}$",
+    "flags": "",
+    "description": "A 10-digit Indian mobile number starting with 6, 7, 8 or 9, with an optional +91 or 0 prefix.",
+    "valid": ["9876543210", "+91 9876543210", "+91-9876543210", "09876543210"],
+    "invalid": ["1234567890", "987654321", "+92 9876543210", "98765 43210"],
+    "notes": "Numbers are often written 98765 43210; remove spaces before matching."
+  },
+  {
+    "slug": "pan",
+    "name": "PAN (Permanent Account Number)",
+    "family": "india",
+    "pattern": "^[A-Z]{3}[PCHFATBLJG][A-Z]\\d{4}[A-Z]$",
+    "flags": "",
+    "description": "India's 10-character PAN: three letters, the holder type (P for a person, C for a company…), the first letter of the surname or name, four digits and a check letter.",
+    "valid": ["ABCPS1234D", "AAACR5055K"],
+    "invalid": ["ABCDE1234F", "abcps1234d", "ABCPS12345", "ABCP1234D"],
+    "notes": "The format can be checked; whether a PAN exists can only be verified with the Income Tax Department."
+  },
+  {
+    "slug": "gstin",
+    "name": "GSTIN",
+    "family": "india",
+    "pattern": "^\\d{2}[A-Z]{3}[PCHFATBLJG][A-Z]\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$",
+    "flags": "",
+    "description": "A 15-character GST identification number: state code, the holder's PAN, an entity number, the letter Z and a check character.",
+    "valid": ["27AAPFU0939F1ZV", "29AAACR5055K1Z5"],
+    "invalid": ["27AAPFU0939F1V", "27AAPFU0939F0ZV", "27AAPFU0939F1YV"],
+    "notes": "The last character is a checksum the regex can't verify; use the GSTIN validator for that."
+  },
+  {
+    "slug": "ifsc",
+    "name": "IFSC code",
+    "family": "india",
+    "pattern": "^[A-Z]{4}0[A-Z0-9]{6}$",
+    "flags": "",
+    "description": "An 11-character Indian bank branch code: 4-letter bank code, the digit 0, then a 6-character branch code.",
+    "valid": ["HDFC0000001", "SBIN0004567", "ICIC0ABC123"],
+    "invalid": ["HDFCO000001", "HDFC000001", "hdfc0000001", "HDF10000001"]
+  },
+  {
+    "slug": "indian-pincode",
+    "name": "Indian PIN code",
+    "family": "india",
+    "pattern": "^[1-9]\\d{5}$",
+    "flags": "",
+    "description": "A 6-digit Indian postal index number; the first digit (1–9) is the postal region.",
+    "valid": ["400001", "110001", "560034"],
+    "invalid": ["012345", "40001", "4000011", "400 001"]
+  },
+  {
+    "slug": "upi-id",
+    "name": "UPI ID (VPA)",
+    "family": "india",
+    "pattern": "^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9]{2,64}$",
+    "flags": "",
+    "description": "A UPI virtual payment address: a handle, @, and the payment provider's suffix.",
+    "valid": ["asha.rao@okhdfcbank", "9876543210@ybl", "shop-42@paytm"],
+    "invalid": ["asha@", "@ybl", "asha rao@ybl", "asha@1bank"]
+  },
+  {
+    "slug": "indian-vehicle-number",
+    "name": "Indian vehicle registration",
+    "family": "india",
+    "pattern": "^[A-Z]{2}[ -]?\\d{1,2}[ -]?[A-Z]{1,3}[ -]?\\d{4}$",
+    "flags": "",
+    "description": "A standard state registration plate such as MH 12 AB 1234: state code, RTO number, series letters and a 4-digit number.",
+    "valid": ["MH12AB1234", "KA 01 MJ 2026", "TN-09-BX-0042"],
+    "invalid": ["MH12AB123", "12MHAB1234", "MH12ABCD1234"],
+    "notes": "Bharat series plates (22 BH 1234 AA) and Delhi's lettered district codes (DL 3C …) use different layouts and aren't matched."
+  },
+  {
+    "slug": "aadhaar-format",
+    "name": "Aadhaar number format",
+    "family": "india",
+    "pattern": "^[2-9]\\d{3}\\s?\\d{4}\\s?\\d{4}$",
+    "flags": "",
+    "description": "Twelve digits, optionally grouped 4-4-4, not starting with 0 or 1.",
+    "valid": ["2345 6789 0123", "234567890123"],
+    "invalid": ["0123 4567 8901", "1234 5678 9012", "2345-6789-0123", "23456789012"],
+    "notes": "Aadhaar numbers also carry a Verhoeff check digit. Never store or log full Aadhaar numbers; mask all but the last four."
+  },
+  {
+    "slug": "indian-number-grouping",
+    "name": "Indian digit grouping (lakh, crore)",
+    "family": "india",
+    "pattern": "^(?:\\d{1,3}|\\d{1,2}(?:,\\d{2})*,\\d{3})(?:\\.\\d+)?$",
+    "flags": "",
+    "description": "Numbers grouped the Indian way: the last three digits, then groups of two (1,23,45,678).",
+    "valid": ["1,00,000", "12,34,567.89", "999", "1,000"],
+    "invalid": ["100,000", "1,0,000", "12,345,678", ",123"]
+  },
+  {
+    "slug": "e164-phone",
+    "name": "Phone number (E.164)",
+    "family": "phone",
+    "pattern": "^\\+[1-9]\\d{1,14}$",
+    "flags": "",
+    "description": "The ITU E.164 format used by Twilio, Stripe and most APIs: +, country code, subscriber number, at most 15 digits, no spaces.",
+    "valid": ["+14155552671", "+919876543210", "+442071838750"],
+    "invalid": ["14155552671", "+0123456789", "+1 415 555 2671", "+1234567890123456"],
+    "notes": "It checks the shape only. libphonenumber validates real number ranges per country."
+  },
+  {
+    "slug": "us-phone",
+    "name": "US phone number",
+    "family": "phone",
+    "pattern": "^(?:\\+1[\\s.-]?)?\\(?[2-9]\\d{2}\\)?[\\s.-]?[2-9]\\d{2}[\\s.-]?\\d{4}$",
+    "flags": "",
+    "description": "A North American (NANP) number in common formats: (415) 555-2671, 415-555-2671, +1 415 555 2671.",
+    "valid": ["(415) 555-2671", "415-555-2671", "+1 415 555 2671", "4155552671"],
+    "invalid": ["115-555-2671", "415-155-2671", "555-2671", "+44 20 7183 8750"]
+  },
+  {
+    "slug": "us-zip",
+    "name": "US ZIP code",
+    "family": "phone",
+    "pattern": "^\\d{5}(?:-\\d{4})?$",
+    "flags": "",
+    "description": "A 5-digit ZIP code with an optional ZIP+4 extension.",
+    "valid": ["94103", "94103-1234"],
+    "invalid": ["9410", "94103-123", "941031234"]
+  },
+  {
+    "slug": "uk-postcode",
+    "name": "UK postcode",
+    "family": "phone",
+    "pattern": "^[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$",
+    "flags": "i",
+    "description": "A UK postcode such as SW1A 1AA or M1 1AE (simplified; doesn't check every valid district).",
+    "valid": ["SW1A 1AA", "M1 1AE", "ec1a1bb"],
+    "invalid": ["SW1A", "12345", "SW1A 1A"]
+  },
+  {
+    "slug": "canada-postal",
+    "name": "Canadian postal code",
+    "family": "phone",
+    "pattern": "^[ABCEGHJ-NPRSTVXY]\\d[ABCEGHJ-NPRSTV-Z] ?\\d[ABCEGHJ-NPRSTV-Z]\\d$",
+    "flags": "i",
+    "description": "A Canadian postal code (A1A 1A1); the letters D, F, I, O, Q and U are never used.",
+    "valid": ["K1A 0B1", "M5V3L9"],
+    "invalid": ["K1A 0B", "D1A 0B1", "12345"]
+  },
+  {
+    "slug": "iso-date",
+    "name": "ISO 8601 date (YYYY-MM-DD)",
+    "family": "dates",
+    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+    "flags": "",
+    "description": "A calendar date as YYYY-MM-DD with month 01–12 and day 01–31.",
+    "valid": ["2026-12-05", "2024-02-29"],
+    "invalid": ["2026-13-01", "2026-1-5", "26-12-05", "2026/12/05"],
+    "notes": "It allows impossible dates like 2026-02-31; parse the date to check it exists."
+  },
+  {
+    "slug": "rfc3339-datetime",
+    "name": "RFC 3339 / ISO 8601 timestamp",
+    "family": "dates",
+    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])[Tt ](?:[01]\\d|2[0-3]):[0-5]\\d:(?:[0-5]\\d|60)(?:\\.\\d+)?(?:[Zz]|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$",
+    "flags": "",
+    "description": "A full timestamp with time zone as defined by RFC 3339: what JSON APIs and JavaScript's toISOString() produce.",
+    "valid": ["2026-12-05T09:30:00Z", "2026-12-05T15:00:00.123+05:30", "2026-12-05 09:30:00z"],
+    "invalid": ["2026-12-05T09:30:00", "2026-12-05T24:00:00Z", "2026-12-05T9:30:00Z"],
+    "source": "https://www.rfc-editor.org/rfc/rfc3339#section-5.6"
+  },
+  {
+    "slug": "time-24h",
+    "name": "Time (24-hour)",
+    "family": "dates",
+    "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?$",
+    "flags": "",
+    "description": "HH:MM or HH:MM:SS from 00:00 to 23:59:59.",
+    "valid": ["09:30", "23:59:59", "00:00"],
+    "invalid": ["24:00", "9:30", "12:60", "12:30:60"]
+  },
+  {
+    "slug": "time-12h",
+    "name": "Time (12-hour, AM/PM)",
+    "family": "dates",
+    "pattern": "^(?:0?[1-9]|1[0-2]):[0-5]\\d\\s?(?:AM|PM)$",
+    "flags": "i",
+    "description": "Times like 9:30 AM or 11:05pm.",
+    "valid": ["9:30 AM", "11:05pm", "12:00 PM"],
+    "invalid": ["13:00 PM", "0:30 AM", "9:30"]
+  },
+  {
+    "slug": "date-dd-mm-yyyy",
+    "name": "Date (DD/MM/YYYY)",
+    "family": "dates",
+    "pattern": "^(?:0[1-9]|[12]\\d|3[01])[/.-](?:0[1-9]|1[0-2])[/.-]\\d{4}$",
+    "flags": "",
+    "description": "Day-first dates as used in India, the UK and most of the world, separated by /, . or -.",
+    "valid": ["05/12/2026", "31-01-2026", "29.02.2024"],
+    "invalid": ["2026/12/05", "5/12/2026", "32/01/2026", "05/13/2026"]
+  },
+  {
+    "slug": "integer",
+    "name": "Integer",
+    "family": "numbers",
+    "pattern": "^-?(?:0|[1-9]\\d*)$",
+    "flags": "",
+    "description": "A whole number with an optional minus sign and no leading zeros.",
+    "valid": ["0", "42", "-17"],
+    "invalid": ["007", "+5", "1.0", "-", "1e3"]
+  },
+  {
+    "slug": "decimal-number",
+    "name": "Decimal number",
+    "family": "numbers",
+    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+    "flags": "",
+    "description": "A number with an optional fractional part.",
+    "valid": ["3.14", "-0.5", "100"],
+    "invalid": [".5", "1.", "01.5", "1,000.00"]
+  },
+  {
+    "slug": "json-number",
+    "name": "JSON number",
+    "family": "numbers",
+    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+    "flags": "",
+    "description": "Exactly the number grammar of RFC 8259 (JSON): optional minus, no leading zeros, optional fraction and exponent.",
+    "valid": ["0", "-12.5e-3", "1E10", "6.02e+23"],
+    "invalid": ["+1", ".5", "01", "1.e5", "NaN"]
+  },
+  {
+    "slug": "percentage",
+    "name": "Percentage (0–100%)",
+    "family": "numbers",
+    "pattern": "^(?:100(?:\\.0+)?|\\d{1,2}(?:\\.\\d+)?)%$",
+    "flags": "",
+    "description": "A percentage from 0% to 100% with optional decimals.",
+    "valid": ["0%", "99.5%", "100%"],
+    "invalid": ["101%", "100.5%", "50", "-5%"]
+  },
+  {
+    "slug": "latitude",
+    "name": "Latitude",
+    "family": "numbers",
+    "pattern": "^-?(?:90(?:\\.0+)?|[1-8]?\\d(?:\\.\\d+)?)$",
+    "flags": "",
+    "description": "A latitude in decimal degrees from -90 to 90.",
+    "valid": ["19.0760", "-33.8688", "90", "0"],
+    "invalid": ["90.1", "-91", "100", "12.3.4"]
+  },
+  {
+    "slug": "longitude",
+    "name": "Longitude",
+    "family": "numbers",
+    "pattern": "^-?(?:180(?:\\.0+)?|(?:1[0-7]\\d|[1-9]?\\d)(?:\\.\\d+)?)$",
+    "flags": "",
+    "description": "A longitude in decimal degrees from -180 to 180.",
+    "valid": ["72.8777", "-151.2093", "180", "0"],
+    "invalid": ["180.5", "-181", "200"]
+  },
+  {
+    "slug": "us-currency",
+    "name": "US dollar amount",
+    "family": "numbers",
+    "pattern": "^\\$?(?:\\d{1,3}(?:,\\d{3})*|\\d+)(?:\\.\\d{2})?$",
+    "flags": "",
+    "description": "Amounts like $1,234.56, 1234 or $0.99.",
+    "valid": ["$1,234.56", "1234", "$0.99"],
+    "invalid": ["$1,23.45", "1.5", "$-5", "12,34"]
+  },
+  {
+    "slug": "credit-card-format",
+    "name": "Card number format",
+    "family": "numbers",
+    "pattern": "^(?:\\d[ -]?){12,18}\\d$",
+    "flags": "",
+    "description": "13 to 19 digits, optionally grouped with spaces or hyphens: the shape of payment card numbers.",
+    "valid": ["4111 1111 1111 1111", "5500-0000-0000-0004", "378282246310005"],
+    "invalid": ["4111 1111", "4111a111b111c111", "41111111111111111111"],
+    "notes": "Card numbers also pass the Luhn checksum, which a regex can't test. Never log or store full card numbers."
+  },
+  {
+    "slug": "visa-card",
+    "name": "Visa card number",
+    "family": "numbers",
+    "pattern": "^4\\d{12}(?:\\d{3}){0,2}$",
+    "flags": "",
+    "description": "A Visa number: starts with 4, 13, 16 or 19 digits, no spaces.",
+    "valid": ["4111111111111111", "4222222222222"],
+    "invalid": ["5111111111111111", "411111111111", "41111111111111"]
+  },
+  {
+    "slug": "mastercard",
+    "name": "Mastercard number",
+    "family": "numbers",
+    "pattern": "^(?:5[1-5]\\d{2}|222[1-9]|22[3-9]\\d|2[3-6]\\d{2}|27[01]\\d|2720)\\d{12}$",
+    "flags": "",
+    "description": "A Mastercard number: 16 digits in the 51–55 or 2221–2720 ranges.",
+    "valid": ["5555555555554444", "2223003122003222"],
+    "invalid": ["5055555555554444", "2721000000000000", "555555555555444"]
+  },
+  {
+    "slug": "amex-card",
+    "name": "American Express card number",
+    "family": "numbers",
+    "pattern": "^3[47]\\d{13}$",
+    "flags": "",
+    "description": "An American Express number: 15 digits starting with 34 or 37.",
+    "valid": ["378282246310005", "371449635398431"],
+    "invalid": ["358282246310005", "37828224631000"]
+  },
+  {
+    "slug": "hex-color",
+    "name": "Hex color",
+    "family": "text",
+    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+    "flags": "",
+    "description": "A CSS hex color in #RGB, #RGBA, #RRGGBB or #RRGGBBAA form.",
+    "valid": ["#fff", "#1E90FF", "#1e90ff80", "#abcd"],
+    "invalid": ["fff", "#ff", "#12345", "#gggggg"]
+  },
+  {
+    "slug": "rgb-color",
+    "name": "CSS rgb()/rgba() color",
+    "family": "text",
+    "pattern": "^rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d+)\\s*)?\\)$",
+    "flags": "",
+    "description": "Comma-separated rgb() and rgba() colors.",
+    "valid": ["rgb(30, 144, 255)", "rgba(0,0,0,0.5)", "rgba(255, 255, 255, .8)"],
+    "invalid": ["rgb(30 144 255)", "rgb(30, 144)", "rgba(0,0,0,1.5)"],
+    "notes": "Channel values up to 999 match; check 0–255 in code, or use CSS.supports('color', value) in the browser."
+  },
+  {
+    "slug": "ascii-only",
+    "name": "Printable ASCII only",
+    "family": "text",
+    "pattern": "^[\\x20-\\x7E]*$",
+    "flags": "",
+    "description": "Letters, digits, punctuation and spaces from printable ASCII (0x20–0x7E): no accents, no symbols like ₹, no control characters or line breaks.",
+    "valid": ["Hello, World!", "a-b_c.d", "Price: $5"],
+    "invalid": ["café", "naïve", "₹100", "tab\there"],
+    "notes": "To allow any 7-bit character including tabs and newlines, use [\\x00-\\x7F]."
+  },
+  {
+    "slug": "no-leading-trailing-space",
+    "name": "No leading or trailing spaces",
+    "family": "text",
+    "pattern": "^\\S(?:.*\\S)?$",
+    "flags": "",
+    "description": "Non-empty text that doesn't start or end with whitespace.",
+    "valid": ["hello", "hello world", "a"],
+    "invalid": [" hello", "hello ", " ", ""]
+  },
+  {
+    "slug": "letters-and-spaces",
+    "name": "Name (letters and spaces, any script)",
+    "family": "text",
+    "pattern": "^[\\p{L}\\p{M}]+(?:[ '\\-][\\p{L}\\p{M}]+)*$",
+    "flags": "u",
+    "description": "A person's name in any script: letters and combining marks (needed for Hindi, Tamil and other Indic scripts), with single spaces, apostrophes or hyphens between parts.",
+    "valid": ["Asha Rao", "José María", "O'Neil", "अनुष्का शर्मा"],
+    "invalid": ["Asha  Rao", "Asha1", " Asha", "-Asha"],
+    "notes": "Names vary enormously; a validator this strict will reject some real names. Prefer accepting any non-empty text."
+  },
+  {
+    "slug": "file-image-extension",
+    "name": "Image file name",
+    "family": "text",
+    "pattern": "^[^\\\\/:*?\\\"<>|\\r\\n]+\\.(?:jpe?g|png|gif|webp|avif|svg)$",
+    "flags": "i",
+    "description": "A file name ending in a common image extension, case-insensitive.",
+    "valid": ["photo.jpg", "Logo.PNG", "hero-2026.webp"],
+    "invalid": ["photo.jpg.exe", "photo", "dir/photo.png", "photo.bmp"]
+  },
+  {
+    "slug": "unix-path",
+    "name": "Absolute Unix path",
+    "family": "text",
+    "pattern": "^\\/(?:[^\\/\\r\\n]+\\/)*[^\\/\\r\\n]*$",
+    "flags": "",
+    "description": "An absolute POSIX path: starts with /, no empty segments (//), optionally ending in /. Each segment is followed by exactly one slash, so the pattern can't backtrack exponentially.",
+    "valid": ["/", "/usr/local/bin", "/home/asha/notes.txt", "/var/log/"],
+    "invalid": ["usr/local", "//etc", "/usr//bin"]
+  },
+  {
+    "slug": "windows-path",
+    "name": "Absolute Windows path",
+    "family": "text",
+    "pattern": "^[a-zA-Z]:\\\\(?:[^\\\\/:*?\\\"<>|\\r\\n]+\\\\)*[^\\\\/:*?\\\"<>|\\r\\n]*$",
+    "flags": "",
+    "description": "A drive-letter Windows path such as C:\\Users\\asha\\file.txt.",
+    "valid": ["C:\\Users\\asha\\file.txt", "D:\\", "c:\\temp\\logs\\"],
+    "invalid": ["C:/Users/asha", "\\\\server\\share", "C:\\bad|name.txt"]
+  },
+  {
+    "slug": "html-comment",
+    "name": "HTML comment",
+    "family": "text",
+    "pattern": "^<!--[\\s\\S]*?-->$",
+    "flags": "",
+    "description": "A complete HTML comment, including one that spans several lines.",
+    "valid": ["<!-- note -->", "<!---->"],
+    "invalid": ["<!- not a comment -->", "<!-- unclosed"]
+  },
+  {
+    "slug": "version-tag",
+    "name": "Release tag (v1.2.3)",
+    "family": "text",
+    "pattern": "^v?\\d+\\.\\d+\\.\\d+$",
+    "flags": "",
+    "description": "A plain release tag: three dot-separated numbers with an optional leading v.",
+    "valid": ["v1.2.3", "10.0.1"],
+    "invalid": ["v1.2", "1.2.3-beta", "version1.2.3"]
+  }
+]

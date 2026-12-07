@@ -1,0 +1,64 @@
+---
+import { createFixedContext, runTool } from "@toolshed/core";
+import { loadTool } from "@toolshed/core/registry";
+import mime from "../../content/mime.json";
+import Base from "../../layouts/Base.astro";
+import { pageTitle, SITE_NAME } from "../../lib/data";
+
+const tool = await loadTool("mime-lookup");
+const rows = await Promise.all(
+  (mime as { ext: string }[]).map(async ({ ext }) => {
+    const r = await runTool(tool as never, { query: ext }, createFixedContext());
+    return { ext, type: r.ok ? ((r.output as { type: string }).type ?? "") : "" };
+  }),
+);
+const FAMILIES = ["text", "application", "image", "font", "audio", "video", "message"];
+const groups = FAMILIES.map((f) => ({ name: f, items: rows.filter((r) => r.type.startsWith(`${f}/`)) })).filter(
+  (g) => g.items.length,
+);
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "MIME types", item: `${site}/mime/` },
+    ],
+  },
+];
+---
+<Base
+  title={pageTitle("MIME Types by File Extension — complete list")}
+  description={`MIME types for ${rows.length} common file extensions, from .html to .wasm, with the Content-Type header to send and server configuration for each.`}
+  jsonLd={jsonLd}
+  ogImage="/og/mime-lookup.png"
+>
+  <div class="mx-auto max-w-[1240px] px-4 pb-16">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint"><a href="/" class="hover:text-fg">Tools</a></nav>
+    <div class="flex flex-col gap-1.5 pb-8 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">MIME types by file extension</h1>
+      <p class="max-w-[80ch] text-[14px] text-dim">
+        The Content-Type for common file extensions, from the same mime-db data Express and most Node.js servers use. Look up any other
+        extension or type with the <a class="link" href="/tools/mime-lookup/">MIME type lookup</a>.
+      </p>
+    </div>
+    <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+      {groups.map((g) => (
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">{g.name}/*</h2>
+          <ul class="flex flex-col">
+            {g.items.map((r) => (
+              <li>
+                <a href={`/mime/${r.ext}/`} class="-mx-2 flex items-baseline gap-3 rounded-md px-2 py-1 hover:bg-elev">
+                  <span class="w-16 shrink-0 font-mono text-[13px] text-fg">.{r.ext}</span>
+                  <span class="truncate font-mono text-[12px] text-dim">{r.type}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

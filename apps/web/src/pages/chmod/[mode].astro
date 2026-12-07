@@ -1,0 +1,186 @@
+---
+import { ToolWorkspace } from "@toolshed/ui";
+import chmod from "../../content/chmod.json";
+import Base from "../../layouts/Base.astro";
+import { metaById, pageTitle, SITE_NAME, toolPageData, workspaceTool } from "../../lib/data";
+
+interface Entry {
+  mode: string;
+  title: string;
+  use: string;
+}
+export function getStaticPaths() {
+  return (chmod as Entry[]).map((e) => ({ params: { mode: e.mode }, props: { e } }));
+}
+
+const { e } = Astro.props as { e: Entry };
+const m = metaById["chmod-calculator"];
+if (!m) throw new Error("chmod-calculator missing from the registry");
+const input = { mode: e.mode, path: "file" };
+const { fields, initialResult } = await toolPageData(m.id, input);
+if (!initialResult?.ok) throw new Error(`chmod page ${e.mode}: no result`);
+type Perm = { who: string; read: boolean; write: boolean; execute: boolean };
+const out = initialResult.output as {
+  symbolic: string;
+  chmod: string;
+  permissions: Perm[];
+  special: string[];
+  umask: string;
+  warnings: string[];
+};
+const all = chmod as Entry[];
+const n = Number.parseInt(e.mode, 8);
+const special = n > 0o777;
+const specialNames = out.special.map((x) => x.split(":")[0] as string);
+const has = (bit: string) => specialNames.includes(bit);
+
+/** Plain-language rights for a file and for a directory, from the r/w/x bits. */
+const fileRights = (p: Perm) => {
+  const can = [p.read && "read it", p.write && "change it", p.execute && "run it"].filter(Boolean);
+  return can.length ? `can ${can.join(", ")}` : "has no access";
+};
+const dirRights = (p: Perm) => {
+  if (!p.execute) return p.read ? "can list names but not open anything inside" : "can't enter or list it";
+  const can = [p.read && "list", "open files inside", p.write && "create, rename and delete entries"].filter(Boolean);
+  return `can ${can.join(", ")}`;
+};
+const nearby = all
+  .filter(
+    (x) =>
+      x.mode !== e.mode &&
+      x.mode.length === e.mode.length &&
+      Math.abs(Number.parseInt(x.mode, 8) - n) < (special ? 0o4000 : 0o200),
+  )
+  .slice(0, 8);
+
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const url = `${site}/chmod/${e.mode}/`;
+const title = pageTitle(`chmod ${e.mode} (${out.symbolic}) — what it means`);
+const description = `chmod ${e.mode} = ${out.symbolic}: ${e.title.toLowerCase()}. ${e.use}`.slice(0, 160).replace(/\s+\S*$/, "");
+const lowerUse = e.use[0]?.toLowerCase() + e.use.slice(1);
+
+const faq = [
+  {
+    q: `What does chmod ${e.mode} mean?`,
+    a: `${e.mode} is ${out.symbolic}${out.special.length ? ` plus ${out.special.join(", ")}` : ""}. ${out.permissions.map((p) => `The ${p.who} ${fileRights(p)}`).join("; ")}.`,
+  },
+  { q: `When should I use ${e.mode}?`, a: e.use },
+  {
+    q: `How do I apply ${e.mode} to a directory and everything in it?`,
+    a: `chmod -R ${e.mode} sets the same mode on files and directories alike, which is rarely right. Use find to treat them separately, e.g. find dir -type d -exec chmod ${e.mode} {} + for directories and a mode without x (such as 644) for files.`,
+  },
+  ...(out.warnings.length ? [{ q: `Is ${e.mode} safe?`, a: out.warnings.join(" ") }] : []),
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "chmod modes", item: `${site}/chmod/` },
+      { "@type": "ListItem", position: 3, name: `chmod ${e.mode}`, item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd} ogImage={`/og/${m.id}.png`}>
+  <div class="mx-auto max-w-[1240px] px-4">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint">
+      <a href="/" class="hover:text-fg">Tools</a>
+      <span class="mx-1.5">/</span>
+      <a href="/chmod/" class="hover:text-fg">chmod modes</a>
+    </nav>
+    <div class="flex flex-col gap-2 pb-4 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">chmod {e.mode}: {e.title.toLowerCase()}</h1>
+      <p class="font-mono text-[18px] text-accent">{out.symbolic}{specialNames.length > 0 && <span class="text-dim"> ({specialNames.join(", ")})</span>}</p>
+      <p class="max-w-[80ch] text-[14px] text-dim">{e.use}</p>
+    </div>
+
+    <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} initialInput={input} />
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose-ts">
+        <h2>Who can do what</h2>
+        <table>
+          <thead><tr><th>Who</th><th>On a file</th><th>On a directory</th></tr></thead>
+          <tbody>
+            {out.permissions.map((p) => (
+              <tr><td>{p.who}</td><td>{fileRights(p)}</td><td>{dirRights(p)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          On a directory, read means listing the names inside, write means creating, renaming and deleting entries, and execute means entering
+          it and reaching the files inside.{out.special.length > 0 && " "}
+          {has("setuid") && "Setuid makes an executable run as its owner. "}
+          {has("setgid") && "Setgid makes an executable run as its group, and on a directory makes new entries inherit the directory's group. "}
+          {has("sticky") && "The sticky bit on a directory lets only a file's owner delete or rename it."}
+        </p>
+
+        {out.warnings.length > 0 && (
+          <>
+            <h2>Watch out</h2>
+            <ul>{out.warnings.map((w) => <li>{w}</li>)}</ul>
+          </>
+        )}
+
+        <h2>Commands</h2>
+        <pre class="code-block">{`chmod ${e.mode} file\nchmod ${out.chmod} file          # same, symbolic\nfind dir -type d -exec chmod ${e.mode} {} +   # directories only`}</pre>
+        <p>
+          {special ? `The leading digit ${e.mode[0]} sets the special bits; the last three are the usual owner, group and others digits.` : `chmod 0${e.mode} is the same mode written with four digits; the leading 0 means no setuid, setgid or sticky bit.`}
+          {" "}
+          {special
+            ? <>A umask never sets special bits: <code>umask {out.umask}</code> gives new {n & 0o111 ? "directories" : "files"} {(n & 0o777).toString(8)}, and the {specialNames.join(" and ")} bit has to be set with chmod{has("setgid") ? " (subdirectories created inside a setgid directory inherit it)" : ""}.</>
+            : <>New {n & 0o111 ? "directories" : "files"} get {e.mode} by default when the umask is <code>{out.umask}</code>{n & 0o111 ? "" : " (files are created from 666, so they never get execute bits from the umask)"}.</>}
+        </p>
+        <h2>Typical use</h2>
+        <p>Use {e.mode} for {lowerUse.replace(/\.$/, "")}.</p>
+      </article>
+
+      <aside class="flex flex-col gap-8 text-[13px]">
+        {nearby.length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Similar modes</h2>
+            <ul class="flex flex-col">
+              {nearby.map((x) => (
+                <li>
+                  <a href={`/chmod/${x.mode}/`} class="-mx-2 flex gap-2 rounded-md px-2 py-1 hover:bg-elev">
+                    <span class="font-mono text-dim">{x.mode}</span>
+                    <span class="text-fg">{x.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="link mt-2 inline-block" href="/chmod/">All {all.length} modes</a>
+          </section>
+        )}
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Tools</h2>
+          <ul class="flex flex-col gap-1.5">
+            <li><a class="link" href="/tools/chmod-calculator/">chmod Calculator</a></li>
+            <li><a class="link" href="/tools/docker-run-to-compose/">docker run to Compose</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="mt-14 max-w-[72ch]" aria-labelledby="faq">
+      <h2 id="faq" class="mb-4 text-[17px] font-semibold">FAQ</h2>
+      <div class="flex flex-col divide-y divide-line border-y border-line">
+        {faq.map((f) => (
+          <details class="group py-3">
+            <summary class="cursor-pointer list-none text-[14px] text-fg marker:hidden">
+              <span class="mr-2 inline-block text-faint transition-transform duration-150 group-open:rotate-90">›</span>{f.q}
+            </summary>
+            <p class="mt-2 pl-5 text-[14px] leading-relaxed text-dim">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

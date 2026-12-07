@@ -1,0 +1,173 @@
+---
+import { ToolWorkspace } from "@toolshed/ui";
+import mime from "../../content/mime.json";
+import Base from "../../layouts/Base.astro";
+import { metaById, pageTitle, SITE_NAME, toolPageData, workspaceTool } from "../../lib/data";
+
+export async function getStaticPaths() {
+  return (mime as { ext: string }[]).map(({ ext }) => ({ params: { ext } }));
+}
+
+const ext = Astro.params.ext as string;
+const m = metaById["mime-lookup"];
+if (!m) throw new Error("mime-lookup missing from the registry");
+const input = { query: ext };
+const { fields, initialResult } = await toolPageData(m.id, input);
+if (!initialResult?.ok) throw new Error(`mime page ${ext}: no result`);
+const out = initialResult.output as {
+  type: string;
+  extensions: string[];
+  header: string;
+  compressible: boolean | null;
+  source: string | null;
+  alternatives: string[];
+  advice: string[];
+};
+const others = out.extensions.filter((x) => x !== ext);
+const all = (mime as { ext: string }[]).map((x) => x.ext);
+const listed = new Set(all);
+const family = out.type.split("/")[0] as string;
+const sourceText =
+  out.source === "iana"
+    ? "registered with IANA"
+    : out.source
+      ? `from the ${out.source} mappings (not IANA-registered)`
+      : "listed in mime-db";
+
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const url = `${site}/mime/${ext}/`;
+const title = pageTitle(`.${ext} MIME type — ${out.type}`.length <= 60 ? `.${ext} MIME type — ${out.type}` : `.${ext} MIME type`);
+const description =
+  `The MIME type for .${ext} files is ${out.type}. Content-Type header to send, server configuration for nginx, Apache, Express and S3, and common pitfalls.`
+    .slice(0, 160)
+    .replace(/\s+\S*$/, "");
+
+const faq = [
+  { q: `What is the MIME type of a .${ext} file?`, a: `${out.type}, ${sourceText}. Send it as "${out.header}".` },
+  {
+    q: `Should .${ext} files be compressed?`,
+    a:
+      out.compressible === true
+        ? `Yes. ${out.type} is text-like and compresses well with gzip or brotli.`
+        : out.compressible === false
+          ? `No. ${out.type} is already compressed; gzip would waste CPU for no gain.`
+          : `mime-db doesn't say. Try it: compress a sample file and compare sizes before enabling it for ${out.type}.`,
+  },
+  ...(out.alternatives.length
+    ? [
+        {
+          q: `Why do some servers send a different type for .${ext}?`,
+          a: `Other mappings also use .${ext} for ${out.alternatives.join(", ")}. Set the type explicitly if your server picks the wrong one.`,
+        },
+      ]
+    : []),
+  ...(out.advice.filter((a) => !/^Other software|^Compressible|^Already compressed/.test(a)).length
+    ? [
+        {
+          q: `Anything to watch out for with ${out.type}?`,
+          a: out.advice.filter((a) => !/^Other software|^Compressible|^Already compressed/.test(a)).join(" "),
+        },
+      ]
+    : []),
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "MIME types", item: `${site}/mime/` },
+      { "@type": "ListItem", position: 3, name: `.${ext}`, item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd} ogImage={`/og/${m.id}.png`}>
+  <div class="mx-auto max-w-[1240px] px-4">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint">
+      <a href="/" class="hover:text-fg">Tools</a>
+      <span class="mx-1.5">/</span>
+      <a href="/mime/" class="hover:text-fg">MIME types</a>
+      <span class="mx-1.5">/</span>
+      <span>{family}</span>
+    </nav>
+    <div class="flex flex-col gap-2 pb-4 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">.{ext} MIME type</h1>
+      <p class="break-all font-mono text-[18px] text-accent">{out.type}</p>
+      <p class="max-w-[80ch] text-[14px] text-dim">
+        Files ending in .{ext} are served as <code class="font-mono text-fg">{out.type}</code>, {sourceText}.{" "}
+        {others.length > 0 ? `The same type is also used for ${others.map((x) => `.${x}`).join(", ")}.` : ""}
+      </p>
+    </div>
+
+    <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} initialInput={input} />
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose-ts">
+        <h2>Header to send</h2>
+        <pre class="code-block">{out.header}</pre>
+        {out.advice.length > 0 && <ul>{out.advice.map((a) => <li>{a}</li>)}</ul>}
+
+        <h2>Server configuration</h2>
+        <h3>nginx</h3>
+        <pre class="code-block">{`types {\n    ${out.type}  ${out.extensions.join(" ") || ext};\n}`}</pre>
+        <p>nginx's bundled <code>mime.types</code> covers most common types; add a <code>types</code> block (or extend the file) for missing ones.</p>
+        <h3>Apache</h3>
+        <pre class="code-block">{`AddType ${out.type} ${(out.extensions.length ? out.extensions : [ext]).map((x) => `.${x}`).join(" ")}`}</pre>
+        <h3>Express / Node.js</h3>
+        <pre class="code-block">{`res.type("${ext}"); // sets ${out.type}`}</pre>
+        <p>Express, <code>send</code> and <code>serve-static</code> use the same mime-db data as this page.</p>
+        <h3>Amazon S3 / object storage</h3>
+        <pre class="code-block">{`aws s3 cp file.${ext} s3://bucket/ --content-type "${out.header.replace("Content-Type: ", "")}"`}</pre>
+        <p>Object stores serve whatever type was set at upload; files uploaded without one often come back as <code>binary/octet-stream</code>.</p>
+      </article>
+
+      <aside class="flex flex-col gap-8 text-[13px]">
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Facts</h2>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+            <dt class="text-faint">Type</dt><dd class="break-all font-mono text-fg">{out.type}</dd>
+            <dt class="text-faint">Extensions</dt><dd class="font-mono text-fg">{out.extensions.map((x) => `.${x}`).join(" ")}</dd>
+            <dt class="text-faint">Source</dt><dd class="text-fg">{out.source ?? "unknown"}</dd>
+            <dt class="text-faint">Compress</dt><dd class="text-fg">{out.compressible === null ? "unknown" : out.compressible ? "yes" : "no"}</dd>
+          </dl>
+        </section>
+        {others.filter((x) => listed.has(x)).length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Same type</h2>
+            <ul class="flex flex-wrap gap-2">
+              {others.filter((x) => listed.has(x)).map((x) => <li><a class="link font-mono" href={`/mime/${x}/`}>.{x}</a></li>)}
+            </ul>
+          </section>
+        )}
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Tools</h2>
+          <ul class="flex flex-col gap-1.5">
+            <li><a class="link" href="/tools/mime-lookup/">MIME Type Lookup</a></li>
+            <li><a class="link" href="/tools/http-headers-analyzer/">HTTP Headers Analyzer</a></li>
+          </ul>
+          <a class="link mt-3 inline-block" href="/mime/">All {all.length} extensions</a>
+        </section>
+      </aside>
+    </div>
+
+    <section class="mt-14 max-w-[72ch]" aria-labelledby="faq">
+      <h2 id="faq" class="mb-4 text-[17px] font-semibold">FAQ</h2>
+      <div class="flex flex-col divide-y divide-line border-y border-line">
+        {faq.map((f) => (
+          <details class="group py-3">
+            <summary class="cursor-pointer list-none text-[14px] text-fg marker:hidden">
+              <span class="mr-2 inline-block text-faint transition-transform duration-150 group-open:rotate-90">›</span>{f.q}
+            </summary>
+            <p class="mt-2 break-words pl-5 text-[14px] leading-relaxed text-dim">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

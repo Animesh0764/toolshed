@@ -1,0 +1,19 @@
+---
+import type { ToolMeta } from "@toolshed/core";
+
+interface Props {
+  tools: ToolMeta[];
+}
+const { tools } = Astro.props;
+---
+<ul class="flex flex-col divide-y divide-line border-y border-line">
+  {tools.map((t) => (
+    <li>
+      <a href={`/tools/${t.id}/`} class="group flex items-baseline gap-4 px-1 py-2.5 hover:bg-elev">
+        <span class="w-[220px] shrink-0 text-[14px] text-fg max-sm:w-auto">{t.name}</span>
+        <span class="truncate text-[13px] text-dim max-sm:hidden">{t.short}</span>
+        <span class="ml-auto shrink-0 font-mono text-[11.5px] text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100">→</span>
+      </a>
+    </li>
+  ))}
+</ul>

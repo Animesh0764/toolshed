@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.turbo
+test-results
+playwright-report
+coverage
+*.tgz
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/settings.local.json

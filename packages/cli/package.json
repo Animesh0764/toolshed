@@ -1,0 +1,27 @@
+{
+  "name": "toolshed-cli",
+  "version": "0.1.0",
+  "description": "Developer tools in your terminal: JWT, cron, JSON and more. Same tools as the website and the MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "toolshed": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "@toolshed/core": "workspace:*",
+    "picocolors": "^1.1.1",
+    "tsup": "^9.0.0"
+  }
+}

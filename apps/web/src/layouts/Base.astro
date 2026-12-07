@@ -1,0 +1,121 @@
+---
+import "../styles/global.css";
+import { CommandPalette } from "@toolshed/ui";
+import { categoriesWithTools, SITE_NAME } from "../lib/data";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: unknown[];
+  noindex?: boolean;
+  /** Path of the Open Graph image, e.g. /og/jwt-decoder.png */
+  ogImage?: string;
+}
+const { title, description, jsonLd = [], noindex = false, ogImage = "/og/default.png" } = Astro.props;
+const ogUrl = new URL(ogImage, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const cats = categoriesWithTools();
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/192.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogUrl} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    <!-- Applies the saved theme before first paint. Allowed by its CSP hash (scripts/gen-headers.ts). -->
+    <script is:inline>try{var t=localStorage.getItem("ts:v1:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+  </head>
+  <body class="min-h-screen bg-bg text-fg">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-elev focus:px-3 focus:py-2">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b border-line bg-bg">
+      <div class="mx-auto flex h-12 max-w-[1240px] items-center gap-5 px-4">
+        <a href="/" class="flex items-center gap-2 font-mono text-[13.5px] font-semibold tracking-tight">
+          <span aria-hidden="true" class="inline-block h-3.5 w-3.5 rounded-[3px] border-2 border-fg"></span>
+          toolshed
+        </a>
+        <nav aria-label="Categories" class="hidden items-center gap-4 whitespace-nowrap text-[13px] text-dim lg:flex">
+          {cats.map((c) => (
+            <a href={`/${c.id}/`} title={c.name} class:list={["hover:text-fg", path.startsWith(`/${c.id}/`) && "text-fg"]}>{c.nav}</a>
+          ))}
+          <a href="/agents/" class:list={["hover:text-fg", path.startsWith("/agents/") && "text-fg"]}>Agents</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2">
+          <button type="button" data-open-palette class="flex h-8 w-56 items-center gap-2 rounded-md border xl:w-56 lg:w-40 border-line bg-elev px-2.5 text-[13px] text-faint hover:border-line-strong max-sm:w-auto">
+            <span>Search tools…</span>
+            <kbd class="ml-auto rounded border border-line px-1 font-mono text-[11px] max-sm:hidden">⌘K</kbd>
+          </button>
+          <button type="button" data-theme-toggle class="btn-ghost" aria-label="Toggle light/dark theme">◐</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+      <div class="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 text-[13px] text-dim md:grid-cols-[1fr_auto]">
+        <div class="flex flex-col gap-3">
+          <p class="max-w-[52ch]">Developer tools that run in your browser, your terminal and your AI agent. Everything runs locally. Open source.</p>
+          <nav aria-label="Footer" class="flex flex-wrap gap-4">
+            <a class="hover:text-fg" href="/agents/">MCP &amp; CLI</a>
+            <a class="hover:text-fg" href="/privacy/">Privacy</a>
+            <a class="hover:text-fg" href="/changelog/">Changelog</a>
+            <a class="hover:text-fg" href="/llms.txt">llms.txt</a>
+          </nav>
+          <nav aria-label="References" class="flex flex-wrap gap-4 text-faint">
+            <a class="hover:text-fg" href="/cron/">Cron expressions</a>
+            <a class="hover:text-fg" href="/http-status/">HTTP status codes</a>
+            <a class="hover:text-fg" href="/regex/">Regex patterns</a>
+            <a class="hover:text-fg" href="/mime/">MIME types</a>
+            <a class="hover:text-fg" href="/chmod/">chmod modes</a>
+          </nav>
+        </div>
+        <aside aria-label="Sponsor" class="flex max-w-[300px] flex-col gap-1 rounded-md border border-dashed border-line p-3">
+          <span class="text-[11px] uppercase tracking-wider text-faint">Sponsor</span>
+          <a class="text-fg hover:underline" href="mailto:sponsors@toolshed.dev">Your brand here</a>
+          <span class="text-[12px] text-faint">One static, labeled slot per page. No tracking scripts, ever.</span>
+        </aside>
+      </div>
+    </footer>
+
+    <CommandPalette client:idle />
+
+    <script>
+      // Offline support (production only, so it never caches dev-server modules).
+      if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+      document.querySelectorAll("[data-open-palette]").forEach((b) =>
+        b.addEventListener("click", () => window.dispatchEvent(new Event("toolshed:palette"))),
+      );
+      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("ts:v1:theme", JSON.stringify(next));
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

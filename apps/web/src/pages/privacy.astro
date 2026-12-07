@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME } from "../lib/data";
+---
+<Base title={`Privacy: everything runs locally | ${SITE_NAME}`} description="How Toolshed keeps your input private: tools run in your browser, a strict Content-Security-Policy blocks other hosts, and a counter shows every request.">
+  <div class="mx-auto max-w-[760px] px-4 pt-10">
+    <h1 class="text-[26px] font-semibold tracking-tight">Privacy</h1>
+    <div class="prose-ts mt-4">
+      <p><strong>Your input never leaves your browser.</strong> Every tool runs as JavaScript on your device. You don't have to take our word for it:</p>
+      <ul>
+        <li><strong>Content-Security-Policy.</strong> Every page is served with <code>connect-src 'self'</code>, so the browser itself blocks requests to any other host. Only tools that are explicitly network tools (for example, fetching a JWKS URL you type) allow other hosts, and those pages say so next to the button.</li>
+        <li><strong>Request counter.</strong> The status bar under each tool counts fetch, XHR and beacon requests made after your first keystroke. It should read <code>0 requests</code>. Loading the tool's own code isn't a data request and isn't counted.</li>
+        <li><strong>No third-party scripts.</strong> There are no ads, trackers or tag managers. Sponsor slots are a static image and a link. CI fails the build if any page includes an external script.</li>
+        <li><strong>Open source.</strong> The tools, the CLI and the MCP server are MIT-licensed.</li>
+      </ul>
+      <h2>What we store, and where</h2>
+      <p>Your favorites, recent tools, theme and the last input of <em>non-sensitive</em> tools are stored in your browser's localStorage. Tools marked <strong>Paste-safe</strong> (for example the JWT decoder) never store input, and their share button is off by default. Share links put the input in the URL fragment (<code>#s=…</code>), which browsers never send to servers.</p>
+      <h2>Analytics</h2>
+      <p>We plan to use cookieless analytics that count page views and which tool ran. It will never include anything you typed or any output. The CLI and MCP server send no telemetry.</p>
+    </div>
+  </div>
+</Base>

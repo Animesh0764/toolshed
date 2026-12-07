@@ -1,0 +1,11 @@
+---
+import changelog from "../content/changelog.md?raw";
+import Base from "../layouts/Base.astro";
+import { md, SITE_NAME } from "../lib/data";
+---
+<Base title={`Changelog | ${SITE_NAME}`} description="New developer tools every week: what shipped in Toolshed, on the web, in the CLI and in the MCP server for AI agents.">
+  <div class="mx-auto max-w-[1240px] px-4 pt-10">
+    <h1 class="text-[26px] font-semibold tracking-tight">Changelog</h1>
+    <article class="prose-ts mt-4" set:html={md(changelog)} />
+  </div>
+</Base>

@@ -1,0 +1,61 @@
+---
+import { STATUS } from "@toolshed/core/data/http-status";
+import Base from "../../layouts/Base.astro";
+import { pageTitle, SITE_NAME } from "../../lib/data";
+
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const CLASSES = [
+  [1, "1xx informational"],
+  [2, "2xx success"],
+  [3, "3xx redirection"],
+  [4, "4xx client error"],
+  [5, "5xx server error"],
+] as const;
+const groups = CLASSES.map(([n, name]) => ({ name, rows: STATUS.filter((r) => Math.floor(r[0] / 100) === n) }));
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/` },
+      { "@type": "ListItem", position: 2, name: "HTTP status codes", item: `${site}/http-status/` },
+    ],
+  },
+];
+---
+<Base
+  title={pageTitle("HTTP Status Codes — complete list with meanings")}
+  description={`All ${STATUS.length} HTTP status codes, from 100 Continue to 599: what each means, when to return it, whether clients should retry, and code for common frameworks.`}
+  jsonLd={jsonLd}
+  ogImage="/og/http-status.png"
+>
+  <div class="mx-auto max-w-[1240px] px-4 pb-16">
+    <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint"><a href="/" class="hover:text-fg">Tools</a></nav>
+    <div class="flex flex-col gap-1.5 pb-8 pt-2">
+      <h1 class="text-[22px] font-semibold tracking-tight">HTTP status codes</h1>
+      <p class="max-w-[80ch] text-[14px] text-dim">
+        Every registered code from RFC 9110 and its extensions, plus common unofficial ones from nginx and Cloudflare. Each page covers the
+        meaning, when to use it, retry and caching behaviour, and how to return it in Express, FastAPI, Go and Spring. Search by code or words
+        with the <a class="link" href="/tools/http-status/">status code lookup</a>.
+      </p>
+    </div>
+    <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+      {groups.map((g) => (
+        <section>
+          <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">{g.name}</h2>
+          <ul class="flex flex-col">
+            {g.rows.map((r) => (
+              <li>
+                <a href={`/http-status/${r[0]}/`} class="-mx-2 flex gap-3 rounded-md px-2 py-1 hover:bg-elev">
+                  <span class="font-mono text-[13px] text-dim">{r[0]}</span>
+                  <span class="text-[13.5px] text-fg">{r[1]}</span>
+                  {/^unofficial/.test(r[2]) && <span class="ml-auto text-[11px] text-faint">{r[2].replace(/^unofficial: /, "")}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

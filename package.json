@@ -1,0 +1,35 @@
+{
+  "name": "toolshed",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "pnpm gen:registry && turbo run build",
+    "test": "pnpm gen:registry && vitest run",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "e2e": "playwright test",
+    "new:tool": "tsx scripts/new-tool.ts",
+    "verify:tool": "tsx scripts/verify-tool.ts",
+    "gen:registry": "tsx scripts/gen-registry.ts",
+    "validate:registry": "tsx scripts/validate-registry.ts",
+    "toolshed": "tsx packages/cli/src/index.ts",
+    "mcp": "tsx packages/mcp/src/index.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
+    "@toolshed/core": "workspace:*",
+    "@types/node": "^24.0.0",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

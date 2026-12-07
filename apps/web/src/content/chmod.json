@@ -1,0 +1,242 @@
+[
+  {
+    "mode": "777",
+    "title": "Everyone can read, write and execute",
+    "use": "Almost never correct: any user or process on the machine can modify or replace the file. Usually a sign that ownership is wrong; fix the owner or group instead."
+  },
+  {
+    "mode": "775",
+    "title": "Owner and group full, others read and execute",
+    "use": "Shared project directories where a team group writes and everyone else may list and enter them."
+  },
+  {
+    "mode": "770",
+    "title": "Owner and group full, others nothing",
+    "use": "Private team directories: members of the group can create and change files, nobody else can see inside."
+  },
+  {
+    "mode": "766",
+    "title": "Owner full, group and others read and write",
+    "use": "Rarely useful: others can modify the file but not execute it. Usually a mistake for 744 or 644."
+  },
+  {
+    "mode": "755",
+    "title": "Owner full, everyone else read and execute",
+    "use": "The standard mode for directories, scripts and binaries: only the owner changes them, everyone can run or traverse them."
+  },
+  {
+    "mode": "754",
+    "title": "Owner full, group read and execute, others read",
+    "use": "Scripts the group may run but other users may only read."
+  },
+  {
+    "mode": "751",
+    "title": "Owner full, group read and execute, others execute only",
+    "use": "Directories other users may pass through (to reach a known path) without listing their contents."
+  },
+  {
+    "mode": "750",
+    "title": "Owner full, group read and execute, others nothing",
+    "use": "Application directories readable by a service group, such as a deploy directory shared with the web server's group, hidden from other users."
+  },
+  {
+    "mode": "744",
+    "title": "Owner full, others read only",
+    "use": "Scripts that only the owner runs but anyone may read."
+  },
+  {
+    "mode": "741",
+    "title": "Owner full, group read, others execute",
+    "use": "An unusual combination; check whether 751 or 711 was meant."
+  },
+  {
+    "mode": "740",
+    "title": "Owner full, group read, others nothing",
+    "use": "Owner-run scripts whose contents the group may read, hidden from other users."
+  },
+  {
+    "mode": "711",
+    "title": "Owner full, others execute only",
+    "use": "Home directories on shared hosts: other users can reach public_html inside but can't list the home directory."
+  },
+  {
+    "mode": "710",
+    "title": "Owner full, group execute, others nothing",
+    "use": "Directories a group may traverse but not list, hidden from other users."
+  },
+  {
+    "mode": "705",
+    "title": "Owner full, group nothing, others read and execute",
+    "use": "Unusual: the group has fewer rights than everyone else. Usually a mistake for 755."
+  },
+  {
+    "mode": "700",
+    "title": "Owner only, full access",
+    "use": "Private directories and scripts: ~/.ssh, ~/.gnupg, personal bin directories."
+  },
+  {
+    "mode": "666",
+    "title": "Everyone can read and write",
+    "use": "World-writable files such as /dev/null and /dev/tty. For regular files it lets any user change the content."
+  },
+  {
+    "mode": "664",
+    "title": "Owner and group read and write, others read",
+    "use": "Files edited by a team group and readable by everyone; the default for files when the umask is 002."
+  },
+  {
+    "mode": "662",
+    "title": "Owner and group read and write, others write",
+    "use": "An unusual mode that lets others overwrite but not read; usually a mistake."
+  },
+  {
+    "mode": "660",
+    "title": "Owner and group read and write, others nothing",
+    "use": "Group-shared files that must stay private: database sockets, shared logs, device files such as /dev/ttyUSB0."
+  },
+  {
+    "mode": "655",
+    "title": "Owner read and write, others read and execute",
+    "use": "Uncommon; usually 755 was intended for an executable."
+  },
+  {
+    "mode": "644",
+    "title": "Owner read and write, everyone else read",
+    "use": "The standard mode for regular files: web pages, configuration, source code. The default with umask 022."
+  },
+  {
+    "mode": "642",
+    "title": "Owner read and write, group read, others write",
+    "use": "Unusual; check whether 644 was meant."
+  },
+  {
+    "mode": "640",
+    "title": "Owner read and write, group read, others nothing",
+    "use": "Config files with secrets that a service group must read: /etc/shadow on some distributions, app .env files shared with a service group."
+  },
+  {
+    "mode": "604",
+    "title": "Owner read and write, group nothing, others read",
+    "use": "Unusual: the group has fewer rights than everyone else."
+  },
+  {
+    "mode": "600",
+    "title": "Owner read and write only",
+    "use": "Secrets: SSH private keys (~/.ssh/id_ed25519), ~/.netrc, .env files, kubeconfig, TLS private keys. ssh refuses keys that are more open."
+  },
+  {
+    "mode": "555",
+    "title": "Everyone can read and execute, nobody writes",
+    "use": "Read-only executables and directories, such as some system directories and immutable deploy artifacts."
+  },
+  {
+    "mode": "550",
+    "title": "Owner and group read and execute",
+    "use": "Read-only scripts or directories for a service and its group."
+  },
+  {
+    "mode": "511",
+    "title": "Owner read and execute, others execute only",
+    "use": "Executables that can be run but not read by others."
+  },
+  {
+    "mode": "500",
+    "title": "Owner read and execute only",
+    "use": "Read-only private scripts or directories."
+  },
+  {
+    "mode": "444",
+    "title": "Everyone read only",
+    "use": "Read-only files nobody should modify, even the owner, without first changing the mode."
+  },
+  {
+    "mode": "440",
+    "title": "Owner and group read only",
+    "use": "Read-only files for a service group, such as /etc/sudoers (which must be 0440)."
+  },
+  {
+    "mode": "404",
+    "title": "Owner and others read",
+    "use": "Unusual: the group has fewer rights than everyone else."
+  },
+  {
+    "mode": "400",
+    "title": "Owner read only",
+    "use": "Read-only secrets: AWS .pem keys downloaded from EC2, certificates nobody should edit. ssh accepts 400 and 600 for private keys."
+  },
+  {
+    "mode": "222",
+    "title": "Everyone write only",
+    "use": "Rare: files others can write to but nobody can read back without changing the mode."
+  },
+  {
+    "mode": "200",
+    "title": "Owner write only",
+    "use": "Rare: the owner can write but not read back."
+  },
+  {
+    "mode": "100",
+    "title": "Owner execute only",
+    "use": "Rare: executables the owner can run but not read; shell scripts need read permission too."
+  },
+  {
+    "mode": "000",
+    "title": "No permissions for anyone",
+    "use": "Temporarily locking a file; root can still read and write it."
+  },
+  {
+    "mode": "1777",
+    "title": "Sticky bit, everyone full access",
+    "use": "/tmp and /var/tmp: anyone can create files, but only a file's owner can delete or rename it."
+  },
+  {
+    "mode": "1775",
+    "title": "Sticky bit, owner and group full, others read and execute",
+    "use": "Shared team directories where members must not delete each other's files."
+  },
+  {
+    "mode": "1770",
+    "title": "Sticky bit, owner and group full",
+    "use": "Private shared directories where members can only remove their own files."
+  },
+  {
+    "mode": "2775",
+    "title": "Setgid directory, group-shared",
+    "use": "Team directories: new files and subdirectories inherit the directory's group, so everyone in the group keeps access."
+  },
+  {
+    "mode": "2770",
+    "title": "Setgid directory, group only",
+    "use": "Private team directories that keep group ownership on everything created inside."
+  },
+  {
+    "mode": "2755",
+    "title": "Setgid, owner full, others read and execute",
+    "use": "Setgid executables (run with the file's group) or group-inheriting directories readable by all."
+  },
+  {
+    "mode": "2750",
+    "title": "Setgid, others nothing",
+    "use": "Group-inheriting directories for a service, hidden from other users."
+  },
+  {
+    "mode": "4755",
+    "title": "Setuid, owner full, others read and execute",
+    "use": "Programs that must run as their owner, like /usr/bin/passwd (owned by root). Every setuid-root binary is a security risk; keep them few."
+  },
+  {
+    "mode": "4750",
+    "title": "Setuid, executable by group only",
+    "use": "Setuid programs restricted to one group, such as a privileged helper only admins may run."
+  },
+  {
+    "mode": "4711",
+    "title": "Setuid, others execute only",
+    "use": "Setuid binaries others may run but not read."
+  },
+  {
+    "mode": "6755",
+    "title": "Setuid and setgid",
+    "use": "Programs that run with both their owner's user and group."
+  }
+]

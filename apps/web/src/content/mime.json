@@ -1,0 +1,290 @@
+[
+  {
+    "ext": "html"
+  },
+  {
+    "ext": "htm"
+  },
+  {
+    "ext": "css"
+  },
+  {
+    "ext": "js"
+  },
+  {
+    "ext": "mjs"
+  },
+  {
+    "ext": "json"
+  },
+  {
+    "ext": "jsonld"
+  },
+  {
+    "ext": "map"
+  },
+  {
+    "ext": "xml"
+  },
+  {
+    "ext": "xhtml"
+  },
+  {
+    "ext": "txt"
+  },
+  {
+    "ext": "csv"
+  },
+  {
+    "ext": "tsv"
+  },
+  {
+    "ext": "md"
+  },
+  {
+    "ext": "yaml"
+  },
+  {
+    "ext": "yml"
+  },
+  {
+    "ext": "toml"
+  },
+  {
+    "ext": "ini"
+  },
+  {
+    "ext": "svg"
+  },
+  {
+    "ext": "png"
+  },
+  {
+    "ext": "jpg"
+  },
+  {
+    "ext": "jpeg"
+  },
+  {
+    "ext": "gif"
+  },
+  {
+    "ext": "webp"
+  },
+  {
+    "ext": "avif"
+  },
+  {
+    "ext": "ico"
+  },
+  {
+    "ext": "bmp"
+  },
+  {
+    "ext": "tif"
+  },
+  {
+    "ext": "tiff"
+  },
+  {
+    "ext": "heic"
+  },
+  {
+    "ext": "heif"
+  },
+  {
+    "ext": "woff"
+  },
+  {
+    "ext": "woff2"
+  },
+  {
+    "ext": "ttf"
+  },
+  {
+    "ext": "otf"
+  },
+  {
+    "ext": "eot"
+  },
+  {
+    "ext": "pdf"
+  },
+  {
+    "ext": "doc"
+  },
+  {
+    "ext": "docx"
+  },
+  {
+    "ext": "xls"
+  },
+  {
+    "ext": "xlsx"
+  },
+  {
+    "ext": "ppt"
+  },
+  {
+    "ext": "pptx"
+  },
+  {
+    "ext": "odt"
+  },
+  {
+    "ext": "ods"
+  },
+  {
+    "ext": "odp"
+  },
+  {
+    "ext": "rtf"
+  },
+  {
+    "ext": "epub"
+  },
+  {
+    "ext": "zip"
+  },
+  {
+    "ext": "gz"
+  },
+  {
+    "ext": "bz2"
+  },
+  {
+    "ext": "xz"
+  },
+  {
+    "ext": "7z"
+  },
+  {
+    "ext": "rar"
+  },
+  {
+    "ext": "tar"
+  },
+  {
+    "ext": "mp3"
+  },
+  {
+    "ext": "wav"
+  },
+  {
+    "ext": "ogg"
+  },
+  {
+    "ext": "oga"
+  },
+  {
+    "ext": "opus"
+  },
+  {
+    "ext": "m4a"
+  },
+  {
+    "ext": "aac"
+  },
+  {
+    "ext": "flac"
+  },
+  {
+    "ext": "weba"
+  },
+  {
+    "ext": "mp4"
+  },
+  {
+    "ext": "m4v"
+  },
+  {
+    "ext": "webm"
+  },
+  {
+    "ext": "mov"
+  },
+  {
+    "ext": "avi"
+  },
+  {
+    "ext": "mkv"
+  },
+  {
+    "ext": "mpeg"
+  },
+  {
+    "ext": "ogv"
+  },
+  {
+    "ext": "3gp"
+  },
+  {
+    "ext": "wasm"
+  },
+  {
+    "ext": "webmanifest"
+  },
+  {
+    "ext": "ics"
+  },
+  {
+    "ext": "vcf"
+  },
+  {
+    "ext": "eml"
+  },
+  {
+    "ext": "sh"
+  },
+  {
+    "ext": "php"
+  },
+  {
+    "ext": "java"
+  },
+  {
+    "ext": "c"
+  },
+  {
+    "ext": "cpp"
+  },
+  {
+    "ext": "rs"
+  },
+  {
+    "ext": "ts"
+  },
+  {
+    "ext": "jsx"
+  },
+  {
+    "ext": "sql"
+  },
+  {
+    "ext": "apk"
+  },
+  {
+    "ext": "dmg"
+  },
+  {
+    "ext": "exe"
+  },
+  {
+    "ext": "msi"
+  },
+  {
+    "ext": "deb"
+  },
+  {
+    "ext": "rpm"
+  },
+  {
+    "ext": "jar"
+  },
+  {
+    "ext": "iso"
+  },
+  {
+    "ext": "bin"
+  }
+]
