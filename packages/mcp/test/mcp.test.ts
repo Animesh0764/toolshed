@@ -45,9 +45,10 @@ describe("mcp meta mode", () => {
     expect(d.examples.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("run_tool output matches the core run for every example (schema-valid)", async () => {
+  // One test per tool: a single test over every example ran close to the 5 s limit and timed out under load.
+  it.each(meta.map((m) => m.id))("run_tool output matches the core run for every %s example (schema-valid)", async (id) => {
     const c = await connect();
-    for (const m of meta) {
+    for (const m of meta.filter((x) => x.id === id)) {
       const tool = (await (tools[m.id] as () => Promise<AnyTool>)()) as AnyTool;
       for (const ex of tool.examples) {
         const r = await c.callTool({

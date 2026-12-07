@@ -3,9 +3,9 @@
  * Every step must pass. Never skip a step or loosen a check to get green.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { gzipSync } from "node:zlib";
+import { toolChunkBytes } from "./budgets";
 import { ROOT, toolSlugs } from "./lib";
 
 const slug = process.argv[2];
@@ -40,34 +40,6 @@ function check(step: string, fn: () => string | undefined) {
   results.push({ step, ok: !err, ms: Date.now() - t0, note: err });
 }
 
-/** gz size of the tool's lazy chunk plus everything it pulls in, minus the shared page runtime. */
-function toolChunkBytes(): { bytes: number; files: string[]; initialBytes: number } | string {
-  const dir = join(ROOT, "apps/web/dist/_astro");
-  const files = readdirSync(dir).filter((f) => f.endsWith(".js"));
-  const entry = files.find((f) => f.startsWith(`${slug}.`));
-  if (!entry) return `no chunk named ${slug}.*.js in dist/_astro`;
-  const html = readFileSync(join(ROOT, `apps/web/dist/tools/${slug}/index.html`), "utf8");
-  // Shared runtime = everything the page loads before the tool runs.
-  const shared = new Set<string>();
-  const walk = (f: string, into: Set<string>, dynamic: boolean) => {
-    if (into.has(f) || !existsSync(join(dir, f))) return;
-    into.add(f);
-    const src = readFileSync(join(dir, f), "utf8");
-    // Static imports use "…"; Vite writes dynamic ones as import(`./x.js`) and lists their deps in __vite__mapDeps.
-    for (const m of src.matchAll(/(?:from|import)\s*["'`]\.\/([^"'`]+\.js)["'`]/g)) walk(m[1] as string, into, dynamic);
-    if (dynamic) {
-      for (const m of src.matchAll(/import\(\s*["'`]\.\/([^"'`]+\.js)["'`]\s*\)/g)) walk(m[1] as string, into, dynamic);
-      for (const m of src.matchAll(/["'`]_astro\/([^"'`]+\.js)["'`]/g)) walk(m[1] as string, into, dynamic);
-    }
-  };
-  for (const m of html.matchAll(/\/_astro\/([^"'\s]+\.js)/g)) walk(m[1] as string, shared, false);
-  const tool = new Set<string>();
-  walk(entry, tool, true);
-  const own = [...tool].filter((f) => !shared.has(f));
-  const gz = (fs: Iterable<string>) => [...fs].reduce((n, f) => n + gzipSync(readFileSync(join(dir, f))).length, 0);
-  return { bytes: gz(own), files: own, initialBytes: gz(shared) };
-}
-
 const toolDir = join(ROOT, "packages/core/src/tools", slug);
 const isHeavy = /heavy:\s*true/.test(readFileSync(join(toolDir, "index.ts"), "utf8"));
 
@@ -96,7 +68,7 @@ const steps: (() => unknown)[] = [
   () => sh("web: build + headers", "pnpm", ["--filter", "@toolshed/web", "build"]),
   () =>
     check("budget: tool chunk ≤ 150 KB gz (else heavy: true)", () => {
-      const r = toolChunkBytes();
+      const r = toolChunkBytes(slug);
       if (typeof r === "string") return r;
       const kb = r.bytes / 1024;
       console.log(`  ${kb.toFixed(1)} KB gz across ${r.files.length} chunk(s): ${r.files.join(", ")}`);
@@ -106,7 +78,7 @@ const steps: (() => unknown)[] = [
     }),
   () =>
     check("budget: page initial JS ≤ 90 KB gz", () => {
-      const r = toolChunkBytes();
+      const r = toolChunkBytes(slug);
       if (typeof r === "string") return r;
       const kb = r.initialBytes / 1024;
       console.log(`  ${kb.toFixed(1)} KB gz loaded before the tool runs`);

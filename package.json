@@ -18,7 +18,9 @@
     "gen:registry": "tsx scripts/gen-registry.ts",
     "validate:registry": "tsx scripts/validate-registry.ts",
     "toolshed": "tsx packages/cli/src/index.ts",
-    "mcp": "tsx packages/mcp/src/index.ts"
+    "mcp": "tsx packages/mcp/src/index.ts",
+    "check:budgets": "tsx scripts/check-budgets.ts",
+    "check:licenses": "tsx scripts/check-licenses.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

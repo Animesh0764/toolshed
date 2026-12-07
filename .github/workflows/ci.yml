@@ -1,0 +1,90 @@
+# CI (TRD §13). Two jobs so a lint or unit failure reports in a few minutes without waiting for the build.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 24
+  # Matches GitHub's runners explicitly, so timezone-dependent output is the same on every machine.
+  TZ: UTC
+
+jobs:
+  check:
+    name: Lint, types, registry, unit tests, licenses
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint (Biome)
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Registry is up to date
+        run: |
+          pnpm gen:registry
+          git diff --exit-code -- packages/core/registry.json packages/core/src/meta.ts \
+            || { echo "::error::Generated registry is stale. Run 'pnpm gen:registry' and commit the result."; exit 1; }
+      - name: Validate registry
+        run: pnpm validate:registry
+      - name: Unit, golden, vector and CLI/MCP tests
+        run: pnpm test
+      - name: Licenses
+        run: pnpm check:licenses
+      - name: Audit (high and critical)
+        run: pnpm audit --audit-level high
+
+  build:
+    name: Build, budgets, bundle smoke test, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Builds the site (fails on any external <script src>), the CLI and the MCP server.
+      - name: Build
+        run: pnpm build
+      - name: Bundle budgets (TRD §11)
+        run: pnpm check:budgets
+      - name: Bundled MCP server matches source
+        run: pnpm exec vitest run packages/mcp/test/dist-smoke.test.ts
+      - name: Bundled CLI runs
+        run: |
+          node packages/cli/dist/index.js cron "*/15 9-18 * * 1-5" > /dev/null
+          echo 'a: 1' | node packages/cli/dist/index.js yaml-json > /dev/null
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: pnpm e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
