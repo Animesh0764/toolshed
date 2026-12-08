@@ -1,0 +1,12 @@
+// Cloudflare Workers static-assets deploy for the website (apps/web).
+// Build first with `pnpm build`; `_headers` (per-path CSP) is written into dist by scripts/gen-headers.ts.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toolshed",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/web/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
