@@ -255,7 +255,7 @@ export default defineTool({
   ],
   related: ["gstin-validator", "upi-link-generator", "number-base", "timestamp-converter"],
   seo: {
-    title: "Lakh & Crore Converter — Indian number format in words",
+    title: "Lakh & Crore Converter - Indian number format in words",
     description:
       "Format numbers the Indian way (12,34,56,789), write rupee amounts in words for cheques and invoices, and convert lakh and crore to million and billion.",
     intro:

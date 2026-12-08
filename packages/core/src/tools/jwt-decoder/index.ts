@@ -205,7 +205,7 @@ export default defineTool({
     { label: "RFC 8037: EdDSA for JOSE", url: "https://www.rfc-editor.org/rfc/rfc8037" },
   ],
   seo: {
-    title: "JWT Decoder & Verifier — decode and check signatures",
+    title: "JWT Decoder & Verifier - decode and check signatures",
     description:
       "Decode any JWT, read exp/iat/nbf as relative time, and verify HS256, RS256, ES256 or EdDSA signatures with a secret, PEM or JWK. Runs locally in your browser.",
     intro:

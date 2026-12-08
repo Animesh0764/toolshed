@@ -203,7 +203,7 @@ export default defineTool({
     { label: "RFC 2202: HMAC-MD5 and HMAC-SHA-1 test cases", url: "https://www.rfc-editor.org/rfc/rfc2202" },
   ],
   seo: {
-    title: "HMAC Generator — HMAC-SHA256 online, hex or base64",
+    title: "HMAC Generator - HMAC-SHA256 online, hex or base64",
     description:
       "Compute HMAC-SHA256, SHA-1, SHA-512, SHA-3 or MD5 signatures in your browser with a text, hex or base64 key, and check a signature you received.",
     intro:

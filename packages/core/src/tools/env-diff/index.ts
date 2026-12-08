@@ -130,7 +130,7 @@ export default defineTool({
   ],
   related: ["env-converter", "json-diff", "text-diff", "secret-generator"],
   seo: {
-    title: ".env Diff — compare environment files safely",
+    title: ".env Diff - compare environment files safely",
     description:
       "Compare two .env files in your browser: keys missing from production, extra keys, and changed values, masked by default and compared by fingerprint.",
     intro:

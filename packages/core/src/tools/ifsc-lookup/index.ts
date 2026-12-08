@@ -195,7 +195,7 @@ export default defineTool({
     { label: "Razorpay IFSC dataset and API (open source)", url: "https://github.com/razorpay/ifsc" },
   ],
   seo: {
-    title: "IFSC Code Lookup — bank, branch, address and MICR",
+    title: "IFSC Code Lookup - bank, branch, address and MICR",
     description:
       "Check an IFSC code's format and find its bank instantly, then look up the branch name, address, city, MICR and supported payment modes (NEFT, RTGS, IMPS, UPI).",
     intro:

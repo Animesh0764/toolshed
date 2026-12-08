@@ -1,4 +1,4 @@
-# CLAUDE.md — Toolshed
+# CLAUDE.md - Toolshed
 
 Developer tools that run in the browser, the CLI and MCP, all from one typed definition per tool.
 
@@ -8,7 +8,7 @@ Developer tools that run in the browser, the CLI and MCP, all from one typed def
 
 - `pnpm i` · `pnpm dev` (web + registry watch) · `pnpm build` · `pnpm test` · `pnpm e2e`
 - `pnpm new:tool <slug> --category <c> --runtime pure|network|browser`
-- `pnpm verify:tool <slug>` — the Definition of Done for one tool. **Must be green before ticking BACKLOG.**
+- `pnpm verify:tool <slug>` - the Definition of Done for one tool. **Must be green before ticking BACKLOG.**
 - `pnpm gen:registry` · `pnpm validate:registry`
 
 ## Non-negotiable rules

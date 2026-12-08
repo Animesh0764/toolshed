@@ -177,7 +177,7 @@ export default defineTool({
     { label: "RFC 7518: JSON Web Algorithms", url: "https://www.rfc-editor.org/rfc/rfc7518" },
   ],
   seo: {
-    title: "JWT Encoder — create and sign test tokens",
+    title: "JWT Encoder - create and sign test tokens",
     description:
       "Create signed JWTs for testing in your browser: HS256/384/512 with a secret, or RS, PS, ES and EdDSA with a PEM or JWK private key. exp and iat are set for you.",
     intro:

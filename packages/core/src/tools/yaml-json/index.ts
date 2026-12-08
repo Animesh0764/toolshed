@@ -240,7 +240,7 @@ export default defineTool({
   ],
   related: ["json-formatter", "json-diff", "json-to-typescript", "env-converter", "docker-run-to-compose"],
   seo: {
-    title: "YAML to JSON Converter — and JSON to YAML",
+    title: "YAML to JSON Converter - and JSON to YAML",
     description:
       "Convert YAML to JSON or JSON to YAML in your browser. Handles multi-document YAML, anchors and big integers, and warns about values YAML 1.1 reads differently.",
     intro:

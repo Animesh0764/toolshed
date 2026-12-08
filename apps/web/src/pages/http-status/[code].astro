@@ -45,7 +45,7 @@ const LANG: Record<string, string> = {
 
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const url = `${site}/http-status/${code}/`;
-const base = `${code} ${d.name} — HTTP status code`;
+const base = `${code} ${d.name} - HTTP status code`;
 const title = pageTitle(base.length <= 60 ? base : `HTTP ${code} ${d.name}`);
 const description = `HTTP ${code} ${d.name}: ${d.meaning.replace(/\.$/, "")}. When to use it, whether to retry, and code for Express, FastAPI, Go and Spring.`;
 const desc =

@@ -249,7 +249,7 @@ export default defineTool({
   ],
   related: ["cron-generator", "timestamp-converter", "timezone-converter"],
   seo: {
-    title: "Cron Expression Explainer — plain English + next runs",
+    title: "Cron Expression Explainer - plain English + next runs",
     description:
       "Translate any cron expression into plain English and list its next run times in UTC, IST or any timezone. Flags day-of-week OR traps, DST gaps, 6-field crons.",
     intro:

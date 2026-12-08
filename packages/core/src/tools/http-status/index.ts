@@ -179,7 +179,7 @@ export default defineTool({
   ],
   related: ["curl-converter", "query-string-parser", "url-encoder", "openapi-to-ts", "webhook-signature-verifier"],
   seo: {
-    title: "HTTP Status Codes — meaning, retries and examples",
+    title: "HTTP Status Codes - meaning, retries and examples",
     description:
       "Every HTTP status code with what it means, when to return it, whether to retry, default cacheability, and Express, FastAPI, Go and Spring snippets.",
     intro:

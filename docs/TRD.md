@@ -1,4 +1,4 @@
-# TRD — Toolshed (working name)
+# TRD - Toolshed (working name)
 
 > Technical requirements and design. Read with `docs/PRD.md`. Status: Draft v1.0 · 2026-12-04
 > Conventions: **MUST / SHOULD / MAY** as in RFC 2119. Versions are minimums; use the latest stable version at scaffold time.
@@ -507,7 +507,7 @@ Output: `{ valid, provider, expected, received, reasons[], diagnostics[] }`. Dia
 
 ## 16. Milestone task breakdown
 
-**M0 — Foundation**
+**M0 - Foundation**
 
 1. Scaffold the monorepo (pnpm, turbo, tsconfig, biome, changesets).
 2. `core`: define.ts, errors.ts, lib helpers, gen-registry, validate-registry.
@@ -518,10 +518,10 @@ Output: `{ valid, provider, expected, received, reasons[], diagnostics[] }`. Dia
 7. `verify-tool` script, Playwright suites, GitHub Actions, CF Pages preview.
    **Exit:** 3 tools pass `verify:tool`, preview URL live.
 
-**M1 — Launch catalog:** remaining P0 tools from BACKLOG via the loop; `/agents/`, `/privacy/`, `/changelog/`; PWA; sponsor slot; analytics.
-**M2 — Launch:** final name/domain, npm publish, README with GIFs, launch assets.
-**M3 — SEO & cadence:** content datasets + programmatic routes (build-time `run()`), content sniffing, P1 tools.
-**M4 — API:** apps/api, keys, billing, remote MCP.
+**M1 - Launch catalog:** remaining P0 tools from BACKLOG via the loop; `/agents/`, `/privacy/`, `/changelog/`; PWA; sponsor slot; analytics.
+**M2 - Launch:** final name/domain, npm publish, README with GIFs, launch assets.
+**M3 - SEO & cadence:** content datasets + programmatic routes (build-time `run()`), content sniffing, P1 tools.
+**M4 - API:** apps/api, keys, billing, remote MCP.
 
 ## 17. Decisions log (append here)
 

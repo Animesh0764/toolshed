@@ -1,5 +1,5 @@
 /**
- * pnpm check:licenses — every installed dependency must have a permissive license (TRD §9).
+ * pnpm check:licenses - every installed dependency must have a permissive license (TRD §9).
  * A few packages under weak-copyleft licenses are allowed by name because they only run at build time
  * and none of their code ships to users. Anything else, including an unknown license, fails CI.
  */

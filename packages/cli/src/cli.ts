@@ -27,7 +27,7 @@ const VERSION = pkg.version;
 const cliTools = (): ToolMeta[] => meta.filter((m) => m.runtime !== "browser");
 
 function usage(): string {
-  return `${pc.bold("toolshed")} — developer tools in your terminal
+  return `${pc.bold("toolshed")} - developer tools in your terminal
 
 ${pc.bold("Usage")}
   toolshed <tool> [input] [--flags]   run a tool (input: text, - for stdin, @path to read a file)

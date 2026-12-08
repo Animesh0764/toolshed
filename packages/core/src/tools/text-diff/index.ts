@@ -170,7 +170,7 @@ export default defineTool({
   ],
   related: ["json-diff", "env-diff", "regex-tester", "yaml-json"],
   seo: {
-    title: "Text Diff — compare two texts, unified or word diff",
+    title: "Text Diff - compare two texts, unified or word diff",
     description:
       "Compare two texts in your browser line by line, word by word or character by character. Get a unified diff and find invisible differences like CRLF or NBSP.",
     intro:

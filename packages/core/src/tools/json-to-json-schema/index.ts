@@ -123,7 +123,7 @@ export default defineTool({
   ],
   related: ["json-schema-validator", "json-to-typescript", "json-to-zod", "openapi-to-ts"],
   seo: {
-    title: "JSON to JSON Schema Generator — draft 2020-12",
+    title: "JSON to JSON Schema Generator - draft 2020-12",
     description:
       "Generate a JSON Schema from example JSON in your browser. Merges samples to find required and nullable fields, detects formats, and outputs draft 2020-12.",
     intro:

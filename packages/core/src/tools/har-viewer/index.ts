@@ -206,7 +206,7 @@ export default defineTool({
   ],
   related: ["http-headers-analyzer", "curl-converter", "json-formatter", "cors-debugger"],
   seo: {
-    title: "HAR File Viewer — find slow, large and failed requests",
+    title: "HAR File Viewer - find slow, large and failed requests",
     description:
       "Open a HAR file to see every request with status, size and timing, the slowest calls, totals by domain and type, and warnings for leaked tokens and cookies.",
     intro:

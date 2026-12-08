@@ -101,7 +101,7 @@ export default defineTool({
   ],
   related: ["env-converter", "yaml-json", "cidr-calculator", "chmod-calculator"],
   seo: {
-    title: "docker run to Compose — convert commands to YAML",
+    title: "docker run to Compose - convert commands to YAML",
     description:
       "Convert docker run commands into a docker-compose.yml in your browser: ports, volumes, mounts, env, networks, healthchecks, limits and restart policy.",
     intro:

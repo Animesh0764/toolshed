@@ -195,7 +195,7 @@ export default defineTool({
     { label: "@cfworker/json-schema", url: "https://github.com/cfworker/cfworker/tree/main/packages/json-schema" },
   ],
   seo: {
-    title: "JSON Schema Validator — draft 2020-12, 2019-09, 7 and 4",
+    title: "JSON Schema Validator - draft 2020-12, 2019-09, 7 and 4",
     description:
       "Validate JSON against a JSON Schema in your browser. Supports drafts 4, 7, 2019-09 and 2020-12, checks formats, and lists each error with its path and line.",
     intro:

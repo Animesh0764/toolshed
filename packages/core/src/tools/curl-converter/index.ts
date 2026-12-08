@@ -103,7 +103,7 @@ export default defineTool({
   ],
   related: ["http-status", "query-string-parser", "url-encoder", "json-formatter", "base64"],
   seo: {
-    title: "curl to Code — fetch, axios, Python, Go converter",
+    title: "curl to Code - fetch, axios, Python, Go converter",
     description:
       "Convert curl commands, such as devtools' Copy as cURL, into JavaScript fetch, axios, Python requests or Go net/http code, or a raw HTTP request.",
     intro:

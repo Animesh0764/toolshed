@@ -55,7 +55,7 @@ const nearby = all
 
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const url = `${site}/chmod/${e.mode}/`;
-const title = pageTitle(`chmod ${e.mode} (${out.symbolic}) — what it means`);
+const title = pageTitle(`chmod ${e.mode} (${out.symbolic}) - what it means`);
 const description = `chmod ${e.mode} = ${out.symbolic}: ${e.title.toLowerCase()}. ${e.use}`.slice(0, 160).replace(/\s+\S*$/, "");
 const lowerUse = e.use[0]?.toLowerCase() + e.use.slice(1);
 

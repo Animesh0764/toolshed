@@ -94,7 +94,7 @@ export default defineTool({
   ],
   related: ["url-encoder", "base64", "regex-tester", "json-formatter", "case-converter"],
   seo: {
-    title: "String Escape — JSON, JS, SQL, HTML, shell and more",
+    title: "String Escape - JSON, JS, SQL, HTML, shell and more",
     description:
       "Escape or unescape strings for JSON, JavaScript, Go, Python, SQL, HTML, XML, CSV, POSIX shell and regular expressions, with the right rules for each.",
     intro:

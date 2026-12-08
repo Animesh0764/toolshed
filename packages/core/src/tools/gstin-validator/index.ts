@@ -198,7 +198,7 @@ export default defineTool({
     { label: "Luhn mod N algorithm", url: "https://en.wikipedia.org/wiki/Luhn_mod_N_algorithm" },
   ],
   seo: {
-    title: "GSTIN Validator — check GST number format and checksum",
+    title: "GSTIN Validator - check GST number format and checksum",
     description:
       "Validate an Indian GSTIN offline: 15-character format, Luhn mod 36 check character, state code, embedded PAN and holder type. Catches typos before you file.",
     intro:

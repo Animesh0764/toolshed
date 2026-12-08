@@ -174,7 +174,7 @@ export default defineTool({
   ],
   related: ["url-encoder", "jwt-decoder", "hash-generator", "number-base", "hmac-generator"],
   seo: {
-    title: "Base64 Encode & Decode — UTF-8 and base64url",
+    title: "Base64 Encode & Decode - UTF-8 and base64url",
     description:
       "Encode text to base64 or base64url and decode it back in your browser. Handles UTF-8 and emoji correctly, shows binary as hex, and points to invalid characters.",
     intro:

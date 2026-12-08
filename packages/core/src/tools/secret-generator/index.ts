@@ -216,7 +216,7 @@ export default defineTool({
     },
   ],
   seo: {
-    title: "Password & Secret Generator — API keys, hex, base64",
+    title: "Password & Secret Generator - API keys, hex, base64",
     description:
       "Generate strong passwords, API keys and hex or base64 secrets in your browser with crypto.getRandomValues. Shows entropy in bits; nothing is stored or sent.",
     intro:

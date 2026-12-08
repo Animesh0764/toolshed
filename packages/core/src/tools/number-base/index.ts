@@ -193,7 +193,7 @@ export default defineTool({
   ],
   related: ["base64", "timestamp-converter", "chmod-calculator", "hash-generator"],
   seo: {
-    title: "Number Base Converter — hex, binary, decimal, octal",
+    title: "Number Base Converter - hex, binary, decimal, octal",
     description:
       "Convert numbers between binary, octal, decimal, hex and any base up to 36. Exact BigInt precision, two's complement for 8–128 bit integers, digit grouping.",
     intro:

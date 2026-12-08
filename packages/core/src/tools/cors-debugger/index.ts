@@ -303,7 +303,7 @@ export default defineTool({
     { label: "MDN: Cross-Origin Resource Sharing", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS" },
   ],
   seo: {
-    title: "CORS Debugger — why is my request blocked?",
+    title: "CORS Debugger - why is my request blocked?",
     description:
       "Paste request and response headers to see exactly why the browser blocks a cross-origin request: preflight, origin, credentials, allowed methods and headers.",
     intro:

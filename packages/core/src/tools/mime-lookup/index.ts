@@ -181,7 +181,7 @@ export default defineTool({
     { label: "mime-db (the dataset used by Express and most Node servers)", url: "https://github.com/jshttp/mime-db" },
   ],
   seo: {
-    title: "MIME Type Lookup — file extension to Content-Type",
+    title: "MIME Type Lookup - file extension to Content-Type",
     description:
       "Look up the MIME type for any file extension, or the extensions for a media type, with the Content-Type header to send, compressibility and common pitfalls.",
     intro:

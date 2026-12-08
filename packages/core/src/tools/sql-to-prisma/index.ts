@@ -156,7 +156,7 @@ export const orders = pgTable(
   ],
   related: ["sql-formatter", "json-to-typescript", "openapi-to-ts", "pg-explain-visualizer"],
   seo: {
-    title: "SQL to Prisma and Drizzle — convert CREATE TABLE",
+    title: "SQL to Prisma and Drizzle - convert CREATE TABLE",
     description:
       "Convert SQL CREATE TABLE statements from PostgreSQL, MySQL or SQLite into a Prisma schema or Drizzle ORM tables, with relations, enums, defaults and indexes.",
     intro:

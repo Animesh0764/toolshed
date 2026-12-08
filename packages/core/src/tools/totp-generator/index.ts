@@ -215,7 +215,7 @@ export default defineTool({
     { label: "Key Uri Format (otpauth://)", url: "https://github.com/google/google-authenticator/wiki/Key-Uri-Format" },
   ],
   seo: {
-    title: "TOTP Generator — 2FA codes and otpauth QR codes",
+    title: "TOTP Generator - 2FA codes and otpauth QR codes",
     description:
       "Generate time-based 2FA codes from a base32 secret or otpauth:// URI, check a code against the clock, and create the setup QR code for authenticator apps.",
     intro:

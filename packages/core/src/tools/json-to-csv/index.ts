@@ -152,7 +152,7 @@ export default defineTool({
   ],
   related: ["csv-to-json", "json-formatter", "yaml-json", "json-to-typescript"],
   seo: {
-    title: "JSON to CSV Converter — flatten nested JSON for Excel",
+    title: "JSON to CSV Converter - flatten nested JSON for Excel",
     description:
       "Convert a JSON array or NDJSON to CSV in your browser. Nested objects become dot-path columns, arrays are kept or split, and Excel formula injection is blocked.",
     intro:

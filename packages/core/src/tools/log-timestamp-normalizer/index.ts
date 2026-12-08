@@ -304,7 +304,7 @@ export default defineTool({
   ],
   related: ["timestamp-converter", "timezone-converter", "text-diff", "regex-tester"],
   seo: {
-    title: "Log Timestamp Normalizer — mixed log times to UTC",
+    title: "Log Timestamp Normalizer - mixed log times to UTC",
     description:
       "Convert timestamps in mixed logs (syslog, nginx, ISO 8601, epoch, log4j, Go, klog) to ISO UTC or epoch, and sort lines from different services by time.",
     intro:

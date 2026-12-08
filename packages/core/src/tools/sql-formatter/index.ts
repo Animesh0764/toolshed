@@ -151,7 +151,7 @@ export default defineTool({
   ],
   related: ["pg-explain-visualizer", "json-formatter", "text-diff", "env-diff"],
   seo: {
-    title: "SQL Formatter — PostgreSQL, MySQL, SQL Server and more",
+    title: "SQL Formatter - PostgreSQL, MySQL, SQL Server and more",
     description:
       "Format and beautify SQL in your browser for PostgreSQL, MySQL, SQL Server, BigQuery, Snowflake, SQLite and more, and catch DELETE without WHERE and = NULL.",
     intro:

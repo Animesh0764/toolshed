@@ -3,13 +3,13 @@
 > The agent loop works top to bottom: first unchecked P0, then P1. Tick `[x]` only after `pnpm verify:tool <slug>` is green.
 > Runtime: `pure` (all surfaces) · `network` (user-triggered fetch) · `browser` (web only). `S` = sensitive. `H` = heavy (Worker).
 
-## M0 — Reference tools (build these first, end to end)
+## M0 - Reference tools (build these first, end to end)
 
-- [x] `json-formatter` — JSON & Data · pure — format/validate/minify/sort keys, error line:col
-- [x] `jwt-decoder` — Security · pure · S — decode header/claims, exp/iat/nbf as relative time, verify HS*/RS*/ES*/EdDSA with secret/PEM/JWK
-- [x] `cron-explainer` — Backend · pure — plain English, next N runs in multiple timezones, warnings
+- [x] `json-formatter` - JSON & Data · pure - format/validate/minify/sort keys, error line:col
+- [x] `jwt-decoder` - Security · pure · S - decode header/claims, exp/iat/nbf as relative time, verify HS*/RS*/ES*/EdDSA with secret/PEM/JWK
+- [x] `cron-explainer` - Backend · pure - plain English, next N runs in multiple timezones, warnings
 
-### M0 — Foundation still to do
+### M0 - Foundation still to do
 
 Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI, MCP (meta + direct mode), Astro site (home, category, tool, agents, privacy, changelog, llms.txt, sitemap, JSON-LD), per-path CSP `_headers` with script hashes, Playwright suites under the real CSP, `new:tool` and `verify:tool`.
 
@@ -25,101 +25,101 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [ ] Cloudflare preview deploys for pull requests
 - [x] Palette: lazy-load MiniSearch only when ⌘K opens (saves ~7 KB gz of initial JS)
 
-## P0 — Launch catalog
+## P0 - Launch catalog
 
 ### JSON & Data
 
-- [x] `json-to-typescript` — pure — interfaces/types from sample JSON
-- [x] `json-to-zod` — pure — zod schema from sample JSON
-- [x] `json-to-go-struct` — pure — Go structs with json tags
-- [x] `yaml-json` — pure — YAML ↔ JSON, multi-doc
-- [x] `json-diff` — pure — semantic diff, ignores key order
+- [x] `json-to-typescript` - pure - interfaces/types from sample JSON
+- [x] `json-to-zod` - pure - zod schema from sample JSON
+- [x] `json-to-go-struct` - pure - Go structs with json tags
+- [x] `yaml-json` - pure - YAML ↔ JSON, multi-doc
+- [x] `json-diff` - pure - semantic diff, ignores key order
 ### Encoding
 
-- [x] `base64` — pure — text ↔ base64/base64url (file mode = browser sub-feature)
-- [x] `url-encoder` — pure — encode/decode component vs URI
-- [x] `timestamp-converter` — pure — unix s/ms/µs/ns ↔ ISO/RFC2822/relative, multi-TZ
-- [x] `number-base` — pure — bin/oct/dec/hex/base36, BigInt
+- [x] `base64` - pure - text ↔ base64/base64url (file mode = browser sub-feature)
+- [x] `url-encoder` - pure - encode/decode component vs URI
+- [x] `timestamp-converter` - pure - unix s/ms/µs/ns ↔ ISO/RFC2822/relative, multi-TZ
+- [x] `number-base` - pure - bin/oct/dec/hex/base36, BigInt
 ### Security
 
-- [x] `webhook-signature-verifier` — pure · S — Stripe/GitHub/Razorpay/Slack/Shopify/generic + diagnostics (**flagship**)
-- [x] `hash-generator` — pure — MD5/SHA-1/SHA-2/SHA-3, hex/base64
-- [x] `hmac-generator` — pure · S — HMAC SHA-1/256/384/512
-- [x] `bcrypt` — pure · S · H — hash + verify, cost 4–14
-- [x] `x509-decoder` — pure — PEM/DER, chain, SANs, expiry countdown, fingerprints
-- [x] `keypair-generator` — pure · S — RSA/ECDSA/Ed25519 → PEM + JWK
-- [x] `secret-generator` — pure · S — passwords/API keys/hex/base64 secrets, entropy
+- [x] `webhook-signature-verifier` - pure · S - Stripe/GitHub/Razorpay/Slack/Shopify/generic + diagnostics (**flagship**)
+- [x] `hash-generator` - pure - MD5/SHA-1/SHA-2/SHA-3, hex/base64
+- [x] `hmac-generator` - pure · S - HMAC SHA-1/256/384/512
+- [x] `bcrypt` - pure · S · H - hash + verify, cost 4–14
+- [x] `x509-decoder` - pure - PEM/DER, chain, SANs, expiry countdown, fingerprints
+- [x] `keypair-generator` - pure · S - RSA/ECDSA/Ed25519 → PEM + JWK
+- [x] `secret-generator` - pure · S - passwords/API keys/hex/base64 secrets, entropy
 ### Backend & Infra
 
-- [x] `pg-explain-visualizer` — pure — EXPLAIN ANALYZE JSON → tree + hotspots (**flagship**)
-- [x] `sql-formatter` — pure — PostgreSQL default, other dialects
-- [x] `curl-converter` — pure · H — curl → fetch/axios/Go/Python/Node
-- [x] `env-diff` — pure · S — compare two .env files, values masked
-- [x] `env-converter` — pure · S — .env ↔ JSON ↔ k8s Secret/ConfigMap ↔ docker -e
-- [x] `docker-run-to-compose` — pure — `docker run …` → compose YAML
-- [x] `cidr-calculator` — pure — IPv4/IPv6 ranges, contains check
-- [x] `chmod-calculator` — pure — symbolic ↔ octal
+- [x] `pg-explain-visualizer` - pure - EXPLAIN ANALYZE JSON → tree + hotspots (**flagship**)
+- [x] `sql-formatter` - pure - PostgreSQL default, other dialects
+- [x] `curl-converter` - pure · H - curl → fetch/axios/Go/Python/Node
+- [x] `env-diff` - pure · S - compare two .env files, values masked
+- [x] `env-converter` - pure · S - .env ↔ JSON ↔ k8s Secret/ConfigMap ↔ docker -e
+- [x] `docker-run-to-compose` - pure - `docker run …` → compose YAML
+- [x] `cidr-calculator` - pure - IPv4/IPv6 ranges, contains check
+- [x] `chmod-calculator` - pure - symbolic ↔ octal
 ### APIs & HTTP
 
-- [x] `openapi-to-ts` — pure · H — OpenAPI 3.0/3.1 → TS types (spike first)
-- [x] `http-status` — pure — lookup + meaning + framework snippets
-- [x] `query-string-parser` — pure — parse/build, nested + arrays
+- [x] `openapi-to-ts` - pure · H - OpenAPI 3.0/3.1 → TS types (spike first)
+- [x] `http-status` - pure - lookup + meaning + framework snippets
+- [x] `query-string-parser` - pure - parse/build, nested + arrays
 ### Text & Regex
 
-- [x] `regex-tester` — pure · H — matches, groups, replace preview, timeout guard
-- [x] `text-diff` — pure — side-by-side + unified
+- [x] `regex-tester` - pure · H - matches, groups, replace preview, timeout guard
+- [x] `text-diff` - pure - side-by-side + unified
 ### Generators
 
-- [x] `uuid-generator` — pure — v4/v7/ULID, bulk, decode timestamp
+- [x] `uuid-generator` - pure - v4/v7/ULID, bulk, decode timestamp
 ### India Stack
 
-- [x] `gstin-validator` — pure — structure + checksum + state
-- [x] `upi-link-generator` — pure — upi:// link + SVG QR
-- [x] `indian-number-format` — pure — lakh/crore, number ↔ words
+- [x] `gstin-validator` - pure - structure + checksum + state
+- [x] `upi-link-generator` - pure - upi:// link + SVG QR
+- [x] `indian-number-format` - pure - lakh/crore, number ↔ words
 
-## P1 — Weeks 1–4 after launch
+## P1 - Weeks 1–4 after launch
 
-- [x] `jwks-verify` — Security · network · S — verify JWT against a JWKS URL
-- [x] `jwt-encoder` — Security · pure · S — sign test tokens
-- [x] `ifsc-lookup` — India · network — bank/branch from IFSC
-- [x] `pan-validator` — India · pure — format + entity type
-- [x] `cron-generator` — Backend · pure — build cron from a UI
-- [x] `timezone-converter` — Encoding · pure — meeting-time grid, IST-first
-- [x] `protobuf-decoder` — Backend · pure — raw wire + .proto typed decode
-- [x] `case-converter` — Text · pure — camel/snake/kebab/pascal/constant
-- [x] `json-to-csv` / `csv-to-json` — JSON & Data · pure
-- [x] `jsonpath-tester` — JSON & Data · pure — JSONPath + jq-like queries
-- [x] `json-schema-validator` — JSON & Data · pure — validate data against a schema (ajv)
-- [x] `json-to-json-schema` — JSON & Data · pure
-- [x] `graphql-formatter` — APIs · pure
-- [x] `har-viewer` — APIs · pure — summarize HAR files (timings, sizes)
-- [x] `http-headers-analyzer` — APIs · pure — paste response headers → security/caching review
-- [x] `cors-debugger` — APIs · pure — paste request + response headers → why CORS fails
-- [x] `user-agent-parser` — APIs · pure
-- [x] `semver-checker` — Backend · pure — does version X satisfy range Y
-- [x] `redis-command-explainer` — Backend · pure — complexity + notes per command
-- [x] `k8s-yaml-validator` — Backend · pure — schema-lint common resources
-- [x] `nginx-config-formatter` — Backend · pure
-- [x] `log-timestamp-normalizer` — Backend · pure — mixed log formats → ISO UTC
-- [x] `go-struct-to-ts` — JSON & Data · pure
-- [x] `sql-to-prisma` / `sql-to-drizzle` — Backend · pure — CREATE TABLE → schema
-- [x] `base32` / `hex-encoder` — Encoding · pure
-- [x] `unicode-inspector` — Text · pure — code points, invisible chars, homoglyphs
-- [x] `string-escape` — Text · pure — JSON/JS/Go/SQL/HTML escaping
-- [x] `fake-data-generator` — Generators · pure — JSON from schema (Indian names/phones option)
-- [x] `totp-generator` — Security · pure · S — TOTP codes from a secret (RFC 6238 vectors)
-- [x] `password-strength` — Security · pure · S — zxcvbn-style estimate
+- [x] `jwks-verify` - Security · network · S - verify JWT against a JWKS URL
+- [x] `jwt-encoder` - Security · pure · S - sign test tokens
+- [x] `ifsc-lookup` - India · network - bank/branch from IFSC
+- [x] `pan-validator` - India · pure - format + entity type
+- [x] `cron-generator` - Backend · pure - build cron from a UI
+- [x] `timezone-converter` - Encoding · pure - meeting-time grid, IST-first
+- [x] `protobuf-decoder` - Backend · pure - raw wire + .proto typed decode
+- [x] `case-converter` - Text · pure - camel/snake/kebab/pascal/constant
+- [x] `json-to-csv` / `csv-to-json` - JSON & Data · pure
+- [x] `jsonpath-tester` - JSON & Data · pure - JSONPath + jq-like queries
+- [x] `json-schema-validator` - JSON & Data · pure - validate data against a schema (ajv)
+- [x] `json-to-json-schema` - JSON & Data · pure
+- [x] `graphql-formatter` - APIs · pure
+- [x] `har-viewer` - APIs · pure - summarize HAR files (timings, sizes)
+- [x] `http-headers-analyzer` - APIs · pure - paste response headers → security/caching review
+- [x] `cors-debugger` - APIs · pure - paste request + response headers → why CORS fails
+- [x] `user-agent-parser` - APIs · pure
+- [x] `semver-checker` - Backend · pure - does version X satisfy range Y
+- [x] `redis-command-explainer` - Backend · pure - complexity + notes per command
+- [x] `k8s-yaml-validator` - Backend · pure - schema-lint common resources
+- [x] `nginx-config-formatter` - Backend · pure
+- [x] `log-timestamp-normalizer` - Backend · pure - mixed log formats → ISO UTC
+- [x] `go-struct-to-ts` - JSON & Data · pure
+- [x] `sql-to-prisma` / `sql-to-drizzle` - Backend · pure - CREATE TABLE → schema
+- [x] `base32` / `hex-encoder` - Encoding · pure
+- [x] `unicode-inspector` - Text · pure - code points, invisible chars, homoglyphs
+- [x] `string-escape` - Text · pure - JSON/JS/Go/SQL/HTML escaping
+- [x] `fake-data-generator` - Generators · pure - JSON from schema (Indian names/phones option)
+- [x] `totp-generator` - Security · pure · S - TOTP codes from a secret (RFC 6238 vectors)
+- [x] `password-strength` - Security · pure · S - zxcvbn-style estimate
 
-- [x] `mime-lookup` — APIs · pure — extension ↔ MIME type (mime-db), Content-Type advice; powers /mime/ pages
+- [x] `mime-lookup` - APIs · pure - extension ↔ MIME type (mime-db), Content-Type advice; powers /mime/ pages
 
-## P2 — Ideas pool
+## P2 - Ideas pool
 
 `kafka-config-explainer`, `pg-conn-string-parser`, `dsn-converter`, `aws-arn-parser`, `iam-policy-explainer`, `s3-presign-decoder`, `github-actions-cron`, `dockerfile-linter`, `gitignore-generator`, `commit-message-linter`, `markdown-table-generator`, `mermaid-live`, `ascii-tree-from-paths`, `color-converter`, `svg-optimizer` (browser), `image-to-base64` (browser), `qr-generator`, `e164-phone-formatter`, `aadhaar-format-masker` (mask only, never validate or store), `ist-business-days`, `razorpay-order-mock`, `upi-vpa-validator`.
 
 ## Programmatic page datasets (M3)
 
-- [x] `src/content/cron.json` — ~150 expressions (every-N-minutes, hourly, weekdays, month ends, common k8s/GitHub Actions schedules) — 140 curated, `/cron/` index + `/cron/<slug>/` pages
-- [x] `src/content/http-status.json` — all registered codes + framework snippets — built from the http-status tool's own dataset (no copy): 71 `/http-status/<code>/` pages + index
-- [x] `src/content/regex.json` — ~60 patterns (email, URL, IPv4/6, UUID, semver, Indian mobile, PAN, GSTIN, pincode, IFSC…) with tests — 68 patterns, `/regex/` pages; snippets in JS/Python/Go/Java are compiled and run against every example
-- [x] `src/content/mime.json` — extension ↔ MIME — 96 extensions; the type data comes from mime-db through the new `mime-lookup` tool, `/mime/<ext>/` pages
-- [x] `src/content/chmod.json` — common modes — 48 modes with real uses (incl. setuid/setgid/sticky), `/chmod/<mode>/` pages; rare modes left to the calculator rather than thin pages
+- [x] `src/content/cron.json` - ~150 expressions (every-N-minutes, hourly, weekdays, month ends, common k8s/GitHub Actions schedules) - 140 curated, `/cron/` index + `/cron/<slug>/` pages
+- [x] `src/content/http-status.json` - all registered codes + framework snippets - built from the http-status tool's own dataset (no copy): 71 `/http-status/<code>/` pages + index
+- [x] `src/content/regex.json` - ~60 patterns (email, URL, IPv4/6, UUID, semver, Indian mobile, PAN, GSTIN, pincode, IFSC…) with tests - 68 patterns, `/regex/` pages; snippets in JS/Python/Go/Java are compiled and run against every example
+- [x] `src/content/mime.json` - extension ↔ MIME - 96 extensions; the type data comes from mime-db through the new `mime-lookup` tool, `/mime/<ext>/` pages
+- [x] `src/content/chmod.json` - common modes - 48 modes with real uses (incl. setuid/setgid/sticky), `/chmod/<mode>/` pages; rare modes left to the calculator rather than thin pages

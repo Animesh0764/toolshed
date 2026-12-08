@@ -184,7 +184,7 @@ export default defineTool({
   ],
   related: ["cron-explainer", "timezone-converter", "timestamp-converter", "docker-run-to-compose"],
   seo: {
-    title: "Cron Expression Generator — crontab, Quartz, AWS, GitHub",
+    title: "Cron Expression Generator - crontab, Quartz, AWS, GitHub",
     description:
       "Build a cron expression by choosing how often a job runs. Get crontab, Kubernetes, GitHub Actions, Quartz and AWS EventBridge syntax, plus the next run times.",
     intro:

@@ -309,7 +309,7 @@ export default defineTool({
     },
   ],
   seo: {
-    title: "Protobuf Decoder — to JSON, with or without a .proto",
+    title: "Protobuf Decoder - to JSON, with or without a .proto",
     description:
       "Decode Protocol Buffers messages from hex, base64 or gRPC frames. Paste a .proto for typed JSON, or decode raw by wire type like protoc --decode_raw.",
     intro:

@@ -158,7 +158,7 @@ export default defineTool({
   ],
   related: ["text-diff", "url-encoder", "json-formatter", "http-status"],
   seo: {
-    title: "Regex Tester — JavaScript regular expressions online",
+    title: "Regex Tester - JavaScript regular expressions online",
     description:
       "Test JavaScript regular expressions in your browser: matches and named groups, replace and split previews, a plain-English explanation and ReDoS warnings.",
     intro:

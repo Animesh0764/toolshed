@@ -84,7 +84,7 @@ export default defineTool({
   ],
   related: ["json-diff", "yaml-json", "json-to-typescript", "json-to-zod"],
   seo: {
-    title: "JSON Formatter & Validator — exact error positions",
+    title: "JSON Formatter & Validator - exact error positions",
     description:
       "Format, validate, minify and sort JSON in your browser. Shows the line and column of every syntax error, keeps big numbers exact, and flags duplicate keys.",
     intro:

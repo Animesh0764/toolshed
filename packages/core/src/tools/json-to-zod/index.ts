@@ -81,7 +81,7 @@ export default defineTool({
   ],
   related: ["json-to-typescript", "json-to-go-struct", "json-formatter", "openapi-to-ts"],
   seo: {
-    title: "JSON to Zod — generate zod schemas from JSON",
+    title: "JSON to Zod - generate zod schemas from JSON",
     description:
       "Turn JSON examples into zod schemas with inferred TypeScript types. Supports zod 4 and 3, optional and nullable fields, and email, URL, UUID and date formats.",
     intro:

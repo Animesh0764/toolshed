@@ -36,7 +36,7 @@ const sourceText =
 
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const url = `${site}/mime/${ext}/`;
-const title = pageTitle(`.${ext} MIME type — ${out.type}`.length <= 60 ? `.${ext} MIME type — ${out.type}` : `.${ext} MIME type`);
+const title = pageTitle(`.${ext} MIME type - ${out.type}`.length <= 60 ? `.${ext} MIME type - ${out.type}` : `.${ext} MIME type`);
 const description =
   `The MIME type for .${ext} files is ${out.type}. Content-Type header to send, server configuration for nginx, Apache, Express and S3, and common pitfalls.`
     .slice(0, 160)

@@ -1,5 +1,5 @@
 /**
- * pnpm check:budgets — every tool page against the TRD §11 budgets, on an existing `apps/web/dist` build.
+ * pnpm check:budgets - every tool page against the TRD §11 budgets, on an existing `apps/web/dist` build.
  * Initial JS ≤ 90 KB gz on every tool page; each tool's own chunk ≤ 150 KB gz unless the tool is `heavy`
  * (heavy tools run in the Worker and may be larger). CI runs this after the build.
  */

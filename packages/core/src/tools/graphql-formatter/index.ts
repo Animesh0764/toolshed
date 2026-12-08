@@ -211,7 +211,7 @@ export default defineTool({
   ],
   related: ["json-formatter", "sql-formatter", "openapi-to-ts", "curl-converter"],
   seo: {
-    title: "GraphQL Formatter — prettify, minify and check queries",
+    title: "GraphQL Formatter - prettify, minify and check queries",
     description:
       "Format or minify GraphQL queries, mutations, fragments and schemas. Shows syntax errors with line and column, query depth, unused variables and fragments.",
     intro:

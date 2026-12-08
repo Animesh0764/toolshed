@@ -105,7 +105,7 @@ export default defineTool({
   ],
   related: ["json-to-typescript", "json-to-zod", "yaml-json", "http-status", "curl-converter"],
   seo: {
-    title: "OpenAPI to TypeScript — types from your API spec",
+    title: "OpenAPI to TypeScript - types from your API spec",
     description:
       "Generate TypeScript interfaces from an OpenAPI 3.0 or 3.1 document in your browser: component schemas plus path, query, body and response types per operation.",
     intro:

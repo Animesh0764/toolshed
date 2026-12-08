@@ -144,7 +144,7 @@ export default defineTool({
     },
   ],
   seo: {
-    title: "bcrypt Generator & Checker — hash and verify passwords",
+    title: "bcrypt Generator & Checker - hash and verify passwords",
     description:
       "Create bcrypt password hashes with a chosen cost, or check whether a password matches a $2a$, $2b$ or $2y$ hash. Runs in your browser in a background worker.",
     intro:

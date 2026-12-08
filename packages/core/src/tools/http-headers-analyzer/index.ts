@@ -282,7 +282,7 @@ export default defineTool({
     { label: "RFC 9111: HTTP Caching", url: "https://www.rfc-editor.org/rfc/rfc9111" },
   ],
   seo: {
-    title: "HTTP Headers Analyzer — security and caching review",
+    title: "HTTP Headers Analyzer - security and caching review",
     description:
       "Paste HTTP response headers to check security (CSP, HSTS, framing, nosniff, cookie flags) and caching (Cache-Control, ETag, Vary), with concrete fixes.",
     intro:

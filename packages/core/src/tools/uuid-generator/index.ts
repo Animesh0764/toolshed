@@ -254,7 +254,7 @@ export default defineTool({
   ],
   related: ["secret-generator", "timestamp-converter", "hash-generator", "number-base"],
   seo: {
-    title: "UUID Generator — v4, v7 and ULID, bulk and decoder",
+    title: "UUID Generator - v4, v7 and ULID, bulk and decoder",
     description:
       "Generate UUID v7, UUID v4 and ULIDs in bulk with secure randomness, or paste any UUID or ULID to see its version, variant and embedded creation timestamp.",
     intro:

@@ -321,7 +321,7 @@ export type Role = string;
   ],
   related: ["json-to-go-struct", "json-to-typescript", "openapi-to-ts", "json-to-zod"],
   seo: {
-    title: "Go Struct to TypeScript — follows encoding/json rules",
+    title: "Go Struct to TypeScript - follows encoding/json rules",
     description:
       "Convert Go structs to TypeScript interfaces that match the JSON your Go API sends: json tags, omitempty, ignored fields, embedded structs, pointers and slices.",
     intro:

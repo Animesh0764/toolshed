@@ -93,7 +93,7 @@ export default defineTool({
   related: ["json-formatter", "json-diff", "json-schema-validator", "regex-tester"],
   references: [{ label: "RFC 9535: JSONPath", url: "https://www.rfc-editor.org/rfc/rfc9535" }],
   seo: {
-    title: "JSONPath Tester — RFC 9535 queries, filters and slices",
+    title: "JSONPath Tester - RFC 9535 queries, filters and slices",
     description:
       "Test JSONPath expressions against JSON in your browser: names, wildcards, recursive descent, slices, filters with comparisons, and length, count, match, search.",
     intro:

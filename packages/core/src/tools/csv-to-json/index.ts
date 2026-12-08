@@ -141,7 +141,7 @@ export default defineTool({
   ],
   related: ["json-to-csv", "json-formatter", "json-to-typescript", "yaml-json"],
   seo: {
-    title: "CSV to JSON Converter — typed, nested, Excel-friendly",
+    title: "CSV to JSON Converter - typed, nested, Excel-friendly",
     description:
       "Convert CSV or TSV to a JSON array in your browser. Detects the delimiter, handles quoted fields, types numbers and booleans, keeps IDs and zip codes intact.",
     intro:

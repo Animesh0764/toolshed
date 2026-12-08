@@ -129,7 +129,7 @@ export default defineTool({
   ],
   related: ["json-to-typescript", "json-to-go-struct", "regex-tester", "text-diff", "string-escape"],
   seo: {
-    title: "Case Converter — camelCase, snake_case, kebab-case",
+    title: "Case Converter - camelCase, snake_case, kebab-case",
     description:
       "Convert variable names and text between camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, Title Case and more. Handles acronyms like XMLHttpRequest.",
     intro:

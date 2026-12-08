@@ -157,7 +157,7 @@ export default defineTool({
   ],
   related: ["timestamp-converter", "cron-explainer", "indian-number-format", "uuid-generator"],
   seo: {
-    title: "Time Zone Converter — IST to EST, PST, GMT and more",
+    title: "Time Zone Converter - IST to EST, PST, GMT and more",
     description:
       "Convert a time between IST and any time zone, with DST handled, and see a 24-hour grid of working hours to find meeting slots that suit everyone.",
     intro:

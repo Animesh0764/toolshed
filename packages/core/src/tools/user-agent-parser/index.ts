@@ -207,7 +207,7 @@ export default defineTool({
   ],
   related: ["http-headers-analyzer", "cors-debugger", "http-status", "curl-converter"],
   seo: {
-    title: "User-Agent Parser — browser, OS, device and bots",
+    title: "User-Agent Parser - browser, OS, device and bots",
     description:
       "Parse a User-Agent string into browser, version, engine, OS, device type, and detect crawlers, AI bots and HTTP clients. Explains Chrome's reduced user agents.",
     intro:

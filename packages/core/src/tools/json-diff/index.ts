@@ -142,7 +142,7 @@ export default defineTool({
   ],
   related: ["json-formatter", "text-diff", "yaml-json", "env-diff"],
   seo: {
-    title: "JSON Diff — compare JSON and get a JSON Patch",
+    title: "JSON Diff - compare JSON and get a JSON Patch",
     description:
       "Compare two JSON documents in your browser. Ignores key order, matches array items by position, key or content, and outputs an RFC 6902 JSON Patch.",
     intro:

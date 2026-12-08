@@ -216,7 +216,7 @@ export default defineTool({
   ],
   related: ["env-diff", "yaml-json", "docker-run-to-compose", "base64"],
   seo: {
-    title: ".env Converter — to JSON, Kubernetes Secret, docker",
+    title: ".env Converter - to JSON, Kubernetes Secret, docker",
     description:
       "Convert .env files to JSON, Kubernetes Secrets and ConfigMaps, docker run -e flags, compose environment blocks, shell exports or GitHub Actions env, and back.",
     intro:

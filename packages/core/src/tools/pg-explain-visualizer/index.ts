@@ -104,7 +104,7 @@ export default defineTool({
   ],
   related: ["sql-formatter", "json-formatter", "text-diff", "cron-explainer"],
   seo: {
-    title: "Postgres EXPLAIN Visualizer — find the slow node",
+    title: "Postgres EXPLAIN Visualizer - find the slow node",
     description:
       "Paste PostgreSQL EXPLAIN ANALYZE JSON to see the plan as a tree with each node's own time, row misestimates, disk sorts and seq scans, and what to fix.",
     intro:

@@ -81,7 +81,7 @@ export default defineTool({
   ],
   related: ["json-to-zod", "json-to-go-struct", "json-formatter", "openapi-to-ts", "yaml-json"],
   seo: {
-    title: "JSON to TypeScript — interfaces from API responses",
+    title: "JSON to TypeScript - interfaces from API responses",
     description:
       "Paste JSON and get TypeScript interfaces or type aliases. Merges several samples to find optional and nullable fields, and names nested types for you.",
     intro:

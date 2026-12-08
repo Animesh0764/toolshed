@@ -84,7 +84,7 @@ export default defineTool({
   ],
   related: ["json-to-typescript", "json-to-zod", "json-formatter", "yaml-json"],
   seo: {
-    title: "JSON to Go Struct — generate Go types with json tags",
+    title: "JSON to Go Struct - generate Go types with json tags",
     description:
       "Convert JSON to Go structs with json tags in your browser. Go-style names (ID, URL), omitempty for optional fields, pointers for nulls, gofmt-aligned output.",
     intro:

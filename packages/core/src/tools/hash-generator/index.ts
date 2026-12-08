@@ -165,7 +165,7 @@ export default defineTool({
     { label: "W3C Subresource Integrity", url: "https://www.w3.org/TR/SRI/" },
   ],
   seo: {
-    title: "Hash Generator — MD5, SHA-256, SHA-512, SHA-3 online",
+    title: "Hash Generator - MD5, SHA-256, SHA-512, SHA-3 online",
     description:
       "Generate MD5, SHA-1, SHA-256, SHA-512, SHA-3 and Keccak-256 hashes of text, hex or base64 in your browser, and check a file checksum against an expected digest.",
     intro:

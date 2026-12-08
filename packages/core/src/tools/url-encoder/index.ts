@@ -161,7 +161,7 @@ export default defineTool({
   ],
   related: ["query-string-parser", "base64", "http-status", "curl-converter"],
   seo: {
-    title: "URL Encode & Decode — percent-encoding with UTF-8",
+    title: "URL Encode & Decode - percent-encoding with UTF-8",
     description:
       "URL-encode or decode text in your browser. Choose encodeURIComponent, strict RFC 3986, form (+ for spaces) or whole-URL rules, and catch double encoding.",
     intro:

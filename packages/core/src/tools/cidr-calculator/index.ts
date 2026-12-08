@@ -252,7 +252,7 @@ export default defineTool({
     },
   ],
   seo: {
-    title: "CIDR & Subnet Calculator — IPv4, IPv6, AWS, Azure, GCP",
+    title: "CIDR & Subnet Calculator - IPv4, IPv6, AWS, Azure, GCP",
     description:
       "Calculate network, netmask, broadcast and usable hosts for IPv4 or IPv6 CIDRs, with AWS, Azure and GCP reserved addresses, subnet splits and range to CIDR.",
     intro:

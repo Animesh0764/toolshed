@@ -166,7 +166,7 @@ export function convertSpec(
         let name = typeName((op.operationId as string | undefined) ?? `${method} ${path.replace(/\{([^}]+)\}/g, "by $1")}`);
         for (let i = 2; seen.has(name); i++) name = `${name}${i}`;
         seen.add(name);
-        const lines: string[] = [`// ${method.toUpperCase()} ${path}${op.summary ? ` — ${op.summary}` : ""}`];
+        const lines: string[] = [`// ${method.toUpperCase()} ${path}${op.summary ? ` - ${op.summary}` : ""}`];
         const params = [...shared, ...((op.parameters ?? []) as Schema[])]
           .map((p) => (p.$ref ? (resolve(ctx, p.$ref as string) as Schema) : p))
           .filter(Boolean);

@@ -160,7 +160,7 @@ export default defineTool({
     },
   ],
   seo: {
-    title: "Redis Command Explainer — time complexity and pitfalls",
+    title: "Redis Command Explainer - time complexity and pitfalls",
     description:
       "Paste Redis commands to see what each does, its Big-O time complexity, whether it writes or blocks, and pitfalls like KEYS, locks without TTL and DEL.",
     intro:

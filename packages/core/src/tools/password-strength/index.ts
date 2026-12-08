@@ -163,7 +163,7 @@ export default defineTool({
     { label: "NIST SP 800-63B: memorized secrets", url: "https://pages.nist.gov/800-63-4/sp800-63b.html" },
   ],
   seo: {
-    title: "Password Strength Checker — realistic crack times",
+    title: "Password Strength Checker - realistic crack times",
     description:
       "Check how strong a password really is with zxcvbn: common passwords, words, l33t, keyboard patterns and dates, with crack times for online and offline attacks.",
     intro:

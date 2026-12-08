@@ -34,7 +34,7 @@ export const testerInput = (e: RegexEntry) => ({
 });
 
 export function regexTitle(e: RegexEntry): string {
-  const t = `${e.name} regex — pattern, tests, code`;
+  const t = `${e.name} regex - pattern, tests, code`;
   if (t.length <= 60) return t;
   const s = `${e.name.replace(/\s*\(.*\)$/, "")} regex`;
   return s.length <= 60 ? s : s.slice(0, 60);

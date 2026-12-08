@@ -116,7 +116,7 @@ export default defineTool({
   ],
   related: ["gstin-validator", "ifsc-lookup", "indian-number-format", "upi-link-generator"],
   seo: {
-    title: "PAN Validator — check PAN card number format",
+    title: "PAN Validator - check PAN card number format",
     description:
       "Validate an Indian PAN number's format in your browser and see the holder type from its 4th character: individual, company, firm, HUF or trust. Nothing is sent.",
     intro:

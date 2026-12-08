@@ -416,7 +416,7 @@ export default defineTool({
   ],
   related: ["json-to-json-schema", "json-schema-validator", "uuid-generator", "gstin-validator"],
   seo: {
-    title: "Fake Data Generator — realistic JSON from a JSON Schema",
+    title: "Fake Data Generator - realistic JSON from a JSON Schema",
     description:
       "Generate realistic fake JSON records from a JSON Schema: names, emails, phones, addresses, dates, UUIDs, and Indian PAN and GSTIN, reproducible with a seed.",
     intro:

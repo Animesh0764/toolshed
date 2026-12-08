@@ -8,7 +8,7 @@ import { createServer, VERSION } from "./server";
 if (!isolatedWorkerMain()) await start();
 
 async function start() {
-  const HELP = `toolshed-mcp ${VERSION} — Toolshed tools over MCP (stdio)
+  const HELP = `toolshed-mcp ${VERSION} - Toolshed tools over MCP (stdio)
 
   --expose a,b        register these tools directly (in addition to the meta tools)
   --category c[,d]    register every tool in these categories directly

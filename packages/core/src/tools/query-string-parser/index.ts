@@ -259,7 +259,7 @@ export default defineTool({
   ],
   related: ["url-encoder", "http-status", "curl-converter", "json-formatter"],
   seo: {
-    title: "Query String Parser — URL parameters to JSON and back",
+    title: "Query String Parser - URL parameters to JSON and back",
     description:
       "Parse a URL or query string into a parameter table and nested JSON (a[b]=1, a[]=1), strip tracking parameters, or build a query string from a JSON object.",
     intro:

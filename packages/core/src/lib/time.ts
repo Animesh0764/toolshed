@@ -38,7 +38,7 @@ export function isValidTimeZone(tz: string): boolean {
   }
 }
 
-/** "2026-12-10 09:00:00 (Thu) +05:30" — stable, sortable, locale-independent. */
+/** "2026-12-10 09:00:00 (Thu) +05:30" - stable, sortable, locale-independent. */
 export function formatInZone(date: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,

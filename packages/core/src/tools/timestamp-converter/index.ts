@@ -215,7 +215,7 @@ export default defineTool({
   ],
   related: ["cron-explainer", "jwt-decoder", "number-base", "timezone-converter"],
   seo: {
-    title: "Unix Timestamp Converter — epoch to date in any timezone",
+    title: "Unix Timestamp Converter - epoch to date in any timezone",
     description:
       "Convert Unix timestamps in seconds, milliseconds, microseconds or nanoseconds to ISO dates in UTC, IST or any timezone, and convert dates back to epoch time.",
     intro:

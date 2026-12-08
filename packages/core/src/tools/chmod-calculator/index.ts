@@ -223,7 +223,7 @@ export default defineTool({
   ],
   related: ["number-base", "cidr-calculator", "env-diff", "docker-run-to-compose"],
   seo: {
-    title: "chmod Calculator — 755, 644, rwxr-xr-x converter",
+    title: "chmod Calculator - 755, 644, rwxr-xr-x converter",
     description:
       "Convert Linux file permissions between octal (755, 0644), symbolic (rwxr-xr-x), ls -l output and chmod syntax, including setuid, setgid and the sticky bit.",
     intro:

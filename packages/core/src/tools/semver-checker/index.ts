@@ -142,7 +142,7 @@ export default defineTool({
     { label: "npm semver: ranges", url: "https://github.com/npm/node-semver#ranges" },
   ],
   seo: {
-    title: "Semver Range Checker — what ^1.2.3 and ~1.2 match",
+    title: "Semver Range Checker - what ^1.2.3 and ~1.2 match",
     description:
       "Check which versions satisfy an npm semver range, see the range in plain English (^1.2.3 = >=1.2.3 <2.0.0), and understand prereleases and 0.x carets.",
     intro:

@@ -269,7 +269,7 @@ export default defineTool({
     { label: "CA/Browser Forum Baseline Requirements", url: "https://cabforum.org/working-groups/server/baseline-requirements/" },
   ],
   seo: {
-    title: "X.509 Certificate Decoder — PEM, chain and expiry check",
+    title: "X.509 Certificate Decoder - PEM, chain and expiry check",
     description:
       "Decode PEM certificates in your browser: subject, issuer, SANs, expiry, key type and fingerprints, with checks for chain order, signatures and hostnames.",
     intro:

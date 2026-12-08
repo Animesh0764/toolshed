@@ -216,7 +216,7 @@ export default defineTool({
     { label: "RFC 8725: JWT Best Current Practices", url: "https://www.rfc-editor.org/rfc/rfc8725" },
   ],
   seo: {
-    title: "Verify JWT with JWKS — URL, issuer or pasted keys",
+    title: "Verify JWT with JWKS - URL, issuer or pasted keys",
     description:
       "Verify a JWT against a JWKS URL or an OIDC issuer (Auth0, Cognito, Google, Okta, Keycloak): finds the key by kid, checks the signature, iss, aud and expiry.",
     intro:

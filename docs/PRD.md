@@ -1,4 +1,4 @@
-# PRD — Toolshed (working name)
+# PRD - Toolshed (working name)
 
 > Developer tools that run in your browser, in your terminal, and inside your AI agent.
 > Status: Draft v1.0 · Owner: Animesh · Last updated: 2026-12-04
@@ -76,7 +76,7 @@ There's also a wedge for Indian developers, which no competitor serves: GSTIN va
 5. **Explains, not just transforms:** every output has a human-readable layer (for example, a cron in plain English, JWT `exp` as relative time, EXPLAIN hotspots).
 6. **Taste:** Linear, Raycast and Resend are the benchmarks. Dark by default, dense, monospace data and quiet chrome. **No** cream backgrounds, gradient blobs, bento grids or AI-default looks.
 
-## 5. Scope — features
+## 5. Scope - features
 
 ### 5.1 Web app
 
@@ -134,14 +134,14 @@ There's also a wedge for Indian developers, which no competitor serves: GSTIN va
 
 **F11. Changelog** (`/changelog/`): weekly tool drops. Doubles as SEO and content for X.
 
-### 5.2 CLI — `npx toolshed-cli`
+### 5.2 CLI - `npx toolshed-cli`
 
 - `toolshed <slug> [primary-input] [--option value]`, for example `toolshed jwt-decoder eyJ…`, or `cat payload.json | toolshed json-formatter -` .
 - `toolshed list [--category x]`, `toolshed search <query>`, `toolshed describe <slug>`.
 - Output: pretty by default with color on a TTY, `--json` for machine-readable output, and exit code 1 on validation failure (for example, a bad signature). That makes it usable in scripts and CI.
 - Aliases: `toolshed jwt`, `toolshed cron`, and so on (from `aliases`).
 
-### 5.3 MCP server — `toolshed-mcp`
+### 5.3 MCP server - `toolshed-mcp`
 
 - Install in Claude Code: `claude mcp add toolshed -- npx -y toolshed-mcp`
 - **Default mode (meta-tools, to avoid flooding the agent's context):**
@@ -178,7 +178,7 @@ The full list with priorities lives in `docs/BACKLOG.md`. **P0 = needed for laun
 ### 6.3 SEO strategy
 
 - **URLs:** `/tools/<slug>/` (canonical), `/<category>/`, plus the programmatic patterns below. Slugs match search terms ("jwt-decoder", not "jwt-tool").
-- **Per tool page:** unique `<title>` (≤60 chars, pattern `<Tool name> — <benefit> | Toolshed`), meta description (120–160 chars), one H1, ≥300 words of explainer content below the tool, ≥3 FAQs, ≥3 related tools, JSON-LD (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`), and a build-generated OG image.
+- **Per tool page:** unique `<title>` (≤60 chars, pattern `<Tool name> - <benefit> | Toolshed`), meta description (120–160 chars), one H1, ≥300 words of explainer content below the tool, ≥3 FAQs, ≥3 related tools, JSON-LD (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`), and a build-generated OG image.
 - **Programmatic pages (the long-tail moat), each a real working page rather than thin content:**
   - `/cron/every-5-minutes/`, `/cron/0-9-*-*-1-5/` → the cron explainer pre-filled with that expression, plus plain English, next runs and common variants. Start with ~150 curated expressions.
   - `/http-status/<code>/` → meaning, when to use it, framework snippets (Express/Go/FastAPI). ~65 pages.
@@ -218,7 +218,7 @@ Sponsor pricing is set after we have 30 days of traffic data.
 - Weekly "N new tools" drops (X thread + changelog). Each tool gets a 10–20s clip.
 - Programmatic SEO rollout in waves of about 100 pages.
 
-## 9. Definition of Done — per tool
+## 9. Definition of Done - per tool
 
 A tool is shippable only if **all** of these hold. CI enforces every item that can be automated.
 
@@ -247,11 +247,11 @@ Targets (assumptions to revisit after launch): week 1 ≥1M X impressions and �
 
 | Phase                   | Scope                                                                                                                                                                    | Exit criteria                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
-| **M0 — Foundation**     | Monorepo, tool contract, registry, auto-UI, tool page template, ⌘K, CI gates, 3 reference tools (JSON formatter, JWT decoder, Cron explainer) end-to-end on all surfaces | All 3 pass the DoD, deployed to a preview URL |
-| **M1 — Launch catalog** | ~30 P0 tools via the tool-factory loop, home/category/agents pages, OG images, PWA, sponsor slot, analytics                                                              | DoD green for all P0, Lighthouse ≥95          |
-| **M2 — Launch**         | npm publish for CLI and MCP, launch video, posts                                                                                                                         | Live on the domain, launch posted             |
-| **M3 — SEO & cadence**  | Programmatic pages (cron/http-status/regex/mime/chmod), P1 tools, content sniffing in ⌘K                                                                                 | 500+ indexed pages, 100+ tools                |
-| **M4 — API**            | Hosted API + remote MCP, API keys, billing                                                                                                                               | First paid API customer                       |
+| **M0 - Foundation**     | Monorepo, tool contract, registry, auto-UI, tool page template, ⌘K, CI gates, 3 reference tools (JSON formatter, JWT decoder, Cron explainer) end-to-end on all surfaces | All 3 pass the DoD, deployed to a preview URL |
+| **M1 - Launch catalog** | ~30 P0 tools via the tool-factory loop, home/category/agents pages, OG images, PWA, sponsor slot, analytics                                                              | DoD green for all P0, Lighthouse ≥95          |
+| **M2 - Launch**         | npm publish for CLI and MCP, launch video, posts                                                                                                                         | Live on the domain, launch posted             |
+| **M3 - SEO & cadence**  | Programmatic pages (cron/http-status/regex/mime/chmod), P1 tools, content sniffing in ⌘K                                                                                 | 500+ indexed pages, 100+ tools                |
+| **M4 - API**            | Hosted API + remote MCP, API keys, billing                                                                                                                               | First paid API customer                       |
 
 ## 12. Risks & mitigations
 

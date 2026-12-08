@@ -189,7 +189,7 @@ export default defineTool({
     { label: "RFC 2104: HMAC", url: "https://www.rfc-editor.org/rfc/rfc2104" },
   ],
   seo: {
-    title: "Webhook Signature Verifier — Stripe, GitHub, Slack",
+    title: "Webhook Signature Verifier - Stripe, GitHub, Slack",
     description:
       "Verify Stripe, GitHub, Slack, Shopify, Razorpay and Svix webhook signatures in your browser, and see why one fails: re-serialized body, newline, wrong secret.",
     intro:

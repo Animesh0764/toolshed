@@ -510,7 +510,7 @@ spec:
     { label: "Object names and IDs", url: "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/" },
   ],
   seo: {
-    title: "Kubernetes YAML Validator — lint manifests online",
+    title: "Kubernetes YAML Validator - lint manifests online",
     description:
       "Validate Kubernetes manifests: removed API versions for your cluster, selector mismatches, unquoted env values, invalid names and best-practice warnings.",
     intro:

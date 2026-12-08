@@ -187,7 +187,7 @@ export default defineTool({
     { label: "RFC 5656: ECDSA in SSH", url: "https://www.rfc-editor.org/rfc/rfc5656" },
   ],
   seo: {
-    title: "Key Pair Generator — Ed25519, ECDSA, RSA to PEM and JWK",
+    title: "Key Pair Generator - Ed25519, ECDSA, RSA to PEM and JWK",
     description:
       "Generate Ed25519, ECDSA P-256/384/521 or RSA key pairs in your browser and export PEM (PKCS#8, SPKI), JWK, a JWKS, an OpenSSH public key and the JWK thumbprint.",
     intro:

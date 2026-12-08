@@ -151,7 +151,7 @@ export default defineTool({
   ],
   related: ["base64", "base32", "number-base", "hash-generator", "string-escape"],
   seo: {
-    title: "Hex Encode & Decode — text to hex and hex dumps",
+    title: "Hex Encode & Decode - text to hex and hex dumps",
     description:
       "Convert text to hexadecimal and back in your browser. Output plain, spaced, colon, 0x, \\x, C array or xxd-style dumps; decode hex in any of those formats.",
     intro:

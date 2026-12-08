@@ -182,7 +182,7 @@ export default defineTool({
   ],
   related: ["docker-run-to-compose", "k8s-yaml-validator", "http-headers-analyzer", "cors-debugger"],
   seo: {
-    title: "Nginx Config Formatter — beautify and check nginx.conf",
+    title: "Nginx Config Formatter - beautify and check nginx.conf",
     description:
       "Format nginx.conf with consistent indentation, keep comments, and catch real mistakes: missing semicolons, alias traversal, add_header inheritance and old TLS.",
     intro:

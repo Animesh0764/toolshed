@@ -151,7 +151,7 @@ export default defineTool({
     { label: "Crockford base32", url: "https://www.crockford.com/base32.html" },
   ],
   seo: {
-    title: "Base32 Encode & Decode — RFC 4648, base32hex, Crockford",
+    title: "Base32 Encode & Decode - RFC 4648, base32hex, Crockford",
     description:
       "Encode and decode base32 in your browser: standard RFC 4648 (TOTP secrets), base32hex and Crockford base32 (ULIDs). Handles UTF-8 and shows binary as hex.",
     intro:

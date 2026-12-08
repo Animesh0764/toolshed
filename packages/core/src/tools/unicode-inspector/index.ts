@@ -260,7 +260,7 @@ export default defineTool({
   ],
   related: ["text-diff", "string-escape", "regex-tester", "hex-encoder", "case-converter"],
   seo: {
-    title: "Unicode Inspector — find invisible and look-alike characters",
+    title: "Unicode Inspector - find invisible and look-alike characters",
     description:
       "Inspect every code point in a string: zero-width and no-break spaces, bidi controls, Cyrillic and Greek look-alikes, scripts, UTF-8 bytes and grapheme counts.",
     intro:
