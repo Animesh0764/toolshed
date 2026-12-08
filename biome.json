@@ -9,6 +9,7 @@
       "!**/.turbo",
       "!test-results",
       "!playwright-report",
+      "!.lighthouseci",
       "!**/node_modules",
       "!packages/core/src/registry.ts",
       "!packages/core/src/meta.ts",

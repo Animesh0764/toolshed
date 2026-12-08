@@ -8,7 +8,7 @@
   --border-strong: #31343c;
   --text: #e8e9ec;
   --text-dim: #8b8f99;
-  --text-faint: #5d616b;
+  --text-faint: #7f838d; /* ≥ 4.5:1 on every dark surface (WCAG AA) */
   --accent: #7c9cff;
   --accent-dim: #7c9cff26;
   --ok: #3ecf8e;
@@ -34,7 +34,7 @@
   --border-strong: #d4d4d8;
   --text: #18181b;
   --text-dim: #5f6068;
-  --text-faint: #8e8f97;
+  --text-faint: #6b6c74; /* ≥ 4.5:1 on every light surface (WCAG AA) */
   --accent: #3b5bdb;
   --accent-dim: #3b5bdb1a;
   --ok: #1a8f5a;

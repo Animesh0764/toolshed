@@ -3,9 +3,9 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-// "toolshed.dev" is a placeholder until the final name/domain is chosen (PRD §13).
+// Cloudflare Workers URL; change here (and in public/robots.txt) if a custom domain is added.
 export default defineConfig({
-  site: "https://toolshed.dev",
+  site: "https://toolshed.pulseapi.workers.dev",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },

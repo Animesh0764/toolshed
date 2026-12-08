@@ -137,12 +137,15 @@
     white-space: pre;
     tab-size: 2;
   }
+  /* Always underlined: colour alone doesn't set links apart from body text (WCAG 1.4.1). */
   .link {
     color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
     text-underline-offset: 3px;
   }
   .link:hover {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   /* Long-form SEO content */

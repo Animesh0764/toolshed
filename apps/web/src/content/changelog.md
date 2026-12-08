@@ -1,3 +1,9 @@
+## 2026-12-08
+
+- **Live** at toolshed.pulseapi.workers.dev. The CLI and MCP server are on npm as `toolshed-cli` and `toolshed-mcp`, MIT-licensed.
+- **Accessibility:** secondary text has stronger contrast and links inside text are underlined.
+- `toolshed --version` and `toolshed-mcp --version` print the real version.
+
 ## 2026-12-07
 
 - **Fixed:** cron and YAML tools (cron explainer and generator, YAML↔JSON, Kubernetes validator, docker run to Compose, .env converter, OpenAPI to TypeScript) failed or gave a generic description in the CLI and MCP server. Every example is now checked through the bundled MCP server.

@@ -1,14 +1,25 @@
 {
   "name": "toolshed-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Developer tools in your terminal: JWT, cron, JSON and more. Same tools as the website and the MCP server.",
   "type": "module",
   "license": "MIT",
+  "author": "Animesh Singh",
+  "homepage": "https://toolshed.pulseapi.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Animesh0764/toolshed.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Animesh0764/toolshed/issues"
+  },
   "bin": {
     "toolshed": "dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20"

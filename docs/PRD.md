@@ -269,7 +269,7 @@ Targets (assumptions to revisit after launch): week 1 â‰¥1M X impressions and â‰
 ## 13. Open questions
 
 1. Final name and domain (check npm scope + X handle together).
-2. Open-source scope: recommendation is MIT for `core`, `cli` and `mcp`, with the site source also public. Is that okay?
+2. ~~Open-source scope~~ **Decided 2026-12-08:** the whole repo is public under MIT (core, CLI, MCP and the site).
 3. Analytics: Plausible vs Umami vs Cloudflare Web Analytics (all cookieless). Needs custom events for `tool_run`.
 4. Does the IFSC lookup bundle the dataset (bigger, offline) or fetch it (`runtime: network`)?
 5. Hindi/regional language pages for the India tools in M3?

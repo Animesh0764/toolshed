@@ -9,8 +9,9 @@ import { type AnyTool, CATEGORY_IDS, type CategoryId, createToolSearch, type Run
 import { meta, metaById } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import { z } from "zod";
+import pkg from "../package.json" with { type: "json" };
 
-export const VERSION = "0.0.0";
+export const VERSION = pkg.version;
 
 export interface ServerOptions {
   /** Tool ids to register directly as first-class MCP tools. */

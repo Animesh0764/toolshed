@@ -51,7 +51,7 @@ jobs:
         run: pnpm audit --audit-level high
 
   build:
-    name: Build, budgets, bundle smoke test, e2e
+    name: Build, budgets, bundle smoke test, e2e, Lighthouse
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -79,6 +79,18 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: End-to-end tests
         run: pnpm e2e
+      # TRD §11: home + 5 tools, perf/a11y/best-practices/SEO >= 95 and LCP <= 1.5 s (lighthouserc.json).
+      # Served by scripts/serve-dist.ts so the real CSP and headers apply. Runs on the runner's Chrome.
+      - name: Lighthouse CI
+        run: npx -y @lhci/cli@0.16.1 autorun
+      - name: Upload Lighthouse reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          retention-days: 7
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4

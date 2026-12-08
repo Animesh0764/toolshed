@@ -4,6 +4,7 @@ import { type AnyTool, CATEGORIES, createToolSearch, fieldsOf, type RunResult, r
 import { idByName, meta } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import pc from "picocolors";
+import pkg from "../package.json" with { type: "json" };
 import { kebab, parseToolArgs, UsageError } from "./args";
 import { primaryOutput, renderPretty } from "./render";
 
@@ -22,7 +23,7 @@ export interface Io {
   now?: () => Date;
 }
 
-const VERSION = "0.0.0";
+const VERSION = pkg.version;
 const cliTools = (): ToolMeta[] => meta.filter((m) => m.runtime !== "browser");
 
 function usage(): string {
