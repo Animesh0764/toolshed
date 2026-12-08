@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Animesh0764/toolshed",
+  "title": "Toolshed",
+  "description": "80 local dev tools for agents: JWT, cron, webhook signatures, IAM policies, JSON, SQL and more.",
+  "websiteUrl": "https://toolshed.co.in/agents/",
+  "repository": {
+    "url": "https://github.com/Animesh0764/toolshed",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "toolshed-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
