@@ -21,7 +21,7 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [x] `pnpm dev` registry watch mode (`scripts/dev.ts`)
 - [x] CI: GitHub Actions (`.github/workflows/ci.yml`): lint, types, stale-registry check, unit tests, license check, `pnpm audit`, build, bundle budgets (`pnpm check:budgets`, instead of size-limit), bundled MCP/CLI smoke test, e2e
 - [x] Lighthouse CI on home + 5 sample tools (TRD §11: ≥ 95 each, LCP ≤ 1.5 s). `lighthouserc.json`, step in the CI `build` job; first run: every category ≥ 0.96, LCP ≈ 1.05 s. Needed the faint-text contrast and inline-link underline fixes.
-- [x] Cloudflare deploy: Workers static assets (`wrangler.jsonc`), builds from `main` at https://toolshed.pulseapi.workers.dev
+- [x] Cloudflare deploy: Workers static assets (`wrangler.jsonc`), builds from `main`, served at https://toolshed.co.in (custom domain; workers.dev URL disabled)
 - [ ] Cloudflare preview deploys for pull requests
 - [x] Palette: lazy-load MiniSearch only when ⌘K opens (saves ~7 KB gz of initial JS)
 

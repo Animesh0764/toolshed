@@ -1,6 +1,6 @@
 ## 2026-12-08
 
-- **Live** at toolshed.pulseapi.workers.dev. The CLI and MCP server are on npm as `toolshed-cli` and `toolshed-mcp`, MIT-licensed.
+- **Live** at toolshed.co.in. The CLI and MCP server are on npm as `toolshed-cli` and `toolshed-mcp`, MIT-licensed.
 - **Accessibility:** secondary text has stronger contrast and links inside text are underlined.
 - `toolshed --version` and `toolshed-mcp --version` print the real version.
 

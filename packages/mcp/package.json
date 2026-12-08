@@ -1,11 +1,11 @@
 {
   "name": "toolshed-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server exposing Toolshed's deterministic developer tools (JWT, cron, JSON…) to Claude Code, Cursor and other agents.",
   "type": "module",
   "license": "MIT",
   "author": "Animesh Singh",
-  "homepage": "https://toolshed.pulseapi.workers.dev",
+  "homepage": "https://toolshed.co.in",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Animesh0764/toolshed.git",

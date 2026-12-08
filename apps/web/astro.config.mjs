@@ -3,9 +3,9 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-// Cloudflare Workers URL; change here (and in public/robots.txt) if a custom domain is added.
+// Production domain (Cloudflare Workers custom domain). Also in public/robots.txt and the cli/mcp package.json homepage.
 export default defineConfig({
-  site: "https://toolshed.pulseapi.workers.dev",
+  site: "https://toolshed.co.in",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },
