@@ -1,8 +1,7 @@
 import { z } from "zod";
 import { defineTool } from "../../define";
 import { ToolError } from "../../errors";
-
-const VPA = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$/;
+import { VPA_RE as VPA } from "../../lib/upi";
 
 /** Percent-encode a UPI parameter value; @ stays literal in the VPA, as UPI apps expect. */
 const enc = (v: string, keepAt = false) => {

@@ -3,6 +3,78 @@ import type { ToolMeta } from "./meta-types";
 
 export const meta: ToolMeta[] = [
   {
+    "id": "aws-arn-parser",
+    "name": "AWS ARN Parser",
+    "short": "Split an AWS ARN into partition, service, region, account and resource, and check it.",
+    "category": "backend",
+    "keywords": [
+      "aws arn parser",
+      "arn format",
+      "amazon resource name",
+      "parse arn",
+      "arn validator",
+      "iam role arn",
+      "s3 bucket arn",
+      "lambda arn"
+    ],
+    "aliases": [
+      "arn"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "arn",
+    "related": [
+      "iam-policy-explainer",
+      "jwt-decoder",
+      "cidr-calculator",
+      "k8s-yaml-validator"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "AWS ARN Parser - split and validate any ARN",
+      "description": "Parse an AWS ARN into partition, service, region, account and resource, with details for S3, IAM, Lambda, SQS, DynamoDB, ECR and more. Runs in your browser.",
+      "intro": "Paste an Amazon Resource Name to see each part, what kind of resource it points to and the related identifiers, such as the S3 URI, SQS queue URL or ECR image URI. Nothing is sent to AWS.",
+      "body": "## ARN format\n\nEvery AWS resource has an Amazon Resource Name with six colon-separated parts:\n\n`arn:partition:service:region:account-id:resource`\n\n- **partition**: `aws` for commercial regions, `aws-cn` for China and `aws-us-gov` for GovCloud.\n- **service**: the service namespace, such as `s3`, `iam`, `lambda` or `dynamodb`.\n- **region**: such as `us-east-1` or `ap-south-1`. Empty for global services like IAM and S3 buckets.\n- **account-id**: 12 digits, with leading zeros. Empty for S3 buckets; `aws` for AWS managed IAM policies.\n- **resource**: service-specific, usually `type/id` or `type:id`, and it may itself contain colons and slashes.\n\nBecause the resource can contain colons, only the first five colons split the ARN. `arn:aws:lambda:ap-south-1:123456789012:function:orders-api:live` is function `orders-api`, alias `live`.\n\n## Service-specific details\n\nThe tool explains the resource part for common services:\n\n- **S3**: bucket and key, the `s3://` URI, and a bucket-name check.\n- **IAM**: role, user and policy names and paths, account root principals and AWS managed policies.\n- **STS assumed-role** session ARNs, with the underlying role ARN, which is what policies should reference.\n- **Lambda**: function, version or alias qualifiers, and layers.\n- **DynamoDB** tables, indexes and streams; **SQS** queues with their queue URL; **SNS** topics and subscriptions.\n- **Secrets Manager** secrets, whose ARNs end in a random 6-character suffix that IAM policies must allow for.\n- **CloudWatch Logs** groups and streams, **ECR** repositories with the image URI, **ECS** services, tasks and task definitions, and **API Gateway** execute-api ARNs.\n\nOther services are split generically into resource type and ID.\n\n## Common mistakes\n\nPutting a region in an IAM ARN, dropping a leading zero from the account ID, and referencing an assumed-role session ARN in a trust policy are the usual culprits when a policy \"should work\" but doesn't. In IAM policies, wildcards are allowed in ARNs (`arn:aws:s3:::bucket/*`); the tool accepts them and says so.\n\n## Privacy\n\nAccount IDs and resource names stay in your browser. The page makes no requests to AWS or anywhere else.",
+      "faq": [
+        {
+          "q": "Why do S3 bucket ARNs have no region or account?",
+          "a": "Bucket names are globally unique, so arn:aws:s3:::bucket-name identifies a bucket without them. S3 access points and Outposts ARNs do include a region and account."
+        },
+        {
+          "q": "What is the ARN of an IAM role?",
+          "a": "arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME, with the role's path between role/ and the name if it has one, such as role/service-role/my-role. IAM ARNs never include a region."
+        },
+        {
+          "q": "Are AWS account IDs always 12 digits?",
+          "a": "Yes. Some start with zeros, and dropping them (for example when a spreadsheet treats the ID as a number) makes the ARN invalid."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "IAM role with a path",
+        "input": {
+          "arn": "arn:aws:iam::123456789012:role/service-role/lambda-exec"
+        }
+      },
+      {
+        "name": "Lambda alias",
+        "input": {
+          "arn": "arn:aws:lambda:ap-south-1:123456789012:function:orders-api:live"
+        }
+      },
+      {
+        "name": "S3 object pattern from a policy",
+        "input": {
+          "arn": "arn:aws:s3:::my-app-uploads/users/*"
+        }
+      }
+    ]
+  },
+  {
     "id": "base32",
     "name": "Base32 Encode & Decode",
     "short": "Encode and decode base32: RFC 4648, base32hex and Crockford, as UTF-8 text or hex bytes.",
@@ -498,6 +570,80 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "color-converter",
+    "name": "Color Converter & Contrast Checker",
+    "short": "Convert colors between hex, RGB, HSL and OKLCH, and check WCAG contrast.",
+    "category": "encoding",
+    "keywords": [
+      "color converter",
+      "hex to rgb",
+      "rgb to hex",
+      "hex to oklch",
+      "hsl to hex",
+      "contrast checker",
+      "wcag contrast ratio",
+      "oklch converter"
+    ],
+    "aliases": [
+      "color",
+      "colour"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "color",
+    "related": [
+      "number-base",
+      "hex-encoder",
+      "unicode-inspector",
+      "case-converter"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "Color Converter - hex, RGB, HSL, OKLCH and contrast",
+      "description": "Convert any CSS color between hex, RGB, HSL, OKLCH and OKLab, see its name, and check WCAG contrast against white, black or your background. Runs locally.",
+      "intro": "Paste a color in any CSS format to get it in every other format, plus its WCAG contrast ratio against white, black and an optional background. Everything is computed in your browser.",
+      "body": "## Formats\n\nThe converter reads every color syntax CSS supports for sRGB and OKLab colors:\n\n- **Hex**: `#rgb`, `#rgba`, `#rrggbb` and `#rrggbbaa`.\n- **rgb() and hsl()**, in both the legacy comma syntax (`rgb(124, 156, 255)`) and the modern space syntax with an optional slash alpha (`rgb(124 156 255 / 50%)`).\n- **hwb()**, **oklab()** and **oklch()**, with percentages, `deg`, `turn` and `rad` units and `none` components.\n- **The 148 CSS named colors**, such as `rebeccapurple`, and `transparent`.\n\nThe output gives hex, rgb(), hsl(), oklch() and oklab(), plus the CSS name when the color matches one exactly.\n\n## Why OKLCH\n\nOKLCH describes a color by lightness, chroma and hue in a perceptually uniform space: two colors with the same L look equally light, which isn't true in HSL (`hsl(60 100% 50%)` yellow looks far lighter than `hsl(240 100% 50%)` blue). That makes OKLCH good for design tokens and palettes: change L for lighter and darker steps, keep C and H, and the steps look even. All current browsers support `oklch()`.\n\nOKLCH can describe colors outside the sRGB gamut. When you enter one, the tool warns you and shows the nearest sRGB color for hex, RGB and HSL, while the OKLCH and OKLab values keep the original.\n\n## Contrast checking\n\nThe contrast ratio is calculated with the WCAG 2.2 formula from relative luminance, from 1:1 (identical) to 21:1 (black on white). WCAG level AA needs **4.5:1** for normal text and **3:1** for large text (24px, or 18.66px bold) and UI components; AAA needs 7:1 and 4.5:1. Translucent colors are placed over each background first, as a browser would draw them.\n\nThe tool always checks against white and black, which tells you which text color works on top of this color; add a background to check a specific pair.\n\n## Precision\n\nConversions use the reference OKLab matrices from Björn Ottosson, who designed the space, and the sRGB transfer function from IEC 61966-2-1, the same math browsers use. Values are rounded for display: 2 decimal places for percentages and hue, 4 for chroma and OKLab a and b.",
+      "faq": [
+        {
+          "q": "How do I convert hex to RGB?",
+          "a": "Split the 6 hex digits into three pairs and convert each from base 16: #7c9cff is 7c=124, 9c=156, ff=255, so rgb(124, 156, 255). Paste any hex code here to get it instantly, along with HSL and OKLCH."
+        },
+        {
+          "q": "What contrast ratio do I need for accessible text?",
+          "a": "WCAG 2.2 level AA requires at least 4.5:1 for normal text and 3:1 for large text and interface components. Level AAA requires 7:1 for normal text."
+        },
+        {
+          "q": "What is OKLCH in CSS?",
+          "a": "oklch(L C H) is a CSS color function using lightness (0 to 100%), chroma (about 0 to 0.4) and hue (0 to 360 degrees) in the perceptually uniform OKLab space, so equal changes in lightness look equal."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Hex to every format",
+        "input": {
+          "color": "#ff0000"
+        }
+      },
+      {
+        "name": "Contrast on a dark background",
+        "input": {
+          "color": "#7f838d",
+          "background": "#0b0c0e"
+        }
+      },
+      {
+        "name": "OKLCH with alpha",
+        "input": {
+          "color": "oklch(70% 0.15 270 / 50%)"
+        }
+      }
+    ]
+  },
+  {
     "id": "cors-debugger",
     "name": "CORS Debugger",
     "short": "Find out why a cross-origin request is blocked: preflight, origin, credentials, headers.",
@@ -970,6 +1116,155 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "dsn-converter",
+    "name": "Connection String Converter",
+    "short": "Convert MySQL, Postgres, Redis and MongoDB connection strings between driver formats.",
+    "category": "backend",
+    "keywords": [
+      "connection string converter",
+      "mysql dsn",
+      "go mysql dsn",
+      "jdbc url converter",
+      "database url parser",
+      "redis url format",
+      "mongodb connection string",
+      "pdo dsn"
+    ],
+    "aliases": [
+      "dsn",
+      "database-url"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "connection",
+    "related": [
+      "pg-conn-string-parser",
+      "env-converter",
+      "url-encoder",
+      "docker-run-to-compose"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "Connection String Converter - MySQL, Postgres, Redis, Mongo",
+      "description": "Convert database connection strings between URL, Go MySQL DSN, JDBC, PDO, .NET, SQLAlchemy and CLI formats for MySQL, PostgreSQL, Redis and MongoDB, locally.",
+      "intro": "Paste a connection string in any common format to see its parts and get the same connection for other drivers and tools: a URL, Go DSN, JDBC URL, .NET connection string, SQLAlchemy URL, PDO DSN or a CLI command. Passwords are masked unless you show them, and nothing leaves your browser.",
+      "body": "## Why connection strings differ\n\nEach language's database driver invented its own syntax, so the same MySQL database is written four different ways:\n\n| Driver | Format |\n| --- | --- |\n| Node, Prisma, Rails, most URLs | `mysql://app:secret@db:3306/shop` |\n| Go (go-sql-driver/mysql) | `app:secret@tcp(db:3306)/shop?parseTime=true` |\n| Java (Connector/J) | `jdbc:mysql://db:3306/shop?user=app&password=secret` |\n| PHP PDO | `mysql:host=db;port=3306;dbname=shop` plus user and password arguments |\n| .NET | `Server=db;Port=3306;Database=shop;Uid=app;Pwd=secret` |\n\nThe converter reads any of these (and PostgreSQL's key=value form), works out the engine, and writes all the others.\n\n## Engines and formats\n\n- **MySQL and MariaDB**: URL, Go DSN, JDBC, MySqlConnector for .NET, SQLAlchemy with PyMySQL, PDO DSN and the mysql command.\n- **PostgreSQL**: URL, libpq key=value, JDBC, Npgsql, SQLAlchemy with psycopg 3, PDO DSN, environment variables and psql. For a detailed look at sslmode and libpq parameters, use the Postgres connection string parser.\n- **Redis**: redis:// and rediss:// (TLS) URLs, the database number from the path, and the matching redis-cli command.\n- **MongoDB**: mongodb:// with several hosts and mongodb+srv:// (Atlas), with the mongosh command.\n\n## Things that break when you switch formats\n\n- **Special characters in passwords.** URLs need @ : / ? # and spaces percent-encoded; Go DSNs and .NET strings don't. The converter decodes and re-encodes correctly for each target, and warns when the input URL has unencoded characters.\n- **Driver-specific parameters.** Go's `parseTime` and `loc`, JDBC's `sslMode` and the mysql CLI's `--ssl-mode` mean similar things under different names. Parameters are carried over as written, with a reminder to check them.\n- **TLS.** redis:// is plaintext; managed Redis services need rediss://. mongodb+srv:// enables TLS by default.\n- **Authentication database.** MongoDB authenticates against the database in the path unless `authSource` is set, a frequent cause of \"Authentication failed\" with Atlas.\n\n## Privacy\n\nConnection strings carry credentials, so the password is masked as **** in every output unless you switch it on, conversion runs entirely in your browser, and share links are disabled for this tool. Nothing you paste is stored, logged or sent to a server.",
+      "faq": [
+        {
+          "q": "How do I convert a MySQL URL to a Go DSN?",
+          "a": "mysql://user:pass@host:3306/db becomes user:pass@tcp(host:3306)/db. Paste the URL here to convert it, and add parseTime=true if you scan DATETIME columns into time.Time."
+        },
+        {
+          "q": "What is the difference between redis:// and rediss://?",
+          "a": "rediss:// connects over TLS; redis:// is unencrypted. Use rediss:// for any Redis reached over the internet or a shared network."
+        },
+        {
+          "q": "Why does my MongoDB connection fail with authentication failed?",
+          "a": "Often because the user was created in the admin database but the URL path names another database, which is used for authentication unless authSource is set. Add ?authSource=admin."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Go MySQL DSN",
+        "input": {
+          "connection": "app:s3cret@tcp(db.internal:3306)/shop?parseTime=true&loc=UTC"
+        }
+      },
+      {
+        "name": "Redis over TLS",
+        "input": {
+          "connection": "rediss://default:pw@cache.example.com:6380/2"
+        }
+      },
+      {
+        "name": "MongoDB Atlas SRV",
+        "input": {
+          "connection": "mongodb+srv://asha:pw@cluster0.ab12c.mongodb.net/shop?retryWrites=true&w=majority"
+        }
+      }
+    ]
+  },
+  {
+    "id": "e164-phone-formatter",
+    "name": "Phone Number to E.164 Formatter",
+    "short": "Clean up phone numbers into E.164 (+919876543210) one per line, India first.",
+    "category": "india",
+    "keywords": [
+      "e164 format",
+      "phone number formatter",
+      "e.164 converter",
+      "indian phone number format",
+      "+91 format",
+      "normalize phone numbers",
+      "whatsapp link generator",
+      "phone number validation"
+    ],
+    "aliases": [
+      "e164",
+      "phone"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "numbers",
+    "related": [
+      "upi-vpa-validator",
+      "gstin-validator",
+      "indian-number-format",
+      "csv-to-json"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "E.164 Phone Number Formatter - +91 and international",
+      "description": "Convert phone numbers to E.164 format (+919876543210) in bulk: Indian mobiles and landlines, US and international numbers, with WhatsApp links. Runs locally.",
+      "intro": "Paste phone numbers, one per line, in any format: with or without +91, spaces, dashes, brackets or a leading 0. Get each one in E.164, international and national format, with clear reasons for the ones that don't work. Nothing leaves your browser.",
+      "body": "## What E.164 is\n\nE.164 is the ITU standard for international phone numbers: a plus sign, the country calling code and the national number, with no spaces or punctuation, at most 15 digits in total. `+919876543210` is an Indian mobile number in E.164; `+14155552671` is a US number.\n\nAlmost every API that sends SMS, WhatsApp messages or OTPs expects E.164: Twilio, MSG91, Gupshup, the WhatsApp Business Platform, Firebase Auth and AWS SNS. Storing numbers in E.164 also makes deduplication work, because `98765 43210`, `+91-98765-43210` and `098765 43210` all become the same string.\n\n## How this tool reads Indian numbers\n\n- **Mobile numbers** are 10 digits starting with 6, 7, 8 or 9. A leading 0 (the trunk prefix), +91, 91 or 0091 is removed, so all of these give `+919876543210`.\n- **Landlines** are a 2 to 4 digit STD code plus the subscriber number, 10 digits in all. Codes such as 11 (Delhi) and 22 (Mumbai) are grouped as `+91 22 2345 6789`.\n- **Numbers starting with 7 or 8** are marked \"mobile or landline\": mobile series and area codes such as 79 (Ahmedabad) and 80 (Bengaluru) share those first digits, and only operator range data can tell them apart. The E.164 form is the same either way.\n- **Toll-free** 1800 numbers are kept as written; they generally can't be dialled from outside India.\n\nNumbers from other countries are recognised by their calling code when written with + or 00. North American numbers are checked fully (3-digit area code, 7-digit number); for other countries the tool checks the calling code and overall length.\n\n## Bulk clean-up\n\nThe tool handles thousands of numbers at once, which makes it handy for cleaning a CSV column before an import: paste the column, copy the E.164 list, and check the rows marked invalid. Duplicates after normalising are counted, and extensions like \"ext 12\" are dropped with a warning, since E.164 can't hold them. Each valid number also gets a wa.me link that opens a WhatsApp chat.\n\n## What it doesn't check\n\nIt checks structure, not whether a number is assigned, active or on WhatsApp. Full per-country validation needs Google's libphonenumber metadata, which is far larger than this page; for that, use libphonenumber-js in your code, and use this tool for quick checks and clean-up.\n\n## Privacy\n\nPhone numbers are personal data. Everything runs in your browser: nothing is uploaded or stored, and share links are disabled for this tool.",
+      "faq": [
+        {
+          "q": "What is the E.164 format for an Indian mobile number?",
+          "a": "+91 followed by the 10-digit mobile number with no spaces or leading zero: +919876543210."
+        },
+        {
+          "q": "Should I store phone numbers in E.164?",
+          "a": "Yes. It is unambiguous across countries, it is what SMS and WhatsApp APIs expect, and it makes duplicate detection a simple string comparison. Format numbers for display only when showing them."
+        },
+        {
+          "q": "Does this tool check whether a number exists?",
+          "a": "No. It checks the number's structure offline. Only a carrier lookup or sending a message or OTP can confirm a number is in service."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Indian mobile, written locally",
+        "input": {
+          "numbers": "098765 43210",
+          "country": "IN"
+        }
+      },
+      {
+        "name": "A messy list",
+        "input": {
+          "numbers": "+91-11-2345-6789\n91 98765 43210\n+1 (415) 555-2671\n+44 20 7946 0958\n12345",
+          "country": "IN"
+        }
+      },
+      {
+        "name": "US numbers",
+        "input": {
+          "numbers": "(415) 555-2671\n1-212-555-0100 ext 12",
+          "country": "US"
+        }
+      }
+    ]
+  },
+  {
     "id": "env-converter",
     "name": ".env Converter",
     "short": "Convert .env files to JSON, Kubernetes Secrets/ConfigMaps, docker -e, compose and back.",
@@ -1183,6 +1478,161 @@ export const meta: ToolMeta[] = [
           "count": 2,
           "locale": "en-IN",
           "format": "ndjson"
+        }
+      }
+    ]
+  },
+  {
+    "id": "github-actions-cron",
+    "name": "GitHub Actions Cron Schedule Helper",
+    "short": "Check a GitHub Actions schedule, convert local times to UTC and see the next runs.",
+    "category": "backend",
+    "keywords": [
+      "github actions cron",
+      "github actions schedule",
+      "on schedule cron",
+      "github workflow cron timezone",
+      "github actions cron utc",
+      "schedule workflow github",
+      "cron ist to utc",
+      "github cron not running"
+    ],
+    "aliases": [
+      "gh-cron"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "expression",
+    "related": [
+      "cron-explainer",
+      "cron-generator",
+      "timezone-converter",
+      "timestamp-converter"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "GitHub Actions Cron - schedule in UTC, from your time",
+      "description": "Write a GitHub Actions schedule in your own time zone and get the UTC cron, the workflow YAML and the next runs, with warnings for GitHub's schedule limits.",
+      "intro": "Enter the schedule you want in your local time, such as 9:30 IST on weekdays, and get the UTC cron expression GitHub Actions needs, ready-to-paste YAML and the next runs in both time zones. Or paste an existing UTC expression to check it.",
+      "body": "## GitHub Actions schedules run in UTC\n\nThe `schedule` trigger takes standard 5-field cron expressions, and GitHub evaluates them in UTC. A workflow meant to run at 9:30 in India (UTC+05:30) needs `30 4 * * *`, not `30 9 * * *`. This tool does that conversion:\n\n- Minutes and hours are shifted by your offset, including half-hour offsets like India's.\n- When the UTC time falls on the previous or next day, the day of week moves with it: 02:00 IST on Monday is 20:30 UTC on Sunday, so `0 2 * * 1` becomes `30 20 * * 0`.\n- When some hours land on a different UTC day, or a step like `*/15` produces different minute sets, the schedule is split into several cron lines. GitHub accepts a list under `schedule`, and the YAML output includes every line.\n\nIf the conversion would move the day of month (for example the 1st at 02:00 IST is the last day of the previous month in UTC), it can't be expressed in cron, and the tool tells you instead of producing a wrong schedule.\n\n## Daylight saving\n\nCron in GitHub doesn't follow daylight saving. For zones that change their clocks, such as Europe/London or America/New_York, the tool converts with the current offset and warns that the local run time will move by an hour for part of the year. India has no daylight saving, so IST conversions are exact all year.\n\n## GitHub's limits\n\n- **Every 5 minutes at most.** Schedules more frequent than that are not honoured.\n- **Delays at the top of the hour.** GitHub notes that high load at the start of each hour can delay or drop scheduled runs; pick an odd minute such as 17 for anything time-sensitive.\n- **Default branch only.** The schedule in the default branch's workflow file is the one that runs.\n- **Inactive public repositories.** GitHub disables scheduled workflows in public repos after 60 days without activity.\n- **No macros or seconds.** `@daily` and 6-field expressions are rejected.\n\n## Next runs\n\nThe next runs are listed in UTC and your time zone, counted from now, so you can confirm the schedule before committing it.",
+      "faq": [
+        {
+          "q": "What time zone does GitHub Actions cron use?",
+          "a": "UTC. Convert your local time to UTC when writing the schedule; for India subtract 5 hours 30 minutes, so 09:30 IST is 30 4 * * *."
+        },
+        {
+          "q": "Why didn't my scheduled workflow run on time?",
+          "a": "GitHub delays or drops scheduled runs under high load, especially at the start of the hour. Schedules also only run from the default branch, and public repositories have them disabled after 60 days of inactivity."
+        },
+        {
+          "q": "Can a GitHub Actions workflow run every minute?",
+          "a": "No. The shortest supported interval is every 5 minutes (*/5 * * * *)."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "9:30 IST on weekdays",
+        "input": {
+          "expression": "30 9 * * 1-5",
+          "writtenIn": "local",
+          "timezone": "Asia/Kolkata",
+          "count": 3
+        }
+      },
+      {
+        "name": "Early morning IST crosses midnight",
+        "input": {
+          "expression": "0 2 * * 1",
+          "writtenIn": "local",
+          "timezone": "Asia/Kolkata"
+        }
+      },
+      {
+        "name": "Already in UTC",
+        "input": {
+          "expression": "17 3 * * *",
+          "writtenIn": "utc",
+          "timezone": "America/New_York"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gitignore-generator",
+    "name": ".gitignore Generator & Tester",
+    "short": "Build a .gitignore from curated templates and test which paths it ignores.",
+    "category": "generators",
+    "keywords": [
+      "gitignore generator",
+      "gitignore template",
+      "node gitignore",
+      "python gitignore",
+      "gitignore checker",
+      "gitignore not working",
+      "git check-ignore",
+      "gitignore pattern"
+    ],
+    "aliases": [
+      "gitignore"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "paths",
+    "related": [
+      "env-diff",
+      "env-converter",
+      "docker-run-to-compose",
+      "regex-tester"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": ".gitignore Generator - templates and a path tester",
+      "description": "Generate a .gitignore for Node, Python, Go, Java, Rust, Terraform and more, then test which files it ignores with git's own matching rules. Runs locally.",
+      "intro": "Pick your stack, operating system and editor to get a short, curated .gitignore. Then list some paths to see which ones it ignores and which rule decides, the same way git check-ignore does.",
+      "body": "## What this tool does\n\nIt combines curated .gitignore sections into one file: language stacks (Node.js, Next.js, Astro, Python, Go, Java, Rust, .NET, Ruby, PHP, Flutter), infrastructure (Terraform, Android, Xcode), operating systems (macOS, Windows, Linux), editors (VS Code, JetBrains, Vim) and an environment-files section that keeps `.env` secrets out of git while letting `.env.example` through. Rules that appear in several templates, such as `build/` and `dist/`, are written once.\n\nThe templates are deliberately short. Huge generated files list hundreds of patterns for tools you don't use, which makes it hard to see why a file is ignored.\n\n## Test paths against your rules\n\nList paths in the second box and the tool tells you whether each one is ignored and which line decides it. It follows git's rules:\n\n- **The last matching pattern wins**, so `!.env.example` after `.env.*` re-includes the example file.\n- **A trailing slash** (`logs/`) matches only directories. End a test path with `/` to test it as a directory.\n- **A slash at the start or in the middle** anchors the pattern to the repository root: `/build` matches only the top-level build, while `build/` matches a build directory at any depth.\n- **`*` and `?`** don't cross a slash, while **`**`** matches any number of directories.\n- **A file can't be re-included if its parent directory is excluded.** `node_modules/` followed by `!node_modules/keep.js` still ignores keep.js, because git never looks inside an ignored directory. Use `node_modules/*` instead if you need exceptions.\n\nYou can paste an existing .gitignore into the rules box, choose no templates, and use the tester to debug it.\n\n## Why is my file still tracked?\n\n.gitignore only stops untracked files from being added. If a file was committed before you added the rule, git keeps tracking it. Remove it from the index, keeping your local copy, with `git rm --cached path` (or `git rm -r --cached dir/`), then commit.\n\n## Secrets\n\nThe environment section ignores `.env`, `.env.local` and other variants, plus `*.pem` and `*.key` files. Ignoring a secret doesn't remove it from history: if one was ever committed, rotate it.",
+      "faq": [
+        {
+          "q": "Why isn't my .gitignore working?",
+          "a": "Usually because the file is already tracked: .gitignore only affects untracked files. Run git rm --cached <file> and commit. Otherwise, test the path here to see which rule matches, or whether a parent directory is excluded."
+        },
+        {
+          "q": "What is the difference between build and build/ in .gitignore?",
+          "a": "build matches a file or directory named build at any depth. build/ matches only directories named build. /build matches only the one at the repository root."
+        },
+        {
+          "q": "How do I ignore everything in a folder except one file?",
+          "a": "Ignore the folder's contents, not the folder: folder/* then !folder/keep.txt. If you write folder/ instead, git never looks inside it and the exception has no effect."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Node.js project",
+        "input": {
+          "templates": [
+            "node",
+            "env"
+          ],
+          "paths": "node_modules/\n.env\n.env.example\nsrc/index.ts"
+        }
+      },
+      {
+        "name": "Python with VS Code on macOS",
+        "input": {
+          "templates": [
+            "python",
+            "env",
+            "macos",
+            "vscode"
+          ],
+          "paths": ".vscode/settings.json\n.vscode/ltex.dictionary.txt\napp/__pycache__/x.pyc"
         }
       }
     ]
@@ -1895,6 +2345,99 @@ export const meta: ToolMeta[] = [
         "name": "All 3xx",
         "input": {
           "query": "3xx"
+        }
+      }
+    ]
+  },
+  {
+    "id": "iam-policy-explainer",
+    "name": "AWS IAM Policy Explainer",
+    "short": "Explain an IAM policy in plain English, flag risky grants and test an action against it.",
+    "category": "security",
+    "keywords": [
+      "iam policy explainer",
+      "aws iam policy",
+      "iam policy simulator",
+      "explain iam policy",
+      "iam privilege escalation",
+      "s3 bucket policy",
+      "trust policy",
+      "notaction"
+    ],
+    "aliases": [
+      "iam"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "policy",
+    "related": [
+      "aws-arn-parser",
+      "jwt-decoder",
+      "json-formatter",
+      "json-schema-validator"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "IAM Policy Explainer - plain English and risk checks",
+      "description": "Paste an AWS IAM policy to read each statement in plain English, find risky grants like iam:PassRole on *, and test whether an action is allowed. Runs locally.",
+      "intro": "Paste an identity policy, bucket policy or role trust policy. Each statement is translated into a plain-English sentence, risky patterns are flagged, and you can test whether a specific action on a specific resource is allowed, denied or depends on conditions. Nothing is sent to AWS.",
+      "body": "## What it explains\n\nIAM policies are JSON documents of statements, and each statement combines an **Effect** (Allow or Deny), **Action** or **NotAction**, **Resource** or **NotResource**, an optional **Principal** (for resource and trust policies) and an optional **Condition**. The tool turns each statement into a sentence, for example:\n\n> Allows s3:GetObject on arn:aws:s3:::reports/* to anyone (public), only when aws:SourceIp is in 203.0.113.0/24.\n\nNotAction and NotResource are spelled out (\"every action except iam:*\"), because they're the most frequently misread parts of a policy. Conditions are rendered with their operators: StringEquals reads \"is\", IpAddress \"is in\", and IfExists variants say \"when present\".\n\n## Risky patterns it flags\n\n- **Full admin**: Action `*` on Resource `*`.\n- **Allow with NotAction or NotResource**, which grant everything else, including actions and resources added in future.\n- **Service wildcards** like `s3:*` on all resources, which include deletes and permission changes.\n- **Privilege escalation**: iam:PassRole, iam:CreatePolicyVersion, iam:AttachRolePolicy, iam:PutUserPolicy, iam:CreateAccessKey and similar actions on `*`, which let a principal give itself more power.\n- **Public resource policies**: Principal `*` without a Condition.\n- **Cross-account trust without sts:ExternalId**, the confused-deputy risk for roles that third parties assume.\n\nIt also checks structure: Effect values, exactly one of Action and NotAction, a missing or outdated Version (which silently disables policy variables like `${aws:username}`), duplicate Sids and malformed action names.\n\n## Testing an action\n\nEnter an action and a resource ARN to see the decision under AWS's evaluation logic for this one policy: an explicit Deny wins, otherwise a matching Allow is needed, otherwise the request is implicitly denied. Action names match case-insensitively and resource ARNs case-sensitively, with `*` and `?` wildcards; `arn:aws:s3:::bucket/*` matches objects but not the bucket itself, a classic reason s3:ListBucket fails. The matching logic is tested against the examples in the AWS IAM documentation.\n\nConditions depend on request context (source IP, MFA, tags), so when a matching statement has a Condition the result is \"depends on conditions\" rather than a guess.\n\n## Limits\n\nA real request is evaluated against every applicable policy: identity policies, resource policies, permission boundaries, session policies, SCPs and RCPs. This tool evaluates the one policy you paste. For the full picture, use the IAM policy simulator or IAM Access Analyzer.\n\n## Privacy\n\nPolicies reveal account IDs and resource names. Everything runs in your browser and the page makes no network requests.",
+      "faq": [
+        {
+          "q": "What does NotAction mean in an IAM policy?",
+          "a": "It matches every action except the ones listed. With Allow it grants everything else, including actions AWS adds later, so it's usually a mistake; with Deny it's a common way to block everything except a few actions."
+        },
+        {
+          "q": "Why is iam:PassRole on * dangerous?",
+          "a": "PassRole lets a principal hand a role to a service such as EC2 or Lambda. On any resource, it can pass a more powerful role than its own and act through the service with that role's permissions. Limit it to specific role ARNs."
+        },
+        {
+          "q": "Does an explicit Deny override an Allow?",
+          "a": "Yes. In AWS policy evaluation an explicit Deny in any applicable policy overrides every Allow. Without any matching Allow, the request is implicitly denied."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "IAM policy evaluation logic",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "label": "IAM JSON policy elements reference",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html"
+      },
+      {
+        "label": "IAM JSON policy elements: NotAction",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+      },
+      {
+        "label": "IAM condition operators",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html"
+      }
+    ],
+    "examples": [
+      {
+        "name": "S3 read-only for one bucket",
+        "input": {
+          "policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"ListBucket\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::reports\"\n    },\n    {\n      \"Sid\": \"ReadObjects\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject\"\n      ],\n      \"Resource\": \"arn:aws:s3:::reports/*\"\n    }\n  ]\n}",
+          "action": "s3:GetObject",
+          "resource": "arn:aws:s3:::reports/2026/q4.csv"
+        }
+      },
+      {
+        "name": "Risky: PassRole and NotAction",
+        "input": {
+          "policy": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"NotAction\": [\n        \"iam:*\",\n        \"organizations:*\"\n      ],\n      \"Resource\": \"*\"\n    },\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"iam:PassRole\",\n        \"iam:Get*\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}",
+          "action": "iam:PassRole",
+          "resource": "arn:aws:iam::123456789012:role/admin"
+        }
+      },
+      {
+        "name": "Public bucket policy",
+        "input": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::site/*\"}]}"
         }
       }
     ]
@@ -3203,6 +3746,80 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "markdown-table-generator",
+    "name": "Markdown Table Generator",
+    "short": "Turn CSV, TSV, spreadsheet cells or JSON into a Markdown table, and back.",
+    "category": "text-regex",
+    "keywords": [
+      "markdown table generator",
+      "csv to markdown",
+      "markdown table formatter",
+      "json to markdown table",
+      "excel to markdown",
+      "markdown table to csv",
+      "github table",
+      "tsv to markdown"
+    ],
+    "aliases": [
+      "md-table",
+      "markdown-table"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "data",
+    "related": [
+      "csv-to-json",
+      "json-to-csv",
+      "text-diff",
+      "case-converter"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "Markdown Table Generator - CSV, Excel or JSON to Markdown",
+      "description": "Convert CSV, Excel or Google Sheets cells and JSON arrays into a neat Markdown table for GitHub, or turn a Markdown table back into CSV and JSON. Runs locally.",
+      "intro": "Paste CSV, cells copied from a spreadsheet, a JSON array or an existing Markdown table. You get an aligned Markdown table ready for a README, pull request or issue, plus the same data as CSV and JSON. Nothing is uploaded.",
+      "body": "## What this tool does\n\nMarkdown tables are tedious to write by hand: every row needs pipes, the second row needs dashes, and a single missing pipe breaks the table. This tool builds the table for you from data you already have:\n\n- **CSV** with commas, semicolons or pipes, including quoted fields with commas and line breaks inside them.\n- **Spreadsheet cells.** Copying a range from Excel, Google Sheets or Numbers puts tab-separated values on the clipboard; paste them straight in.\n- **JSON**: an array of objects (keys become columns, in order of first appearance) or an array of arrays. Nested values are written as JSON.\n- **An existing Markdown table**, to tidy its spacing or convert it back to CSV and JSON.\n\nThe input format is detected automatically, and you can override it.\n\n## Alignment and padding\n\nBy default, columns where every value is a number (including 1,250 and 12.5%) are right-aligned and the rest left-aligned, using the GitHub Flavored Markdown colon syntax: `:---` left, `---:` right, `:---:` centred. Choose an alignment for every column, or **keep** to preserve the one in a pasted table.\n\nWith padding on, cells are padded with spaces so the table lines up in plain text too, which makes diffs and code review easier. Turn it off for the smallest output; renderers display both the same.\n\n## Escaping\n\nA pipe inside a cell would end the cell early, so it is written as `\\|`. Line breaks inside a cell are written as `<br>`, which GitHub, GitLab and most renderers show as a line break. Both are reversed when converting a Markdown table back to CSV or JSON.\n\n## Where Markdown tables work\n\nGitHub, GitLab, Bitbucket, Notion, Obsidian, Docusaurus, MkDocs and most static site generators support GFM tables. The original Markdown specification has no tables, so very old renderers show the raw pipes.\n\n## Privacy\n\nConversion runs in your browser; the page makes no network requests, so it's safe for internal data.",
+      "faq": [
+        {
+          "q": "How do I convert an Excel sheet to a Markdown table?",
+          "a": "Select the cells in Excel or Google Sheets, copy them, and paste them here. Spreadsheets copy cells as tab-separated text, which the tool detects; the first row becomes the header."
+        },
+        {
+          "q": "How do I right-align a column in a Markdown table?",
+          "a": "Put a colon at the right end of that column's dashes in the second row: ---:. A colon on the left (:---) aligns left and colons on both sides (:---:) centre the column."
+        },
+        {
+          "q": "How do I put a pipe character inside a Markdown table cell?",
+          "a": "Escape it with a backslash: \\|. The tool does this automatically."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "CSV to Markdown",
+        "input": {
+          "data": "name,role,commits\nAsha,maintainer,412\nRavi,contributor,87"
+        }
+      },
+      {
+        "name": "JSON array to Markdown",
+        "input": {
+          "data": "[{\"endpoint\":\"/users\",\"method\":\"GET\",\"auth\":true},{\"endpoint\":\"/users\",\"method\":\"POST\",\"auth\":true}]"
+        }
+      },
+      {
+        "name": "Messy Markdown table, tidied",
+        "input": {
+          "data": "|Tool|Stars|\n|:-|-:|\n|jq|30k|\n|yq| 12k |",
+          "align": "keep"
+        }
+      }
+    ]
+  },
+  {
     "id": "mime-lookup",
     "name": "MIME Type Lookup",
     "short": "Find the MIME type for a file extension, or the extensions for a type, with header advice.",
@@ -3648,6 +4265,79 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "pg-conn-string-parser",
+    "name": "Postgres Connection String Parser",
+    "short": "Parse a PostgreSQL URL or key=value string; get JDBC, env vars, psql and more.",
+    "category": "backend",
+    "keywords": [
+      "postgres connection string",
+      "postgresql url format",
+      "database_url parser",
+      "libpq connection string",
+      "jdbc postgresql url",
+      "sslmode",
+      "pgpassword",
+      "supabase connection string"
+    ],
+    "aliases": [
+      "pg-url",
+      "postgres-url"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "connection",
+    "related": [
+      "dsn-converter",
+      "env-converter",
+      "pg-explain-visualizer",
+      "sql-formatter"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "Postgres Connection String Parser - URL, JDBC, env vars",
+      "description": "Parse a PostgreSQL connection URL or key=value string, check sslmode and parameters, and convert it to JDBC, PG env vars, Npgsql, SQLAlchemy and psql. Local.",
+      "intro": "Paste a DATABASE_URL or libpq connection string to see every part explained, spot TLS and parameter problems, and copy the same connection for JDBC, .NET, SQLAlchemy, PHP, environment variables or psql. Nothing is sent anywhere, and the password is masked unless you show it.",
+      "body": "## The two PostgreSQL connection string formats\n\nlibpq, the C library behind psql and most PostgreSQL drivers, accepts two equivalent forms:\n\n- **URL**: `postgresql://user:password@host:5432/dbname?sslmode=require`. Special characters in the user name and password (@ : / ? # and spaces) must be percent-encoded, which is the most common reason a pasted URL fails.\n- **key=value**: `host=localhost port=5432 dbname=app user=app password='p w'`, with single quotes around values containing spaces.\n\nBoth can list several hosts (`host1:5432,host2:5432`) for failover, and a host starting with / is a Unix socket directory. The tool reads either form, plus JDBC URLs and PHP PDO DSNs, and writes the connection back out in eight formats.\n\n## sslmode, the setting that matters most\n\nThe default, `prefer`, uses TLS when the server offers it but never verifies the certificate, so it protects against eavesdropping only by luck. `require` always encrypts but still accepts any certificate. Only `verify-full` checks both the certificate authority and the host name, which is what stops a man-in-the-middle. Managed providers (RDS, Cloud SQL, Azure, Supabase, Neon) publish CA certificates for exactly this; point `sslrootcert` at the file, or use `sslrootcert=system` on PostgreSQL 16 clients. The tool warns when a remote host has no enforced TLS.\n\n## Parameters ORMs add\n\nPrisma reads `schema`, `pgbouncer`, `connection_limit` and `sslaccept` from the URL, and node-postgres reads `ssl=true`. libpq doesn't know them, so the same DATABASE_URL that works in your app fails in psql or pg_dump with \"invalid URI query parameter\". The tool flags each one and explains the libpq equivalent.\n\n## Poolers\n\nConnection poolers such as PgBouncer, Supabase's pooler on port 6543 and Neon's -pooler endpoints often run in transaction mode, where session settings and named prepared statements don't survive between transactions. Run migrations over the direct connection.\n\n## Environment variables\n\nlibpq also reads PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, PGSSLMODE and friends, which keeps passwords out of command lines and shell history. The env output is ready to paste into a .env file or export.\n\n## Privacy\n\nConnection strings contain credentials. Parsing happens in your browser, the page makes no network requests, the password is masked in every output unless you choose to show it, and share links are disabled.",
+      "faq": [
+        {
+          "q": "What is the PostgreSQL connection URL format?",
+          "a": "postgresql://user:password@host:port/database?param=value. postgres:// works too. The port defaults to 5432 and the database to the user name; percent-encode special characters in the user name and password."
+        },
+        {
+          "q": "Which sslmode should I use?",
+          "a": "verify-full for anything over a network: it encrypts and checks the server's certificate and host name. require encrypts without checking the certificate; the default, prefer, may not encrypt at all."
+        },
+        {
+          "q": "How do I convert a Postgres URL to a JDBC URL?",
+          "a": "Move the credentials into parameters: jdbc:postgresql://host:5432/db?user=app&password=secret&sslmode=require. Paste the URL here to get it converted, with parameters carried over."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "URL with sslmode",
+        "input": {
+          "connection": "postgresql://app:s3cret@db.example.com:5432/orders?sslmode=verify-full&application_name=api"
+        }
+      },
+      {
+        "name": "key=value string",
+        "input": {
+          "connection": "host=localhost port=5433 dbname='my app' user=postgres"
+        }
+      },
+      {
+        "name": "Prisma URL with a pooler",
+        "input": {
+          "connection": "postgresql://postgres.abc:pw@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true&schema=public"
+        }
+      }
+    ]
+  },
+  {
     "id": "pg-explain-visualizer",
     "name": "Postgres EXPLAIN Visualizer",
     "short": "Turn PostgreSQL EXPLAIN ANALYZE JSON into a tree with per-node time and the likely fixes.",
@@ -3788,6 +4478,87 @@ export const meta: ToolMeta[] = [
         "name": "Without a schema (base64)",
         "input": {
           "data": "CJIIEghBc2hhIFJhbxoJCgVURUUtTRAEGgcKA0NBUBABIAEpAAAAAAAcjEA="
+        }
+      }
+    ]
+  },
+  {
+    "id": "qr-generator",
+    "name": "QR Code Generator",
+    "short": "Make QR codes for text, links, Wi-Fi logins, email, phone and SMS, as SVG.",
+    "category": "generators",
+    "keywords": [
+      "qr code generator",
+      "wifi qr code",
+      "svg qr code",
+      "url to qr code",
+      "qr code for link",
+      "free qr code generator",
+      "qr code without tracking",
+      "terminal qr code"
+    ],
+    "aliases": [
+      "qr"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "upi-link-generator",
+      "url-encoder",
+      "totp-generator",
+      "uuid-generator"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "QR Code Generator - links, Wi-Fi and text, as SVG",
+      "description": "Create QR codes for links, Wi-Fi logins, email, phone numbers, SMS and plain text. Download a crisp SVG. No sign-up, no tracking redirect, made in your browser.",
+      "intro": "Choose what the QR code should hold, fill in the details, and download a sharp SVG you can print at any size. The code encodes your content directly, with no redirect service in between, and nothing leaves your browser.",
+      "body": "## No redirect, no expiry\n\nMany free QR generators encode a short link to their own server, which then redirects to your URL. That lets them count scans, but the code stops working if the service shuts down or puts your link behind a paywall. This tool encodes your content itself: the QR code contains your URL, Wi-Fi details or text, and keeps working for as long as the content does.\n\n## What you can encode\n\n- **Link**: any URL. If you leave out the scheme, https:// is added so phones open it as a link.\n- **Wi-Fi login**: the de facto `WIFI:T:WPA;S:network;P:password;;` format that iOS and Android cameras recognise and offer to join. Special characters in the network name or password (`; , : \\ \"`) are escaped with a backslash, which many generators get wrong.\n- **Email**: a `mailto:` link with optional subject and body.\n- **Phone**: a `tel:` link that offers to call the number.\n- **SMS**: the `SMSTO:number:message` format, which opens a text message with the body filled in.\n- **Text**: anything else, encoded as UTF-8.\n\n## Error correction and size\n\nQR codes include redundancy so they still scan when partly damaged or covered: level L recovers about 7% damage, M 15%, Q 25% and H 30%. Higher levels make the code denser. M is a good default; use H if you'll put a logo over the middle or print on rough surfaces.\n\nThe tool shows the QR version (1 to 40) and the size in modules. Version 2, 25×25 modules, scans easily from a small printout; very long content produces dense codes that need a bigger print. The standard asks for a quiet zone of 4 modules of empty space around the code, which is the default margin.\n\n## Formats\n\nThe SVG is vector, so it stays sharp at any print size; use it directly in web pages, documents and print layouts. The CLI and MCP server also return the code drawn with Unicode block characters, so `toolshed qr https://example.com` prints a scannable code right in your terminal.\n\n## Privacy\n\nWi-Fi passwords and other content are encoded in your browser; nothing is sent anywhere, and share links are turned off for this tool.",
+      "faq": [
+        {
+          "q": "Do these QR codes expire?",
+          "a": "No. The code contains your content directly rather than a redirect link, so it works for as long as the link or details inside it are valid."
+        },
+        {
+          "q": "How do I make a QR code for my Wi-Fi?",
+          "a": "Choose Wi-Fi login, enter the network name and password and pick the security type (WPA for WPA2 and WPA3 networks). Phones that scan it offer to join the network without typing the password."
+        },
+        {
+          "q": "Which error correction level should I use?",
+          "a": "M (15%) suits most uses. Use H (30%) if a logo will cover part of the code or the print may get scratched, and L for the smallest code when the surface is clean."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Link",
+        "input": {
+          "type": "url",
+          "text": "https://toolshed.co.in",
+          "ecc": "M",
+          "margin": 4
+        }
+      },
+      {
+        "name": "Wi-Fi login",
+        "input": {
+          "type": "wifi",
+          "text": "Cafe;Guest",
+          "password": "chai:latte",
+          "security": "WPA"
+        }
+      },
+      {
+        "name": "Email with subject",
+        "input": {
+          "type": "email",
+          "text": "sponsor@toolshed.co.in",
+          "subject": "Sponsorship",
+          "message": "Hi there"
         }
       }
     ]
@@ -4855,6 +5626,79 @@ export const meta: ToolMeta[] = [
         "input": {
           "vpa": "ravi.k@ybl",
           "name": "Ravi Kumar"
+        }
+      }
+    ]
+  },
+  {
+    "id": "upi-vpa-validator",
+    "name": "UPI ID Validator",
+    "short": "Check a UPI ID's format and see which app and bank issued its handle, offline.",
+    "category": "india",
+    "keywords": [
+      "upi id validator",
+      "vpa validation",
+      "check upi id",
+      "upi id format",
+      "upi handle list",
+      "ybl upi",
+      "okicici upi",
+      "upi regex"
+    ],
+    "aliases": [
+      "vpa",
+      "upi-id"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "vpa",
+    "related": [
+      "upi-link-generator",
+      "ifsc-lookup",
+      "pan-validator",
+      "gstin-validator"
+    ],
+    "since": "2026-12-08",
+    "seo": {
+      "title": "UPI ID Validator - check a VPA and find its bank",
+      "description": "Check a UPI ID (VPA) format and see which app and bank issued its handle: @okicici, @ybl, @paytm, @axl and more. Runs in your browser; nothing is sent.",
+      "intro": "Paste a UPI ID to check its format and see which app and partner bank issued the handle after the @. Everything runs in your browser, and nothing is looked up online.",
+      "body": "## What a UPI ID is\n\nA UPI ID, also called a VPA (Virtual Payment Address), is the address you pay or get paid at on UPI. It has two parts separated by an @:\n\n- **The name part**, chosen by the user or generated by the app: `asha.rao`, `ashastores` or a mobile number such as `9876543210`. It can use letters, digits, dots, hyphens and underscores.\n- **The handle**, which identifies the app or bank that issued the ID: `okhdfcbank`, `ybl`, `paytm`, `sbi`.\n\nPayments are routed by the handle: the payer's app sends the request through NPCI to the bank behind the handle, which maps the ID to an account.\n\n## Which app and bank a handle belongs to\n\nThird-party apps don't hold your money; they issue UPI IDs through partner banks, so one app can have several handles:\n\n| Handle | App | Partner bank |\n| --- | --- | --- |\n| @okaxis, @okhdfcbank, @okicici, @oksbi | Google Pay | Axis, HDFC, ICICI, SBI |\n| @ybl, @ibl, @axl | PhonePe | Yes Bank, ICICI, Axis |\n| @ptyes, @ptaxis, @pthdfc, @ptsbi | Paytm | Yes Bank, Axis, HDFC, SBI |\n| @apl, @yapl, @rapl | Amazon Pay | Axis, Yes Bank, RBL |\n| @upi | BHIM | NPCI |\n\nBank apps use their own handles, such as @sbi, @icici, @hdfcbank, @axisbank and @kotak. The tool recognises about thirty common handles; an unrecognised handle is reported as unknown, not invalid, because NPCI has registered hundreds.\n\n## What this tool can't tell you\n\nThe format check can't confirm that the ID exists or whose it is. To verify an ID before paying out, use your payment provider's \"validate VPA\" API (Razorpay, Cashfree and others offer one), which returns the registered name, or ask the payee to send a small test request from their app.\n\n## Privacy\n\nUPI IDs built from mobile numbers reveal the number to everyone who sees them; the tool flags these. Validation runs entirely in your browser. Nothing is logged or sent, and the page makes no network requests.\n\n## For developers\n\nA practical format check is `^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$`. Normalise IDs to lowercase before storing or comparing them, since UPI treats them case-insensitively. To build a payment link or QR code from a validated ID, use the UPI link generator.",
+      "faq": [
+        {
+          "q": "How do I know which bank a UPI ID belongs to?",
+          "a": "Look at the handle after the @. Bank apps use their own (such as @sbi or @hdfcbank); apps like Google Pay, PhonePe and Paytm use handles tied to partner banks, for example @okicici is Google Pay through ICICI Bank and @ybl is PhonePe through Yes Bank."
+        },
+        {
+          "q": "Can this tool check that a UPI ID exists?",
+          "a": "No. It checks the format offline. Only a UPI app or a payment provider's VPA verification API can confirm the ID is active and show the account holder's name."
+        },
+        {
+          "q": "Are UPI IDs case-sensitive?",
+          "a": "No. ASHA@OKICICI and asha@okicici are the same ID. Store and compare them in lowercase."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Google Pay ID",
+        "input": {
+          "vpa": "asha.rao@okhdfcbank"
+        }
+      },
+      {
+        "name": "Mobile number on PhonePe",
+        "input": {
+          "vpa": "9876543210@ybl"
+        }
+      },
+      {
+        "name": "Missing handle",
+        "input": {
+          "vpa": "asha.rao@"
         }
       }
     ]

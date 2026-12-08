@@ -6,7 +6,7 @@
 
 ![Toolshed home page](docs/images/home.png)
 
-69 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
+80 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
 
 - **Website:** every tool runs in your browser. Nothing you paste is uploaded, and each tool page shows a live count of its network requests (0 for all but two tools, which look things up only when you ask).
 - **CLI:** `npx toolshed-cli <tool>` gives the same output in your terminal and scripts, with exit codes you can use in CI.
@@ -52,7 +52,7 @@ Cursor and other MCP clients:
 { "mcpServers": { "toolshed": { "command": "npx", "args": ["-y", "toolshed-mcp"] } } }
 ```
 
-By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 69 tools cost very little context. Options:
+By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 80 tools cost very little context. Options:
 
 | Flag | What it does |
 |---|---|
@@ -70,13 +70,13 @@ Both packages need Node.js 20 or later.
 | Category | Tools |
 |---|---|
 | **JSON & Data** | JSON formatter, JSON diff, JSON Schema validator, JSONPath tester, JSON ↔ CSV, YAML ↔ JSON, JSON to TypeScript / Zod / Go struct / JSON Schema, Go struct to TypeScript |
-| **Security & Crypto** | JWT decoder, JWT encoder, JWT verify with JWKS, webhook signature verifier (Stripe, GitHub, Slack, Shopify, Svix), HMAC, hashes (MD5 to SHA-3), bcrypt, key pair generator, X.509 decoder, TOTP, password strength, secret generator |
-| **Backend & Infra** | cron explainer and generator, Postgres EXPLAIN visualizer, SQL formatter, SQL to Prisma / Drizzle, curl to code, docker run to Compose, .env converter and diff, Kubernetes YAML validator, nginx formatter, CIDR calculator, chmod, semver, Redis commands, protobuf decoder, log timestamp normalizer |
+| **Security & Crypto** | JWT decoder, JWT encoder, JWT verify with JWKS, webhook signature verifier (Stripe, GitHub, Slack, Shopify, Svix), HMAC, hashes (MD5 to SHA-3), bcrypt, key pair generator, X.509 decoder, TOTP, password strength, secret generator, AWS IAM policy explainer |
+| **Backend & Infra** | cron explainer and generator, Postgres EXPLAIN visualizer, SQL formatter, SQL to Prisma / Drizzle, curl to code, docker run to Compose, .env converter and diff, Kubernetes YAML validator, nginx formatter, CIDR calculator, chmod, semver, Redis commands, protobuf decoder, log timestamp normalizer, Postgres connection strings, connection string converter (MySQL, Redis, MongoDB), AWS ARN parser, GitHub Actions cron |
 | **APIs & HTTP** | OpenAPI to TypeScript, HTTP status codes, HTTP headers analyzer, CORS debugger, HAR viewer, GraphQL formatter, query string parser, MIME lookup, user-agent parser |
-| **Encoding** | base64, base32, hex, URL encoding, number bases, Unix timestamps, time zone converter |
-| **Text & Regex** | regex tester, text diff, case converter, string escape, Unicode inspector |
-| **Generators** | UUID v4 / v7 / ULID, fake data from a JSON Schema |
-| **India** | GSTIN validator, PAN validator, IFSC lookup, UPI payment link and QR, lakh / crore formatting |
+| **Encoding** | base64, base32, hex, URL encoding, number bases, Unix timestamps, time zone converter, color converter and contrast checker |
+| **Text & Regex** | regex tester, text diff, case converter, string escape, Unicode inspector, Markdown table generator |
+| **Generators** | UUID v4 / v7 / ULID, fake data from a JSON Schema, QR codes, .gitignore generator and tester |
+| **India** | GSTIN validator, PAN validator, IFSC lookup, UPI payment link and QR, UPI ID validator, E.164 phone formatter, lakh / crore formatting |
 
 The site also has reference pages built from the same tools: [cron schedules](https://toolshed.co.in/cron/), [HTTP status codes](https://toolshed.co.in/http-status/), [regex patterns](https://toolshed.co.in/regex/), [MIME types](https://toolshed.co.in/mime/) and [chmod modes](https://toolshed.co.in/chmod/).
 

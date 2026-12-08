@@ -100,7 +100,8 @@ export default defineTool({
       );
     let keptStrings = 0;
     const objects = body.map((r) => {
-      const o: Record<string, unknown> = {};
+      // No prototype: a header named "__proto__" or "constructor" is an ordinary column and can't pollute anything.
+      const o: Record<string, unknown> = Object.create(null);
       headers.forEach((h, i) => {
         const raw = r[i] ?? "";
         const v: unknown = inferTypes ? typed(raw) : raw;

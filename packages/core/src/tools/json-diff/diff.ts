@@ -133,7 +133,9 @@ export function applyPatch(doc: unknown, ops: PatchOp[]): unknown {
       .map((p) => p.replace(/~1/g, "/").replace(/~0/g, "~"));
     const last = parts.pop() as string;
     let target: unknown = root;
-    for (const p of parts) target = Array.isArray(target) ? target[Number(p)] : (target as Record<string, unknown>)[p];
+    // Own properties only: a JSON key named "__proto__" must not walk into or replace the prototype.
+    for (const p of parts)
+      target = Array.isArray(target) ? target[Number(p)] : Object.getOwnPropertyDescriptor(target as object, p)?.value;
     if (Array.isArray(target)) {
       const i = last === "-" ? target.length : Number(last);
       if (op.op === "add") target.splice(i, 0, structuredClone(op.value));
@@ -142,7 +144,13 @@ export function applyPatch(doc: unknown, ops: PatchOp[]): unknown {
     } else {
       const o = target as Record<string, unknown>;
       if (op.op === "remove") delete o[last];
-      else o[last] = structuredClone(op.value);
+      else
+        Object.defineProperty(o, last, {
+          value: structuredClone(op.value),
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
     }
   }
   return root;

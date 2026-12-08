@@ -1,6 +1,6 @@
 {
   "name": "toolshed-cli",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Developer tools in your terminal: JWT, cron, JSON and more. Same tools as the website and the MCP server.",
   "type": "module",
   "license": "MIT",

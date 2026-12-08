@@ -112,9 +112,23 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 
 - [x] `mime-lookup` - APIs · pure - extension ↔ MIME type (mime-db), Content-Type advice; powers /mime/ pages
 
+## P2 - Batch 1 (2026-12-08)
+
+- [x] `color-converter` - Encoding · pure - hex/RGB/HSL/OKLCH/named, WCAG contrast
+- [x] `qr-generator` - Generators · pure - text, URL, Wi-Fi, email, phone, SMS to SVG QR
+- [x] `pg-conn-string-parser` - Backend · pure · S - Postgres URL ↔ key/value ↔ PG* env ↔ JDBC
+- [x] `dsn-converter` - Backend · pure · S - MySQL, Postgres, Redis, MongoDB connection strings between driver formats
+- [x] `aws-arn-parser` - Backend · pure - ARN parts, resource types, validation
+- [x] `iam-policy-explainer` - Security · pure - plain English, risky patterns, allow/deny check for an action
+- [x] `github-actions-cron` - Backend · pure - GitHub schedule rules, UTC conversion, next runs
+- [x] `gitignore-generator` - Generators · pure - combine curated templates
+- [x] `markdown-table-generator` - Text · pure - CSV/TSV/JSON ↔ Markdown table
+- [x] `e164-phone-formatter` - India · pure - phone numbers to E.164, India-first
+- [x] `upi-vpa-validator` - India · pure - UPI ID format and the app/bank behind the handle
+
 ## P2 - Ideas pool
 
-`kafka-config-explainer`, `pg-conn-string-parser`, `dsn-converter`, `aws-arn-parser`, `iam-policy-explainer`, `s3-presign-decoder`, `github-actions-cron`, `dockerfile-linter`, `gitignore-generator`, `commit-message-linter`, `markdown-table-generator`, `mermaid-live`, `ascii-tree-from-paths`, `color-converter`, `svg-optimizer` (browser), `image-to-base64` (browser), `qr-generator`, `e164-phone-formatter`, `aadhaar-format-masker` (mask only, never validate or store), `ist-business-days`, `razorpay-order-mock`, `upi-vpa-validator`.
+`kafka-config-explainer`, `s3-presign-decoder`, `dockerfile-linter`, `commit-message-linter`, `mermaid-live`, `ascii-tree-from-paths`, `svg-optimizer` (browser), `image-to-base64` (browser), `aadhaar-format-masker` (mask only, never validate or store), `ist-business-days`, `razorpay-order-mock`.
 
 ## Programmatic page datasets (M3)
 

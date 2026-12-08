@@ -10,6 +10,11 @@ const out = async (input: Record<string, unknown>) => {
 };
 
 describe("json-to-csv", () => {
+  it('a "__proto__" key is an ordinary column', async () => {
+    const o = await out({ text: '[{"__proto__":1,"b":2}]' });
+    expect(o.columns).toEqual(["__proto__", "b"]);
+  });
+
   it("array modes", async () => {
     const text = '[{"t":["a","b"]},{"t":["c"]}]';
     expect((await out({ text, arrays: "join" })).result).toBe("t\r\na; b\r\nc");

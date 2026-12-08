@@ -1,5 +1,18 @@
 ## 2026-12-08
 
+- **11 new tools.**
+  - **New:** Color Converter & Contrast Checker. Hex, rgb(), hsl(), hwb(), oklab(), oklch() and CSS names in, every format out, with WCAG contrast against white, black or your background. OKLab math checked against the reference values.
+  - **New:** QR Code Generator. Links, Wi-Fi logins (with correct escaping), email, phone and SMS as a crisp SVG, with no redirect service in between; the CLI prints the code in your terminal.
+  - **New:** Postgres Connection String Parser. URL or key=value in; every part and parameter explained, sslmode and ORM-only parameters flagged, and JDBC, PG env vars, Npgsql, SQLAlchemy, PDO and psql out. Passwords masked by default.
+  - **New:** Connection String Converter. MySQL, PostgreSQL, Redis and MongoDB between URLs, Go DSNs, JDBC, PDO, .NET, SQLAlchemy and CLI commands.
+  - **New:** AWS ARN Parser. Partition, service, region, account and resource, with S3 URIs, SQS queue URLs, ECR image URIs and role ARNs derived.
+  - **New:** AWS IAM Policy Explainer. Each statement in plain English, risky grants flagged (admin, NotAction, iam:PassRole on *, public principals), and an allow/deny check for an action, tested against the AWS documentation's examples.
+  - **New:** GitHub Actions Cron Helper. Write the schedule in your time zone (9:30 IST) and get the UTC cron, split into several lines when needed, plus GitHub's schedule limits.
+  - **New:** .gitignore Generator & Tester. Curated templates, and a path tester that follows git's rules, including "a file can't be re-included if its parent directory is excluded".
+  - **New:** Markdown Table Generator. CSV, spreadsheet cells or JSON to an aligned Markdown table, and back to CSV and JSON.
+  - **New:** Phone Number to E.164 Formatter. Clean up Indian and international numbers in bulk, with WhatsApp links.
+  - **New:** UPI ID Validator. Checks the format and names the app and bank behind @okicici, @ybl, @paytm and 30 other handles.
+- The CLI no longer prints raw SVG markup; use --json or --raw to get it.
 - **Live** at toolshed.co.in. The CLI and MCP server are on npm as `toolshed-cli` and `toolshed-mcp`, MIT-licensed.
 - **Accessibility:** secondary text has stronger contrast and links inside text are underlined.
 - `toolshed --version` and `toolshed-mcp --version` print the real version.

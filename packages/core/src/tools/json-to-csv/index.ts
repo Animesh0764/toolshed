@@ -90,7 +90,8 @@ export default defineTool({
       });
     const d = DELIMS[delimiter] as Delim;
     const flat = rows.map((r) => {
-      const o: Record<string, unknown> = {};
+      // No prototype, so a "__proto__" key becomes a column instead of being swallowed.
+      const o: Record<string, unknown> = Object.create(null);
       if (isObj(r)) flatten(r, "", o, arrays);
       else o.value = r;
       return o;

@@ -75,6 +75,12 @@ describe("csv-to-json / json-to-csv", () => {
     expect(r.ok).toBe(false);
   });
 
+  it('a plain "__proto__" header is an ordinary column', async () => {
+    const o = await out(csv2json as AnyTool, { text: "__proto__,ok\n1,2" });
+    expect(o.result).toContain('"__proto__": 1');
+    expect(({} as Record<string, unknown>).ok).toBeUndefined();
+  });
+
   it("prototype keys in dotted headers are ignored", async () => {
     const o = await out(csv2json as AnyTool, { text: "__proto__.polluted,ok\n1,2" });
     expect(JSON.parse(o.result)).toEqual([{ ok: 2 }]);

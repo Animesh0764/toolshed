@@ -25,6 +25,14 @@ describe("json-diff", () => {
     if (!r.ok) expect(r.error.hint).toBeTruthy();
   });
 
+  it('keys named "__proto__" are ordinary keys (found by the property test below)', () => {
+    const a = JSON.parse("{}");
+    const b = JSON.parse('{"__proto__":false,"x":{"__proto__":{"y":1}}}');
+    const { patch } = diff(a, b, "index", "id");
+    expect(canon(applyPatch(a, patch))).toBe(canon(b));
+    expect(({} as Record<string, unknown>).y).toBeUndefined();
+  });
+
   it("property (index mode): applying the patch to left gives right", () => {
     fc.assert(
       fc.property(fc.jsonValue({ maxDepth: 4 }), fc.jsonValue({ maxDepth: 4 }), (a, b) => {
