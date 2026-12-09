@@ -182,7 +182,7 @@ function Block({ name, value }: { name: string; value: unknown }) {
             className="rounded-md border border-line"
             style={{ imageRendering: "pixelated" }}
           />
-          <a className="link text-[12px]" href={src} download={`${name.replace(/Svg$/, "")}.svg`}>
+          <a className="tap link text-[12px]" href={src} download={`${name.replace(/Svg$/, "")}.svg`}>
             Download SVG
           </a>
         </div>

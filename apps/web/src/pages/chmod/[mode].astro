@@ -103,7 +103,7 @@ const jsonLd = [
 
     <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} initialInput={input} />
 
-    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
       <article class="prose-ts">
         <h2>Who can do what</h2>
         <table>
@@ -156,7 +156,7 @@ const jsonLd = [
                 </li>
               ))}
             </ul>
-            <a class="link mt-2 inline-block" href="/chmod/">All {all.length} modes</a>
+            <a class="tap link mt-2 inline-block" href="/chmod/">All {all.length} modes</a>
           </section>
         )}
         <section>

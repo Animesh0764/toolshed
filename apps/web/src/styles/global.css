@@ -29,6 +29,11 @@
 }
 
 @layer base {
+  /* Long tokens (hashes, MIME types, DSNs) wrap instead of pushing the page sideways on phones. */
+  code,
+  .prose-ts td {
+    overflow-wrap: anywhere;
+  }
   html {
     background: var(--bg);
     color: var(--text);
@@ -220,5 +225,33 @@
     padding: 7px 12px 7px 0;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
+  }
+}
+
+/* Touch screens: give small inline links a finger-sized hit area without changing the desktop layout. */
+@media (pointer: coarse) {
+  .tap,
+  nav[aria-label="Breadcrumb"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  details > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  aside li > a.link {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  /* Invisible, larger hit area for tiny controls (tag remove ×, switches). */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
   }
 }

@@ -67,7 +67,7 @@ function Field({
           role="switch"
           aria-checked={on}
           onClick={() => onChange(!on)}
-          className={`relative h-[18px] w-8 shrink-0 rounded-full border transition-colors duration-150 ${on ? "border-accent bg-accent" : "border-line-strong bg-input"}`}
+          className={`hit relative h-[18px] w-8 shrink-0 rounded-full border transition-colors duration-150 ${on ? "border-accent bg-accent" : "border-line-strong bg-input"}`}
         >
           <span
             className={`absolute left-0 top-[2px] h-3 w-3 rounded-full bg-fg transition-transform duration-150 ${on ? "translate-x-[15px]" : "translate-x-[2px]"}`}
@@ -213,7 +213,7 @@ function TagInput({ id, value, onChange }: { id: string; value: string[]; onChan
           <button
             type="button"
             aria-label={`Remove ${t}`}
-            className="text-faint hover:text-fg"
+            className="hit text-faint hover:text-fg"
             onClick={() => onChange(value.filter((x) => x !== t))}
           >
             ×

@@ -107,7 +107,7 @@ const jsonLd = [
 
     <ToolWorkspace client:load tool={workspaceTool(m)} fields={fields} initialResult={initialResult} initialInput={input} />
 
-    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
       <article class="prose-ts">
         <h2>Header to send</h2>
         <pre class="code-block">{out.header}</pre>
@@ -151,7 +151,7 @@ const jsonLd = [
             <li><a class="link" href="/tools/mime-lookup/">MIME Type Lookup</a></li>
             <li><a class="link" href="/tools/http-headers-analyzer/">HTTP Headers Analyzer</a></li>
           </ul>
-          <a class="link mt-3 inline-block" href="/mime/">All {all.length} extensions</a>
+          <a class="tap link mt-3 inline-block" href="/mime/">All {all.length} extensions</a>
         </section>
       </aside>
     </div>

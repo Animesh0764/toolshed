@@ -48,13 +48,13 @@ const jsonLd = [
         <span>Works in:</span>
         <span class="text-dim">Browser</span><span aria-hidden="true">·</span>
         <span class="text-dim">CLI</span><span aria-hidden="true">·</span>
-        <a href="/agents/" class="text-dim hover:text-fg">Claude Code / Cursor (MCP)</a>
+        <a href="/agents/" class="tap text-dim hover:text-fg">Claude Code / Cursor (MCP)</a>
         <span aria-hidden="true">·</span>
         <span>{meta.length} tools</span>
       </p>
     </section>
 
-    <div class="grid gap-14 lg:grid-cols-2">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2">
       <section aria-labelledby="most-used">
         <h2 id="most-used" class="mb-3 text-[11px] font-medium uppercase tracking-wider text-faint">Most used</h2>
         <ToolList tools={mostUsed} />
@@ -83,7 +83,7 @@ const jsonLd = [
     <section aria-labelledby="agents" class="mt-16 flex flex-col gap-4">
       <div class="flex items-baseline justify-between">
         <h2 id="agents" class="text-[17px] font-semibold">Use it from your agent</h2>
-        <a href="/agents/" class="link text-[13px]">Setup guide →</a>
+        <a href="/agents/" class="tap link text-[13px]">Setup guide →</a>
       </div>
       <p class="max-w-[70ch] text-[14px] text-dim">
         The MCP server gives Claude Code, Cursor and Codex three tools: <code class="font-mono text-fg">search_tools</code>,{" "}

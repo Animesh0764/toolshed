@@ -50,7 +50,7 @@ const path = Astro.url.pathname;
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-elev focus:px-3 focus:py-2">Skip to content</a>
     <header class="sticky top-0 z-40 border-b border-line bg-bg">
       <div class="mx-auto flex h-12 max-w-[1240px] items-center gap-5 px-4">
-        <a href="/" class="flex items-center gap-2 font-mono text-[13.5px] font-semibold tracking-tight">
+        <a href="/" class="tap flex items-center gap-2 font-mono text-[13.5px] font-semibold tracking-tight">
           <span aria-hidden="true" class="inline-block h-3.5 w-3.5 rounded-[3px] border-2 border-fg"></span>
           toolshed
         </a>
@@ -75,26 +75,26 @@ const path = Astro.url.pathname;
     </main>
 
     <footer class="mt-24 border-t border-line">
-      <div class="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 text-[13px] text-dim md:grid-cols-[1fr_auto]">
+      <div class="mx-auto grid grid-cols-[minmax(0,1fr)] max-w-[1240px] gap-8 px-4 py-10 text-[13px] text-dim md:grid-cols-[1fr_auto]">
         <div class="flex flex-col gap-3">
           <p class="max-w-[52ch]">Developer tools that run in your browser, your terminal and your AI agent. Everything runs locally. Open source.</p>
-          <nav aria-label="Footer" class="flex flex-wrap gap-4">
-            <a class="hover:text-fg" href="/agents/">MCP &amp; CLI</a>
-            <a class="hover:text-fg" href="/privacy/">Privacy</a>
-            <a class="hover:text-fg" href="/changelog/">Changelog</a>
-            <a class="hover:text-fg" href="/llms.txt">llms.txt</a>
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1">
+            <a class="tap hover:text-fg" href="/agents/">MCP &amp; CLI</a>
+            <a class="tap hover:text-fg" href="/privacy/">Privacy</a>
+            <a class="tap hover:text-fg" href="/changelog/">Changelog</a>
+            <a class="tap hover:text-fg" href="/llms.txt">llms.txt</a>
           </nav>
-          <nav aria-label="References" class="flex flex-wrap gap-4 text-faint">
-            <a class="hover:text-fg" href="/cron/">Cron expressions</a>
-            <a class="hover:text-fg" href="/http-status/">HTTP status codes</a>
-            <a class="hover:text-fg" href="/regex/">Regex patterns</a>
-            <a class="hover:text-fg" href="/mime/">MIME types</a>
-            <a class="hover:text-fg" href="/chmod/">chmod modes</a>
+          <nav aria-label="References" class="flex flex-wrap gap-x-4 gap-y-1 text-faint">
+            <a class="tap hover:text-fg" href="/cron/">Cron expressions</a>
+            <a class="tap hover:text-fg" href="/http-status/">HTTP status codes</a>
+            <a class="tap hover:text-fg" href="/regex/">Regex patterns</a>
+            <a class="tap hover:text-fg" href="/mime/">MIME types</a>
+            <a class="tap hover:text-fg" href="/chmod/">chmod modes</a>
           </nav>
         </div>
         <aside aria-label="Sponsor" class="flex max-w-[300px] flex-col gap-1 rounded-md border border-dashed border-line p-3">
           <span class="text-[11px] uppercase tracking-wider text-faint">Sponsor</span>
-          <a class="text-fg hover:underline" href="mailto:sponsor@toolshed.co.in?subject=Toolshed%20sponsorship">Your brand here</a>
+          <a class="tap text-fg hover:underline" href="mailto:sponsor@toolshed.co.in?subject=Toolshed%20sponsorship">Your brand here</a>
           <span class="text-[12px] text-faint">One static, labeled slot per page. No tracking scripts, ever.</span>
         </aside>
       </div>
