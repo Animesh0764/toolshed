@@ -1,6 +1,6 @@
 {
   "name": "toolshed-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mcpName": "io.github.Animesh0764/toolshed",
   "description": "MCP server exposing Toolshed's deterministic developer tools (JWT, cron, JSON…) to Claude Code, Cursor and other agents.",
   "type": "module",
