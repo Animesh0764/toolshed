@@ -6,7 +6,7 @@
 
 ![Toolshed home page](docs/images/home.png)
 
-80 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
+104 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
 
 - **Website:** every tool runs in your browser. Nothing you paste is uploaded, and each tool page shows a live count of its network requests (0 for all but two tools, which look things up only when you ask).
 - **CLI:** `npx toolshed-cli <tool>` gives the same output in your terminal and scripts, with exit codes you can use in CI.
@@ -52,7 +52,7 @@ Cursor and other MCP clients:
 { "mcpServers": { "toolshed": { "command": "npx", "args": ["-y", "toolshed-mcp"] } } }
 ```
 
-By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 80 tools cost very little context. Options:
+By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 104 tools cost very little context. Options:
 
 | Flag | What it does |
 |---|---|
@@ -69,13 +69,13 @@ Both packages need Node.js 20 or later.
 
 | Category | Tools |
 |---|---|
-| **JSON & Data** | JSON formatter, JSON diff, JSON Schema validator, JSONPath tester, JSON ↔ CSV, YAML ↔ JSON, JSON to TypeScript / Zod / Go struct / JSON Schema, Go struct to TypeScript |
-| **Security & Crypto** | JWT decoder, JWT encoder, JWT verify with JWKS, webhook signature verifier (Stripe, GitHub, Slack, Shopify, Svix), HMAC, hashes (MD5 to SHA-3), bcrypt, key pair generator, X.509 decoder, TOTP, password strength, secret generator, AWS IAM policy explainer |
-| **Backend & Infra** | cron explainer and generator, Postgres EXPLAIN visualizer, SQL formatter, SQL to Prisma / Drizzle, curl to code, docker run to Compose, .env converter and diff, Kubernetes YAML validator, nginx formatter, CIDR calculator, chmod, semver, Redis commands, protobuf decoder, log timestamp normalizer, Postgres connection strings, connection string converter (MySQL, Redis, MongoDB), AWS ARN parser, GitHub Actions cron |
-| **APIs & HTTP** | OpenAPI to TypeScript, HTTP status codes, HTTP headers analyzer, CORS debugger, HAR viewer, GraphQL formatter, query string parser, MIME lookup, user-agent parser |
-| **Encoding** | base64, base32, hex, URL encoding, number bases, Unix timestamps, time zone converter, color converter and contrast checker |
-| **Text & Regex** | regex tester, text diff, case converter, string escape, Unicode inspector, Markdown table generator |
-| **Generators** | UUID v4 / v7 / ULID, fake data from a JSON Schema, QR codes, .gitignore generator and tester |
+| **JSON & Data** | JSON formatter, JSON diff, JSON Schema validator, JSONPath tester, JSON ↔ CSV, YAML ↔ JSON, TOML ↔ JSON, JSONC to JSON, XML formatter and XML to JSON, JSON to SQL INSERT, JSON to TypeScript / Zod / Go struct / JSON Schema, Go struct to TypeScript |
+| **Security & Crypto** | JWT decoder, JWT encoder, JWT verify with JWKS, webhook signature verifier (Stripe, GitHub, Slack, Shopify, Svix), HMAC, hashes (MD5 to SHA-3), bcrypt, key pair generator, X.509 decoder, TOTP, password strength, secret generator, AWS IAM policy explainer, AES encrypt/decrypt (OpenSSL compatible), JWK ↔ PEM, CSR decoder, SSH key fingerprints, CSP evaluator |
+| **Backend & Infra** | cron explainer and generator, Postgres EXPLAIN visualizer, SQL formatter, SQL to Prisma / Drizzle, curl to code, docker run to Compose, .env converter and diff, Kubernetes YAML validator, nginx formatter, CIDR calculator, chmod, semver, Redis commands, protobuf decoder, log timestamp normalizer, Postgres connection strings, connection string converter (MySQL, Redis, MongoDB), AWS ARN parser, GitHub Actions cron, Dockerfile linter, Conventional Commits linter, S3 / R2 / GCS presigned URL decoder |
+| **APIs & HTTP** | OpenAPI to TypeScript, HTTP status codes, HTTP headers analyzer, CORS debugger, HAR viewer, GraphQL formatter, query string parser, URL parser, MIME lookup, user-agent parser, Basic auth header, cookie / Set-Cookie parser, robots.txt tester |
+| **Encoding** | base64, base32, hex, URL encoding, number bases, Unix timestamps, time zone converter, color converter and contrast checker, ISO 8601 durations, byte sizes (KB vs KiB), CSS units (px, rem, em, vw) |
+| **Text & Regex** | regex tester, text diff, case converter, string escape, Unicode inspector, Markdown table generator, slugify, word and character counter, line tools (sort, dedupe, trim), glob tester |
+| **Generators** | UUID v4 / v7 / ULID, fake data from a JSON Schema, QR codes, .gitignore generator and tester, ASCII tree from file paths |
 | **India** | GSTIN validator, PAN validator, IFSC lookup, UPI payment link and QR, UPI ID validator, E.164 phone formatter, lakh / crore formatting |
 
 The site also has reference pages built from the same tools: [cron schedules](https://toolshed.co.in/cron/), [HTTP status codes](https://toolshed.co.in/http-status/), [regex patterns](https://toolshed.co.in/regex/), [MIME types](https://toolshed.co.in/mime/) and [chmod modes](https://toolshed.co.in/chmod/).

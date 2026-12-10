@@ -13,6 +13,12 @@
   - **New:** Basic Auth Header. Build or decode Authorization: Basic, UTF-8 safe, checked against RFC 7617's examples.
   - **New:** ISO 8601 Duration Converter. PT1H30M to seconds, hh:mm:ss and words, and back, with calendar-aware end dates.
   - **New:** Glob Pattern Tester. minimatch-style *, **, braces, ! exclusions and dotfile rules, with the regex each pattern becomes.
+  - **New:** XML Formatter & Validator. Pretty-print or minify without changing text or attributes, errors with line and column, and XML to JSON.
+  - **New:** TOML ↔ JSON. TOML 1.0 with exact error positions, notes on dates, nulls and big integers.
+  - **New:** Cookie & Set-Cookie Parser. Every attribute explained, real expiry (with Chrome's 400-day cap), SameSite and __Host- rules.
+  - **New:** robots.txt Tester. RFC 9309 matching: longest rule wins, * and $ wildcards, per-crawler groups, including AI crawlers.
+  - **New:** Commit Message Linter. Conventional Commits 1.0 parsing, the usual mistakes, and the semver bump it triggers.
+  - **New:** Dockerfile Linter. Unpinned images, root user, apt caches, COPY order, secrets in ENV/ARG and shell-form CMD.
 - Every tool now has a Markdown version for LLMs and agents at `/tools/<id>.md`: input fields with CLI flags, output fields, examples, FAQ and references. `/llms.txt` links to them.
 - On phones, pages no longer scroll sideways, and small links and controls have bigger tap areas.
 - The homepage has a "Try the JSON Formatter" button next to search.

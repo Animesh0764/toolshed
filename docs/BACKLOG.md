@@ -128,8 +128,8 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 
 ## P2 - Batch 2 (2026-12-10)
 
-- [ ] `xml-formatter` - JSON & Data · pure - format, minify, validate with line/column; XML → JSON
-- [ ] `toml-json` - JSON & Data · pure - TOML ↔ JSON with date and table notes
+- [x] `xml-formatter` - JSON & Data · pure - format, minify, validate with line/column; XML → JSON
+- [x] `toml-json` - JSON & Data · pure - TOML ↔ JSON with date and table notes
 - [x] `jsonc-to-json` - JSON & Data · pure - strip comments and trailing commas (tsconfig, VS Code settings)
 - [x] `json-to-sql-insert` - JSON & Data · pure - JSON array → INSERT for Postgres, MySQL, SQLite
 - [x] `url-parser` - APIs · pure - URL parts, decoded query params, punycode hosts
@@ -139,11 +139,11 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [ ] `csr-decoder` - Security · pure - PKCS#10 CSR subject, SANs, key, signature check
 - [x] `basic-auth-header` - APIs · pure - build and decode Authorization: Basic
 - [ ] `csp-evaluator` - Security · pure - grade a Content-Security-Policy and suggest fixes
-- [ ] `cookie-parser` - APIs · pure - Set-Cookie / Cookie attributes explained, with warnings
-- [ ] `robots-txt-tester` - APIs · pure - test a URL against robots.txt with Google's matching rules
-- [ ] `dockerfile-linter` - Backend · pure - common Dockerfile mistakes
+- [x] `cookie-parser` - APIs · pure - Set-Cookie / Cookie attributes explained, with warnings
+- [x] `robots-txt-tester` - APIs · pure - test a URL against robots.txt with Google's matching rules
+- [x] `dockerfile-linter` - Backend · pure - common Dockerfile mistakes
 - [x] `glob-tester` - Text · pure - test glob patterns against paths
-- [ ] `commit-message-linter` - Backend · pure - Conventional Commits check and the version bump
+- [x] `commit-message-linter` - Backend · pure - Conventional Commits check and the version bump
 - [ ] `s3-presigned-url-decoder` - Backend · pure - bucket, key, expiry, signer of a SigV4 presigned URL
 - [x] `iso8601-duration` - Encoding · pure - PT1H30M ↔ seconds and plain English
 - [x] `slugify` - Text · pure - URL slugs with transliteration

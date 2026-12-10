@@ -1925,6 +1925,372 @@
     }
   },
   {
+    "id": "commit-message-linter",
+    "name": "Commit Message Linter (Conventional Commits)",
+    "short": "Check a commit message against Conventional Commits and see the semver bump it triggers.",
+    "category": "backend",
+    "keywords": [
+      "conventional commits",
+      "commit message linter",
+      "commitlint",
+      "semantic commit",
+      "commit message format",
+      "breaking change",
+      "semantic release",
+      "git commit"
+    ],
+    "aliases": [
+      "commitlint",
+      "commit-lint"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "message",
+    "related": [
+      "semver-checker",
+      "text-stats",
+      "gitignore-generator",
+      "github-actions-cron"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Conventional Commits Linter - check a commit message",
+      "description": "Lint a commit message against Conventional Commits 1.0: type, scope, subject, body, footers, BREAKING CHANGE, and the semver bump semantic-release makes.",
+      "intro": "Paste a commit message to check it against the Conventional Commits spec, see how it's parsed into type, scope, subject, body and footers, and find out which version bump it triggers.",
+      "body": "## The format\n\nConventional Commits 1.0.0 structures a commit message so tools can read it:\n\n```text\ntype(scope)!: subject\n\nBody: what changed and why, wrapped at about 72 characters.\n\nBREAKING CHANGE: what users must do.\nRefs: #123\n```\n\n- **type** says what kind of change it is. `feat` and `fix` are in the spec; the rest (`docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`) come from the Angular convention used by commitlint's `config-conventional`. You can change the allowed list.\n- **scope** is optional and names the area: `feat(parser):`.\n- **!** before the colon marks a breaking change.\n- **subject** is a short, imperative summary: \"add\", not \"added\". No period at the end.\n- **body** is free text, after one blank line.\n- **footers** are `Token: value` or `Token #value` lines in the final paragraph, git-trailer style. `BREAKING CHANGE:` is the special one.\n\n## What version bump it triggers\n\nsemantic-release, release-please and standard-version read commits to pick the next version: a breaking change (`!` or a `BREAKING CHANGE` footer) is a **major** release, `feat` is **minor**, `fix` and `perf` are **patch**, and other types don't trigger a release on their own. Before 1.0.0, many projects treat breaking changes as minor; check your tool's configuration.\n\n## Rules checked\n\nErrors (the message isn't valid): a header that isn't `type(scope): subject`, a type not in the list or not lowercase, an empty scope or subject, a period at the end of the subject, a header longer than the limit, and a missing blank line after the header.\n\nWarnings: sentence-case or past-tense subjects, uppercase scopes, body lines over 100 characters, and \"breaking change\" written in the body where tools won't see it.\n\n## Header length\n\nThe default limit is 72 characters, because GitHub truncates longer commit titles in lists and `git log --oneline` output gets hard to scan. commitlint's own default is 100; set your limit to match your config. Lines starting with `#` are dropped, as git does when committing from the editor.",
+      "faq": [
+        {
+          "q": "How do I mark a breaking change?",
+          "a": "Add ! after the type or scope (feat(api)!: …), or add a footer starting with BREAKING CHANGE: in the last paragraph. Either one makes semantic-release publish a major version."
+        },
+        {
+          "q": "What's the difference between chore and build?",
+          "a": "In the Angular convention, build is for changes to the build system or dependencies, ci for CI configuration, and chore for anything else that doesn't touch source or tests. Many teams use chore loosely; consistency matters more than the exact choice."
+        },
+        {
+          "q": "Should the subject be capitalised?",
+          "a": "Conventional Commits doesn't say, but commitlint's config-conventional rejects sentence case, so most projects using it write lowercase subjects: 'fix: handle empty input'."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "Conventional Commits 1.0.0",
+        "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Breaking API change",
+        "input": {
+          "message": "feat(api)!: remove the v1 endpoints\n\nThe v1 API has been deprecated since March.\n\nBREAKING CHANGE: /v1/* now returns 410 Gone; use /v2.\nRefs: #482"
+        }
+      },
+      {
+        "name": "Common mistakes",
+        "input": {
+          "message": "Fixed: Login bug."
+        }
+      },
+      {
+        "name": "A simple fix",
+        "input": {
+          "message": "fix(auth): refresh tokens before they expire"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Commit message: header, optional body and footers",
+          "widget": "textarea",
+          "placeholder": "feat(api)!: drop v1 endpoints\n\nBREAKING CHANGE: /v1 is gone; use /v2."
+        },
+        "types": {
+          "default": "feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert",
+          "description": "Allowed types, comma-separated",
+          "type": "string"
+        },
+        "maxHeader": {
+          "default": 72,
+          "description": "Maximum header length",
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "message"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "breaking": {
+          "type": "boolean"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "footers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "token": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bump": {
+          "type": "string",
+          "enum": [
+            "major",
+            "minor",
+            "patch",
+            "none"
+          ],
+          "description": "Semver bump under semantic-release's default rules"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Rule violations"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "valid",
+        "type",
+        "scope",
+        "breaking",
+        "subject",
+        "body",
+        "footers",
+        "bump",
+        "reasons",
+        "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "cookie-parser",
+    "name": "Cookie & Set-Cookie Parser",
+    "short": "Parse Set-Cookie and Cookie headers, with SameSite, Secure and HttpOnly explained.",
+    "category": "api",
+    "keywords": [
+      "set-cookie parser",
+      "cookie parser",
+      "samesite",
+      "httponly",
+      "secure cookie",
+      "cookie attributes",
+      "__Host- prefix",
+      "cookie debugger"
+    ],
+    "aliases": [
+      "cookie",
+      "set-cookie"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "header",
+    "related": [
+      "http-headers-analyzer",
+      "cors-debugger",
+      "jwt-decoder",
+      "basic-auth-header"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Set-Cookie Parser - SameSite, Secure, HttpOnly explained",
+      "description": "Paste Set-Cookie or Cookie headers to see every attribute explained: expiry, Domain, Path, SameSite, Secure, HttpOnly, Partitioned and __Host- prefix rules.",
+      "intro": "Paste Set-Cookie response headers or a Cookie request header. Each attribute is explained, the real expiry is worked out, and you're warned about anything browsers will reject or ignore.",
+      "body": "## Set-Cookie attributes\n\nA `Set-Cookie` response header is `name=value` followed by attributes separated by semicolons (RFC 6265 and its successor draft, RFC 6265bis):\n\n- **Expires** and **Max-Age** decide when the cookie is deleted. Max-Age (seconds) wins when both are set. With neither, it's a session cookie, deleted when the browser closes (though \"continue where you left off\" can restore it). Zero, a negative Max-Age or a past date deletes the cookie, which is how logout works. Chrome caps any lifetime at 400 days.\n- **Domain** makes the cookie go to that domain and every subdomain. Without it, the cookie is host-only: sent only to the exact host that set it, which is safer.\n- **Path** limits the cookie to URL paths under it. It's not a security boundary; scripts on other paths of the same origin can still read it.\n- **Secure** sends the cookie only over HTTPS.\n- **HttpOnly** hides it from `document.cookie`, so an XSS bug can't read it directly. Session and auth cookies should always have it.\n- **SameSite** controls cross-site sending. `Strict` never sends it cross-site, `Lax` sends it on top-level link navigations only, and `None` always sends it but must be `Secure`. Without SameSite, modern browsers default to `Lax`.\n- **Partitioned** (CHIPS) stores a third-party cookie separately for each top-level site, for embeds that need state without cross-site tracking.\n\n## Cookie name prefixes\n\n`__Secure-` cookies must be `Secure`. `__Host-` cookies must be `Secure`, have `Path=/` and no `Domain`, which locks them to one host so a subdomain can't overwrite them. Browsers reject cookies that break these rules, so the tool flags them.\n\n## Cookie request headers\n\nPaste a `Cookie:` header and the tool lists each name and value, the total size, and names sent more than once. Duplicates happen when the same name was set with different paths or domains; servers generally take the first, which is the one with the longest path.\n\n## Privacy\n\nCookies often carry session tokens. This tool runs in your browser, sends nothing, and is marked sensitive: inputs aren't saved to history or share links.",
+      "faq": [
+        {
+          "q": "Why is my SameSite=None cookie not being set?",
+          "a": "Browsers reject SameSite=None cookies that aren't also Secure. Add Secure and serve the site over HTTPS; localhost counts as secure in Chrome and Firefox."
+        },
+        {
+          "q": "What's the default SameSite value?",
+          "a": "Lax, in Chrome, Edge and Firefox when the attribute is missing. Safari's behaviour differs slightly, so set SameSite explicitly on every cookie."
+        },
+        {
+          "q": "How do I delete a cookie?",
+          "a": "Send Set-Cookie with the same name, Path and Domain and Max-Age=0 (or an Expires date in the past). If Path or Domain differ, the browser treats it as a different cookie and the old one stays."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "A well-configured session cookie",
+        "input": {
+          "header": "Set-Cookie: __Host-sid=8f2a1c9e; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=86400"
+        }
+      },
+      {
+        "name": "Cross-site cookie missing Secure",
+        "input": {
+          "header": "Set-Cookie: session_token=abc; Domain=.example.com; SameSite=None"
+        }
+      },
+      {
+        "name": "Cookie request header",
+        "input": {
+          "header": "Cookie: theme=dark; sid=abc123; sid=old456"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "header": {
+          "type": "string",
+          "description": "Set-Cookie headers (one per line) or a Cookie request header",
+          "widget": "textarea",
+          "placeholder": "Set-Cookie: sid=abc123; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600"
+        }
+      },
+      "required": [
+        "header"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "set-cookie",
+            "cookie"
+          ]
+        },
+        "cookies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "attribute": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "meaning": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "attribute",
+                    "value",
+                    "meaning"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "expires": {
+                "type": "string",
+                "description": "When the browser deletes it: a date, 'session' or 'deleted now'"
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "value",
+              "attributes",
+              "expires",
+              "warnings"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "totalBytes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "kind",
+        "cookies",
+        "totalBytes",
+        "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "cors-debugger",
     "name": "CORS Debugger",
     "short": "Find out why a cross-origin request is blocked: preflight, origin, credentials, headers.",
@@ -3125,6 +3491,155 @@
         "result",
         "services",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "dockerfile-linter",
+    "name": "Dockerfile Linter",
+    "short": "Check a Dockerfile for common mistakes: unpinned images, root user, apt caches, secrets.",
+    "category": "backend",
+    "keywords": [
+      "dockerfile linter",
+      "hadolint",
+      "dockerfile best practices",
+      "docker lint",
+      "dockerfile checker",
+      "container security",
+      "docker image size",
+      "non-root container"
+    ],
+    "aliases": [
+      "dockerfile",
+      "docker-lint"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "dockerfile",
+    "related": [
+      "docker-run-to-compose",
+      "k8s-yaml-validator",
+      "env-converter",
+      "gitignore-generator"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Dockerfile Linter - check for common mistakes",
+      "description": "Lint a Dockerfile for unpinned base images, running as root, apt and pip caches, COPY order that breaks caching, secrets in ENV and shell-form CMD.",
+      "intro": "Paste a Dockerfile to find the mistakes that make images large, slow to rebuild or insecure. Each finding points to a line and says how to fix it.",
+      "body": "## What it checks\n\n**Reproducibility**\n\n- Base images without a tag or with `:latest`, which change under you. Pin a version, or a digest (`@sha256:…`) for full reproducibility. Stage names from `AS`, `scratch` and `ARG`-based images are understood.\n- `apt-get upgrade` in a build, which makes the image depend on the day it was built.\n- `npm install` where `npm ci` would install exactly what the lockfile says.\n\n**Build cache and image size**\n\n- `apt-get update` in its own `RUN`. Docker caches that layer, so a later `apt-get install` can use package lists that are weeks old and fail. Update and install in one `RUN`.\n- apt lists left in the layer (`rm -rf /var/lib/apt/lists/*`), `apk add` without `--no-cache`, and `pip install` without `--no-cache-dir`.\n- `COPY . .` before installing dependencies: every source change invalidates the install layer. Copy the manifest and lockfile first, install, then copy the source.\n\n**Correctness**\n\n- `apt-get install` without `-y`, which stops at a prompt.\n- Instructions Docker doesn't know, `FROM` not first, invalid `EXPOSE` ports and relative `WORKDIR` paths.\n- More than one `CMD` or `ENTRYPOINT` (only the last counts).\n- `cd` in `RUN` instead of `WORKDIR`, and `sudo`.\n- Pipes without `pipefail`, where an earlier command can fail silently.\n\n**Security**\n\n- No `USER` in the final stage, or `USER root`: the container runs as root. Distroless and `scratch` images are skipped.\n- `ENV` or `ARG` names that look like secrets. Their values are stored in the image and shown by `docker history` and `docker inspect`; use BuildKit secret mounts (`RUN --mount=type=secret,id=…`).\n- `curl … | sh`, which runs whatever the server returns.\n- Shell-form `CMD` and `ENTRYPOINT`, which run under `/bin/sh -c`. The shell doesn't forward `SIGTERM`, so `docker stop` waits 10 seconds and then kills the process without a clean shutdown.\n\n## Severity\n\nErrors are mistakes that break builds or leak secrets. Warnings are strong recommendations. Tips are optimisations you can skip. The rules are inspired by hadolint and Docker's best-practice guide; for full shell analysis in CI, run hadolint itself, which embeds ShellCheck.",
+      "faq": [
+        {
+          "q": "Why shouldn't I use the latest tag?",
+          "a": "latest is just a default tag that moves to each new release. Builds become unreproducible, and a major version bump can break your image without any change in your repository. Pin a version like node:22.12-slim and update it deliberately."
+        },
+        {
+          "q": "Why combine apt-get update and install in one RUN?",
+          "a": "Docker caches each RUN as a layer. If update is separate, its cached package lists are reused on later builds even after you change the install line, which can install outdated versions or fail with 404s."
+        },
+        {
+          "q": "How do I run a container as non-root?",
+          "a": "Create a user and switch to it before CMD: RUN useradd -r -u 1001 app then USER app. Official Node images already include a node user. Make sure the files the app writes to are owned by that user."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "A typical first Dockerfile",
+        "input": {
+          "dockerfile": "FROM node:latest\nWORKDIR /app\nCOPY . .\nRUN apt-get update\nRUN apt-get install curl\nRUN npm install\nENV API_TOKEN=changeme\nEXPOSE 3000\nCMD npm start"
+        }
+      },
+      {
+        "name": "A clean multi-stage build",
+        "input": {
+          "dockerfile": "FROM node:22.12-slim AS build\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:22.12-slim\nWORKDIR /app\nCOPY --from=build /app/dist ./dist\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "dockerfile": {
+          "type": "string",
+          "description": "Dockerfile contents",
+          "widget": "code",
+          "lang": "dockerfile",
+          "placeholder": "FROM node:latest\nCOPY . .\nRUN npm install\nCMD npm start"
+        }
+      },
+      "required": [
+        "dockerfile"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean",
+          "description": "No errors (warnings and tips allowed)"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "rule": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "line",
+              "severity",
+              "rule",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "stages": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "baseImages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "valid",
+        "findings",
+        "stages",
+        "baseImages"
       ],
       "additionalProperties": false
     }
@@ -12308,6 +12823,187 @@
     }
   },
   {
+    "id": "robots-txt-tester",
+    "name": "robots.txt Tester",
+    "short": "Test which URLs a crawler may fetch under a robots.txt, using Google's matching rules.",
+    "category": "api",
+    "keywords": [
+      "robots.txt tester",
+      "robots txt checker",
+      "disallow",
+      "googlebot",
+      "crawler rules",
+      "rfc 9309",
+      "gptbot block",
+      "seo crawl"
+    ],
+    "aliases": [
+      "robots",
+      "robots-txt"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "robots",
+    "related": [
+      "url-parser",
+      "http-headers-analyzer",
+      "glob-tester",
+      "user-agent-parser"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "robots.txt Tester - check Allow and Disallow rules",
+      "description": "Test URLs against a robots.txt for Googlebot, Bingbot, GPTBot or any crawler. Uses RFC 9309 rules: longest match wins, * and $ wildcards, and grouped agents.",
+      "intro": "Paste a robots.txt and some URLs to see whether a crawler may fetch each one and which rule decided it. Matching follows RFC 9309, the standard Google uses.",
+      "body": "## How crawlers read robots.txt\n\nrobots.txt is a list of groups. Each group starts with one or more `User-agent` lines followed by `Allow` and `Disallow` rules. A crawler:\n\n1. **Picks its group.** It looks for a group naming its product token, such as `Googlebot`, case-insensitively. If several groups name it, their rules are merged. Only if none does, it uses the `*` group. A crawler with its own group ignores the `*` group entirely, which surprises many site owners: rules for `*` don't apply to `Googlebot` once there's a `User-agent: Googlebot` section.\n2. **Finds every rule whose path matches** the URL's path and query string. Paths are prefix matches: `Disallow: /admin` blocks `/admin`, `/admin/` and `/administrator`.\n3. **Applies the most specific rule**, meaning the longest pattern. If an Allow and a Disallow are equally long, Allow wins. Rule order in the file doesn't matter.\n\nWith no matching rule, the URL is allowed. `Disallow:` with nothing after it allows everything, and `/robots.txt` itself is always allowed.\n\n## Wildcards\n\nTwo special characters are supported, as defined by RFC 9309 and Google: `*` matches any sequence of characters, and `$` at the end anchors the match to the end of the URL. So `Disallow: /*.pdf$` blocks `/docs/guide.pdf` but not `/docs/guide.pdf?v=2`. Everything else, including `?`, is literal.\n\n## What robots.txt doesn't do\n\nIt's a request to well-behaved crawlers, not access control: anyone can still fetch a disallowed URL. A blocked page can also still appear in search results if other sites link to it, without a snippet; to keep a page out of Google, allow crawling and use a `noindex` meta tag or `X-Robots-Tag` header instead. `Noindex` and `Crawl-delay` lines in robots.txt are ignored by Google, and the tool flags them.\n\n## AI crawlers\n\nTo opt out of AI training crawlers, add groups for their tokens, such as `GPTBot` (OpenAI), `ClaudeBot` (Anthropic), `CCBot` (Common Crawl) and `Google-Extended` (Gemini training), with `Disallow: /`. Test each token here to confirm the group applies.",
+      "faq": [
+        {
+          "q": "If Allow and Disallow both match, which wins?",
+          "a": "The rule with the longer path wins. If they're the same length, Allow wins. The order of the lines doesn't matter for Google and other RFC 9309 crawlers."
+        },
+        {
+          "q": "Why does Googlebot ignore my User-agent: * rules?",
+          "a": "Because the file also has a User-agent: Googlebot group. A crawler uses only the most specific group that names it, and falls back to * only when there's none. Copy the shared rules into the Googlebot group."
+        },
+        {
+          "q": "Does Disallow remove a page from Google?",
+          "a": "No. It stops crawling, but the URL can still be indexed from links, shown without a description. To remove a page, let Google crawl it and add a noindex meta tag or X-Robots-Tag header."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 9309: Robots Exclusion Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc9309"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Admin area with a public exception",
+        "input": {
+          "robots": "User-agent: *\nDisallow: /admin/\nAllow: /admin/public/\nDisallow: /*.pdf$\nDisallow: /search?\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml",
+          "urls": "/admin/settings\n/admin/public/logo.png\n/docs/guide.pdf\n/docs/guide.pdf?v=2\n/search?q=shoes\nhttps://example.com/blog/",
+          "userAgent": "Googlebot"
+        }
+      },
+      {
+        "name": "AI crawler blocked everywhere",
+        "input": {
+          "robots": "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nUser-agent: CCBot\nDisallow: /",
+          "urls": "/\n/blog/post",
+          "userAgent": "GPTBot"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "robots": {
+          "type": "string",
+          "description": "Contents of robots.txt",
+          "widget": "code",
+          "lang": "text",
+          "placeholder": "User-agent: *\nDisallow: /admin/\nAllow: /admin/public/"
+        },
+        "urls": {
+          "type": "string",
+          "description": "URLs or paths to test, one per line",
+          "widget": "textarea",
+          "placeholder": "/admin/settings\n/admin/public/logo.png\n/blog/"
+        },
+        "userAgent": {
+          "default": "Googlebot",
+          "description": "Crawler user agent, such as Googlebot, Bingbot or GPTBot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "robots",
+        "urls"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "matchedGroup": {
+          "type": "string",
+          "description": "The user-agent group that applies"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "allowed": {
+                "type": "boolean"
+              },
+              "rule": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "url",
+              "allowed",
+              "rule",
+              "line"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sitemaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "line",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "matchedGroup",
+        "results",
+        "sitemaps",
+        "issues"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "secret-generator",
     "name": "Password & Secret Generator",
     "short": "Generate passwords, API keys and hex or base64 secrets, with entropy in bits.",
@@ -14101,6 +14797,179 @@
         "grid",
         "bestSlots",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "toml-json",
+    "name": "TOML ↔ JSON Converter",
+    "short": "Convert TOML to JSON and JSON to TOML, with exact error positions and notes on dates.",
+    "category": "json-data",
+    "keywords": [
+      "toml to json",
+      "json to toml",
+      "toml parser",
+      "toml validator",
+      "pyproject.toml",
+      "cargo.toml",
+      "toml converter",
+      "toml 1.0"
+    ],
+    "aliases": [
+      "toml",
+      "toml2json",
+      "json2toml"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "yaml-json",
+      "json-formatter",
+      "jsonc-to-json",
+      "env-converter"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "TOML to JSON Converter - and JSON to TOML",
+      "description": "Convert TOML to JSON and JSON to TOML, such as Cargo.toml or pyproject.toml. Validates TOML 1.0 with the exact line and column of errors. Runs in your browser.",
+      "intro": "Paste TOML, such as Cargo.toml, pyproject.toml or a Hugo config, to get JSON, or paste JSON to get TOML. Syntax errors point to the exact line and column.",
+      "body": "## TOML in one minute\n\nTOML (Tom's Obvious Minimal Language) is a configuration format built to map cleanly to a hash table. It's used by Rust's `Cargo.toml`, Python's `pyproject.toml`, Hugo, Netlify, Deno, uv, Poetry and many more.\n\n- `key = \"value\"` pairs, with strings, integers, floats, booleans, dates and arrays.\n- `[table]` headers start a section; `[a.b]` nests. Inline tables look like `{ version = \"1.0\", features = [\"derive\"] }`.\n- `[[array]]` headers add an element to an array of tables, which is how Cargo lists multiple `[[bin]]` targets.\n- Comments start with `#`.\n\n## TOML to JSON\n\nThe parser implements TOML 1.0.0 and rejects everything the spec rejects: duplicate keys, redefining a table, mixing an inline table with dotted keys, and so on. Errors give the line and column.\n\nSome TOML values have no JSON equivalent:\n\n- **Dates and times** are a native TOML type. Offset date-times become ISO 8601 strings that keep their offset; local dates (`1979-05-27`), local times and local date-times stay as written.\n- **inf** and **nan** become `null`, because JSON has no such numbers.\n- **Integers** in TOML are 64-bit. JSON numbers in JavaScript are doubles, so integers beyond 2⁵³ lose precision; the tool warns when it sees one.\n\n## JSON to TOML\n\nThe JSON must be an object, because a TOML document is always a table. Nested objects become `[table]` sections and arrays of objects become `[[array]]` sections. TOML has no `null`, so null values are left out and listed in the notes. Strings that look like dates stay strings; TOML only treats unquoted values as dates.\n\n## Direction\n\nWith \"auto\", input that starts with `{` is read as JSON; anything else as TOML. Choose a direction explicitly when a TOML file starts with an inline array or you want an error rather than a guess. From the CLI, pipe a file in with `cat Cargo.toml | npx toolshed-cli toml -`.",
+      "faq": [
+        {
+          "q": "Why does my TOML say 'cannot redefine table'?",
+          "a": "TOML 1.0 doesn't let you define the same table twice, for example two [server] headers, or a [server] header after server.port was already set with a dotted key. Merge them into one section."
+        },
+        {
+          "q": "What happens to null values when converting JSON to TOML?",
+          "a": "They're left out, because TOML has no null. The notes list every path that was dropped so you can decide on a default or remove the key."
+        },
+        {
+          "q": "Does it keep comments?",
+          "a": "No. JSON has no comments, so they're lost going from TOML to JSON, and the JSON to TOML direction has none to keep."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "TOML v1.0.0 specification",
+        "url": "https://toml.io/en/v1.0.0"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Cargo.toml to JSON",
+        "input": {
+          "text": "[package]\nname = \"toolshed\"\nversion = \"0.2.0\"\nedition = \"2021\"\n\n[dependencies]\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = \"1\"\n\n[[bin]]\nname = \"cli\"\npath = \"src/main.rs\""
+        }
+      },
+      {
+        "name": "JSON to TOML",
+        "input": {
+          "text": "{\"title\": \"Toolshed\", \"owner\": {\"name\": \"Asha\"}, \"ports\": [8000, 8001], \"deleted\": null}"
+        }
+      },
+      {
+        "name": "Syntax error with position",
+        "input": {
+          "text": "name = \"x\"\nversion = 1.0.0"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "TOML or JSON; the direction is detected",
+          "widget": "code",
+          "lang": "text",
+          "placeholder": "[package]\nname = \"toolshed\"\nversion = \"0.2.0\""
+        },
+        "direction": {
+          "default": "auto",
+          "description": "Conversion direction",
+          "type": "string",
+          "enum": [
+            "auto",
+            "toml-to-json",
+            "json-to-toml"
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "toml-to-json",
+            "json-to-toml"
+          ]
+        },
+        "output": {
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "column": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "message",
+                "line",
+                "column"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "valid",
+        "direction",
+        "output",
+        "error",
+        "notes"
       ],
       "additionalProperties": false
     }
@@ -16106,6 +16975,196 @@
         "leaf",
         "reasons",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "xml-formatter",
+    "name": "XML Formatter & Validator",
+    "short": "Format, minify and validate XML with exact error positions, and convert it to JSON.",
+    "category": "json-data",
+    "keywords": [
+      "xml formatter",
+      "xml beautifier",
+      "xml validator",
+      "pretty print xml",
+      "minify xml",
+      "xml to json",
+      "soap xml",
+      "xml lint"
+    ],
+    "aliases": [
+      "xml",
+      "xmlfmt",
+      "xml2json"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "xml",
+    "related": [
+      "json-formatter",
+      "yaml-json",
+      "string-escape",
+      "toml-json"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "XML Formatter & Validator - pretty print, minify, JSON",
+      "description": "Format and validate XML with the exact line and column of errors, minify it, or convert it to JSON. Text, attributes and CDATA are kept exactly as written.",
+      "intro": "Paste XML to pretty-print it, minify it or convert it to JSON. If it isn't well-formed, you get the error with its line and column.",
+      "body": "## Formatting without changing your data\n\nThe formatter puts each element on its own line and indents it by depth. Elements that contain only text stay on one line, such as `<Price currency=\"INR\">499.00</Price>`, and empty elements are written as they were. It doesn't reparse and rebuild the document, so:\n\n- Attribute values, quotes and order are kept exactly; only the whitespace between attributes is tidied.\n- Comments, CDATA sections, processing instructions and the DOCTYPE are copied as they are.\n- Entities like `&amp;` and `&#x20B9;` aren't decoded.\n\nText in mixed content (text next to child elements) is trimmed and put on its own line. That's fine for data formats like SOAP, RSS, Maven and Android XML, but it changes whitespace in documents where it matters, such as XHTML or DocBook prose.\n\n## Validation\n\nBefore formatting, the document is checked for well-formedness: matching start and end tags, one root element, quoted attribute values, no duplicate attributes, and properly closed comments and CDATA. The first error is reported with its line and column, such as \"Expected closing tag 'item' (opened in line 3, col 3) instead of closing tag 'items'.\" Validation against a DTD or XML Schema (XSD) isn't done.\n\n## Minify\n\nMinifying removes indentation and line breaks between tags and collapses runs of whitespace inside text to a single space. Comments are kept unless you turn that off. CDATA content is left untouched.\n\n## XML to JSON\n\nThe JSON conversion follows the common convention used by `fast-xml-parser` and similar libraries: attributes become keys prefixed with `@`, repeated child elements become arrays, an element's text becomes a string, and mixed text sits under `#text`. Values stay strings, so `<zip>007</zip>` keeps its leading zeros. There's no single standard mapping from XML to JSON, so check the shape before relying on it, especially for elements that appear once in one document and several times in another.\n\nNothing is uploaded: parsing runs in your browser, and external entities and DTDs are never fetched.",
+      "faq": [
+        {
+          "q": "Does the formatter change my XML?",
+          "a": "Only whitespace between tags and between attributes. Attribute values, entities, comments, CDATA and processing instructions are copied as written. Text in mixed content is trimmed."
+        },
+        {
+          "q": "Can it validate against an XSD schema?",
+          "a": "No. It checks that the XML is well-formed (correct nesting, quoting and closing), which catches most copy-paste and generation errors. Schema validation needs a full XML Schema processor, such as xmllint --schema."
+        },
+        {
+          "q": "How are attributes represented in JSON?",
+          "a": "As keys starting with @, next to the child elements: <price currency=\"INR\">499</price> becomes {\"price\": {\"@currency\": \"INR\", \"#text\": \"499\"}}."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Format a SOAP response",
+        "input": {
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><GetPriceResponse><Price currency=\"INR\">499.00</Price><InStock/></GetPriceResponse></soap:Body></soap:Envelope>"
+        }
+      },
+      {
+        "name": "Mismatched closing tag",
+        "input": {
+          "xml": "<order>\n  <id>42</id>\n  <item>Book</items>\n</order>"
+        }
+      },
+      {
+        "name": "RSS item to JSON",
+        "input": {
+          "xml": "<item><title>Release 0.2</title><link>https://toolshed.co.in/changelog/</link><category domain=\"tags\">tools</category></item>",
+          "mode": "json"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "xml": {
+          "type": "string",
+          "description": "XML document or fragment",
+          "widget": "code",
+          "lang": "xml",
+          "placeholder": "<note><to>Asha</to><body lang=\"en\">Hello</body></note>"
+        },
+        "mode": {
+          "default": "format",
+          "description": "Pretty-print, minify, or convert to JSON",
+          "type": "string",
+          "enum": [
+            "format",
+            "minify",
+            "json"
+          ]
+        },
+        "indent": {
+          "default": "2",
+          "description": "Indentation",
+          "showWhen": {
+            "mode": [
+              "format"
+            ]
+          },
+          "type": "string",
+          "enum": [
+            "2",
+            "4",
+            "tab"
+          ]
+        },
+        "keepComments": {
+          "default": true,
+          "description": "Keep comments when minifying",
+          "showWhen": {
+            "mode": [
+              "minify"
+            ]
+          },
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "xml"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean",
+          "description": "Well-formed XML"
+        },
+        "output": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "root": {
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "column": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "message",
+                "line",
+                "column"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "summary",
+        "valid",
+        "output",
+        "elements",
+        "root",
+        "error"
       ],
       "additionalProperties": false
     }
