@@ -75,6 +75,8 @@ for (const m of meta.filter((x) => x.runtime === "network")) {
     [`/tools/${m.id}/*`, "  ! Content-Security-Policy", `  Content-Security-Policy: ${csp(connect("https:"))}`].join("\n"),
   );
 }
+// Markdown copies of tool pages are for LLMs; keep them out of search results so they never compete with the HTML page.
+blocks.push(["/tools/*.md", "  X-Robots-Tag: noindex"].join("\n"));
 blocks.push(["/_astro/*", "  Cache-Control: public, max-age=31536000, immutable"].join("\n"));
 // The service worker must be revalidated on every load so updates roll out.
 blocks.push(["/sw.js", "  Cache-Control: no-cache"].join("\n"));

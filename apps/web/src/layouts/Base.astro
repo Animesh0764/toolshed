@@ -10,8 +10,10 @@ interface Props {
   noindex?: boolean;
   /** Path of the Open Graph image, e.g. /og/jwt-decoder.png */
   ogImage?: string;
+  /** Path of a Markdown version of this page, e.g. /tools/jwt-decoder.md */
+  markdown?: string;
 }
-const { title, description, jsonLd = [], noindex = false, ogImage = "/og/default.png" } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, ogImage = "/og/default.png", markdown } = Astro.props;
 const ogUrl = new URL(ogImage, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const cats = categoriesWithTools();
@@ -32,6 +34,7 @@ const path = Astro.url.pathname;
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/192.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />

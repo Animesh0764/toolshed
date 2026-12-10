@@ -51,5 +51,13 @@ test("site files: sitemap, robots, llms.txt", async ({ request }) => {
     expect((await request.get(p)).status(), p).toBe(200);
   }
   const llms = await (await request.get("/llms.txt")).text();
-  for (const t of selected) expect(llms).toContain(`/tools/${t.id}/`);
+  for (const t of selected) {
+    expect(llms).toContain(`/tools/${t.id}.md)`);
+    const md = await request.get(`/tools/${t.id}.md`);
+    expect(md.status(), `/tools/${t.id}.md`).toBe(200);
+    const text = await md.text();
+    expect(text.startsWith(`# ${t.name}`)).toBe(true);
+    expect(text).toContain("## Input");
+    expect(text).toContain("## FAQ");
+  }
 });

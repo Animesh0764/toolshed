@@ -1,3 +1,9 @@
+## 2026-12-10
+
+- Every tool now has a Markdown version for LLMs and agents at `/tools/<id>.md`: input fields with CLI flags, output fields, examples, FAQ and references. `/llms.txt` links to them.
+- On phones, pages no longer scroll sideways, and small links and controls have bigger tap areas.
+- The homepage has a "Try the JSON Formatter" button next to search.
+
 ## 2026-12-08
 
 - **11 new tools.**
