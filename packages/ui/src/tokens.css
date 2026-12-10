@@ -1,14 +1,15 @@
-/* Design tokens. Dark is the default; light via [data-theme="light"]. Never hard-code colors in components. */
+/* Design tokens. Dark is the default; light via [data-theme="light"]. Never hard-code colors in components.
+   Soft black and neutral off-white instead of #000/#fff; every text color is ≥ 4.5:1 on every surface (WCAG AA). */
 :root {
-  --bg: #0b0c0e;
-  --bg-elev: #121316;
-  --bg-hover: #191a1e;
-  --bg-input: #0e0f12;
-  --border: #23252b;
-  --border-strong: #31343c;
-  --text: #e8e9ec;
-  --text-dim: #8b8f99;
-  --text-faint: #7f838d; /* ≥ 4.5:1 on every dark surface (WCAG AA) */
+  --bg: #141519;
+  --bg-elev: #1a1b20;
+  --bg-hover: #212228;
+  --bg-input: #17181c;
+  --border: #2b2d34;
+  --border-strong: #3a3d46;
+  --text: #e3e4e8;
+  --text-dim: #959aa4;
+  --text-faint: #8a8e98; /* ≥ 4.5:1 on every dark surface (WCAG AA) */
   --accent: #7c9cff;
   --accent-dim: #7c9cff26;
   --ok: #3ecf8e;
@@ -26,23 +27,23 @@
 }
 
 [data-theme="light"] {
-  --bg: #ffffff;
-  --bg-elev: #f7f7f8;
-  --bg-hover: #efeff1;
-  --bg-input: #ffffff;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #18181b;
-  --text-dim: #5f6068;
-  --text-faint: #6b6c74; /* ≥ 4.5:1 on every light surface (WCAG AA) */
-  --accent: #3b5bdb;
-  --accent-dim: #3b5bdb1a;
-  --ok: #1a8f5a;
-  --ok-dim: #1a8f5a1a;
-  --warn: #a86400;
-  --warn-dim: #a864001a;
-  --err: #d0333a;
-  --err-dim: #d0333a14;
-  --focus: #3b5bdb;
+  --bg: #f6f6f7;
+  --bg-elev: #eeeef0;
+  --bg-hover: #e7e7ea;
+  --bg-input: #fbfbfc;
+  --border: #dcdce1;
+  --border-strong: #cbcbd1;
+  --text: #1c1c1f;
+  --text-dim: #55565d;
+  --text-faint: #606168; /* ≥ 4.5:1 on every light surface (WCAG AA) */
+  --accent: #3654d1;
+  --accent-dim: #3654d11a;
+  --ok: #137347;
+  --ok-dim: #1373471a;
+  --warn: #8f5400;
+  --warn-dim: #8f54001a;
+  --err: #bf2d33;
+  --err-dim: #bf2d3314;
+  --focus: #3654d1;
   color-scheme: light;
 }
