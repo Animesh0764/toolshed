@@ -7,6 +7,12 @@
   - **New:** Byte Size Converter. KB vs KiB, bits vs bytes, why a 1 TB drive shows 931 GB, and transfer times.
   - **New:** CSS Unit Converter. px, rem, em, %, vw, vh, pt, cm and more with your root size and viewport; converts whole shorthands.
   - **New:** ASCII Tree Generator. File paths or an indented outline to a tree diagram for READMEs.
+  - **New:** JSONC to JSON. Strip comments and trailing commas from tsconfig.json and VS Code settings with VS Code's own parser.
+  - **New:** JSON to SQL INSERT. Batched INSERTs for PostgreSQL, MySQL and SQLite with correct escaping, and a CREATE TABLE with inferred types.
+  - **New:** URL Parser. Every part of a URL decoded, punycode domains in Unicode, and a copy without tracking parameters.
+  - **New:** Basic Auth Header. Build or decode Authorization: Basic, UTF-8 safe, checked against RFC 7617's examples.
+  - **New:** ISO 8601 Duration Converter. PT1H30M to seconds, hh:mm:ss and words, and back, with calendar-aware end dates.
+  - **New:** Glob Pattern Tester. minimatch-style *, **, braces, ! exclusions and dotfile rules, with the regex each pattern becomes.
 - Every tool now has a Markdown version for LLMs and agents at `/tools/<id>.md`: input fields with CLI flags, output fields, examples, FAQ and references. `/llms.txt` links to them.
 - On phones, pages no longer scroll sideways, and small links and controls have bigger tap areas.
 - The homepage has a "Try the JSON Formatter" button next to search.

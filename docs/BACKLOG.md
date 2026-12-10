@@ -130,22 +130,22 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 
 - [ ] `xml-formatter` - JSON & Data · pure - format, minify, validate with line/column; XML → JSON
 - [ ] `toml-json` - JSON & Data · pure - TOML ↔ JSON with date and table notes
-- [ ] `jsonc-to-json` - JSON & Data · pure - strip comments and trailing commas (tsconfig, VS Code settings)
-- [ ] `json-to-sql-insert` - JSON & Data · pure - JSON array → INSERT for Postgres, MySQL, SQLite
-- [ ] `url-parser` - APIs · pure - URL parts, decoded query params, punycode hosts
+- [x] `jsonc-to-json` - JSON & Data · pure - strip comments and trailing commas (tsconfig, VS Code settings)
+- [x] `json-to-sql-insert` - JSON & Data · pure - JSON array → INSERT for Postgres, MySQL, SQLite
+- [x] `url-parser` - APIs · pure - URL parts, decoded query params, punycode hosts
 - [ ] `aes-encrypt-decrypt` - Security · pure - AES-GCM / AES-CBC with a key or PBKDF2 passphrase (Web Crypto)
 - [ ] `ssh-key-fingerprint` - Security · pure - SHA256/MD5 fingerprints, type and size of an OpenSSH public key
 - [ ] `jwk-pem-converter` - Security · pure - JWK ↔ PEM, public and private
 - [ ] `csr-decoder` - Security · pure - PKCS#10 CSR subject, SANs, key, signature check
-- [ ] `basic-auth-header` - APIs · pure - build and decode Authorization: Basic
+- [x] `basic-auth-header` - APIs · pure - build and decode Authorization: Basic
 - [ ] `csp-evaluator` - Security · pure - grade a Content-Security-Policy and suggest fixes
 - [ ] `cookie-parser` - APIs · pure - Set-Cookie / Cookie attributes explained, with warnings
 - [ ] `robots-txt-tester` - APIs · pure - test a URL against robots.txt with Google's matching rules
 - [ ] `dockerfile-linter` - Backend · pure - common Dockerfile mistakes
-- [ ] `glob-tester` - Text · pure - test glob patterns against paths
+- [x] `glob-tester` - Text · pure - test glob patterns against paths
 - [ ] `commit-message-linter` - Backend · pure - Conventional Commits check and the version bump
 - [ ] `s3-presigned-url-decoder` - Backend · pure - bucket, key, expiry, signer of a SigV4 presigned URL
-- [ ] `iso8601-duration` - Encoding · pure - PT1H30M ↔ seconds and plain English
+- [x] `iso8601-duration` - Encoding · pure - PT1H30M ↔ seconds and plain English
 - [x] `slugify` - Text · pure - URL slugs with transliteration
 - [x] `text-stats` - Text · pure - words, characters, lines, bytes, reading time, token estimate
 - [x] `line-tools` - Text · pure - sort, dedupe, reverse, trim, number lines

@@ -306,6 +306,79 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "basic-auth-header",
+    "name": "Basic Auth Header Generator & Decoder",
+    "short": "Build an Authorization: Basic header from a username and password, or decode one.",
+    "category": "api",
+    "keywords": [
+      "basic auth",
+      "authorization header",
+      "basic auth generator",
+      "decode basic auth",
+      "http basic authentication",
+      "base64 username password",
+      "curl -u"
+    ],
+    "aliases": [
+      "basic-auth",
+      "basicauth"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "related": [
+      "base64",
+      "jwt-decoder",
+      "curl-converter",
+      "http-headers-analyzer"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Basic Auth Header Generator & Decoder",
+      "description": "Build an HTTP Authorization: Basic header from a username and password, or decode one. UTF-8 safe, with curl and fetch snippets. Nothing leaves your browser.",
+      "intro": "Enter a username and password to get the Authorization: Basic header, or paste a header to see the credentials inside it. It runs entirely in your browser and nothing is stored.",
+      "body": "## How HTTP Basic authentication works\n\nBasic authentication, defined in RFC 7617, sends credentials in the `Authorization` request header:\n\n1. Join the username and password with a colon: `Aladdin:open sesame`.\n2. Encode the result as UTF-8 bytes and then base64: `QWxhZGRpbjpvcGVuIHNlc2FtZQ==`.\n3. Send `Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==`.\n\nA server that wants Basic auth answers an unauthenticated request with `401 Unauthorized` and `WWW-Authenticate: Basic realm=\"…\", charset=\"UTF-8\"`. The username can't contain a colon, because the first colon separates the two parts; the password can.\n\n## Base64 is not encryption\n\nAnyone who can see the header can decode it, as this tool does. Basic auth is only safe over HTTPS, and the credentials are sent with every request, so they appear wherever requests are logged without redaction. Prefer short-lived tokens where you can, and rotate any credential that has been pasted somewhere public.\n\n## API keys as usernames\n\nMany APIs use Basic auth to carry an API key: Stripe sends the secret key as the username with an empty password, so the encoded value ends with the encoded colon. Others, such as Razorpay, use the key ID as the username and the key secret as the password. Check the API's docs for which goes where.\n\n## Decoding\n\nPaste the whole header line, just the value after \"Basic\", or only the base64. The tool tells you when the base64 is missing its padding, when there's no colon, and when the value is a Bearer token rather than Basic credentials. Credentials are decoded as UTF-8, falling back to ISO-8859-1 for bytes that aren't valid UTF-8, which some older clients still send.\n\n## Snippets\n\nThe output includes a curl command using `-u`, which builds the header for you, and a `fetch` call with the header set. The tool is marked sensitive: inputs aren't saved in your history or put in share links, and the CLI never prints them in errors.",
+      "faq": [
+        {
+          "q": "Is Basic auth secure?",
+          "a": "Only over HTTPS. The credentials are base64-encoded, not encrypted, so anyone who intercepts or logs the request can read them. Over TLS they're protected in transit like any other header."
+        },
+        {
+          "q": "How do I send Basic auth with curl?",
+          "a": "Use curl -u username:password URL. curl builds the Authorization: Basic header itself. Leave the password empty (-u key:) when the API key is the username."
+        },
+        {
+          "q": "Can the password contain a colon?",
+          "a": "Yes. Only the first colon separates username and password, so the username can't contain one but the password can."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 7617: The 'Basic' HTTP Authentication Scheme",
+        "url": "https://www.rfc-editor.org/rfc/rfc7617"
+      }
+    ],
+    "examples": [
+      {
+        "name": "RFC 7617 example",
+        "input": {
+          "mode": "decode",
+          "header": "Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ=="
+        }
+      },
+      {
+        "name": "API key as username, empty password",
+        "input": {
+          "mode": "build",
+          "username": "demo_api_key_8f2a1c9e",
+          "password": ""
+        }
+      }
+    ]
+  },
+  {
     "id": "bcrypt",
     "name": "bcrypt Hash Generator & Checker",
     "short": "Hash a password with bcrypt (cost 4–14) or check a password against a bcrypt hash.",
@@ -1856,6 +1929,76 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "glob-tester",
+    "name": "Glob Pattern Tester",
+    "short": "Test glob patterns like src/**/*.ts against paths, with braces, negation and dotfiles.",
+    "category": "text-regex",
+    "keywords": [
+      "glob tester",
+      "glob pattern",
+      "minimatch",
+      "wildcard matcher",
+      "globstar",
+      "fast-glob",
+      "tsconfig include pattern",
+      "file pattern matching"
+    ],
+    "aliases": [
+      "glob",
+      "minimatch"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "patterns",
+    "related": [
+      "gitignore-generator",
+      "regex-tester",
+      "ascii-tree",
+      "robots-txt-tester"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Glob Pattern Tester - test **/*.ts against paths",
+      "description": "Test glob patterns against file paths: *, **, ?, [abc], {a,b} braces, ! exclusions and dotfiles, with the regex each pattern compiles to. Runs in your browser.",
+      "intro": "Enter one or more glob patterns and a list of paths to see which paths match and which pattern decided it. Uses the same rules as minimatch, fast-glob and most JavaScript tools.",
+      "body": "## Glob syntax\n\n| Pattern | Matches |\n| --- | --- |\n| `*` | Any characters within one path segment, not `/` |\n| `**` | Any number of folders, including none, when it's a whole segment |\n| `?` | Exactly one character, not `/` |\n| `[abc]`, `[a-z]` | One character from the set or range |\n| `[!abc]` | One character not in the set |\n| `{ts,tsx}` | Either alternative; braces nest, and `{1..5}` is a range |\n| `\\*` | A literal asterisk |\n\nSo `src/**/*.ts` matches `src/index.ts` and `src/a/b/c.ts`, while `src/*.ts` matches only files directly in `src`.\n\n## Dotfiles\n\nBy default, wildcards don't match a name that starts with a dot: `**/*.yml` skips `.github/workflows/ci.yml`, and `*` skips `.env`. This is how minimatch, fast-glob, globby and shells behave, and it's the most common reason a pattern \"doesn't work\". Turn on \"dot\" to include them, or write the dot explicitly: `.github/**/*.yml`.\n\n## Exclusions\n\nA line starting with `!` excludes paths. A path matches when it matches at least one positive pattern and no negative pattern, whatever the order of the lines; that's how fast-glob, globby and tools built on them, such as Vite, ESLint flat config ignores and many CLIs, treat `!`. The results table shows which pattern included or excluded each path.\n\n## Basename matching\n\nWith \"basename\" on, a pattern with no slash matches the file name in any folder, so `*.log` matches `logs/app/today.log`. That's how .gitignore patterns behave, and minimatch's `matchBase` option. Without it, `*.log` only matches at the top level.\n\n## Where this applies\n\nGlobs appear in `tsconfig.json` `include` and `exclude`, `package.json` `files`, ESLint and Prettier config, GitHub Actions `paths` filters, Jest's `testMatch`, Vitest's `include`, Tailwind's `content` and lint-staged. Each tool has small differences, so check edge cases against its docs; the regex shown for each pattern makes the exact behaviour visible. Bash's own globbing doesn't support `**` unless `shopt -s globstar` is set.",
+      "faq": [
+        {
+          "q": "Why doesn't **/*.yml match .github/workflows/ci.yml?",
+          "a": "Wildcards skip names that start with a dot, and .github is one. Turn on the dot option (dot: true in minimatch and fast-glob), or start the pattern with .github/."
+        },
+        {
+          "q": "What's the difference between * and **?",
+          "a": "* matches within one folder name or file name and never crosses a slash. ** as a whole path segment matches any number of folders, including none, so src/**/x.ts matches src/x.ts and src/a/b/x.ts."
+        },
+        {
+          "q": "Does the order of ! patterns matter?",
+          "a": "Not here: a path is excluded if any ! pattern matches it, as in fast-glob and globby. .gitignore is different: there, later lines override earlier ones, so use the .gitignore tester for ignore files."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "TypeScript sources without tests",
+        "input": {
+          "patterns": "src/**/*.{ts,tsx}\n!**/*.test.ts",
+          "paths": "src/index.ts\nsrc/app/page.tsx\nsrc/lib/deep/util.ts\nsrc/index.test.ts\nsrc/styles.css\ntest/setup.ts\nsrc/.hidden/secret.ts"
+        }
+      },
+      {
+        "name": "Dotfiles need the dot option",
+        "input": {
+          "patterns": "**/*.yml",
+          "paths": ".github/workflows/ci.yml\ndocker-compose.yml",
+          "dot": true
+        }
+      }
+    ]
+  },
+  {
     "id": "go-struct-to-ts",
     "name": "Go Struct to TypeScript",
     "short": "Convert Go structs to TypeScript using encoding/json rules: tags, omitempty, embedding.",
@@ -2812,6 +2955,81 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "iso8601-duration",
+    "name": "ISO 8601 Duration Converter",
+    "short": "Convert ISO 8601 durations like PT1H30M to seconds and plain English, and back.",
+    "category": "encoding",
+    "keywords": [
+      "iso 8601 duration",
+      "pt1h30m",
+      "duration parser",
+      "seconds to iso duration",
+      "youtube duration",
+      "xsd duration",
+      "period format",
+      "duration converter"
+    ],
+    "aliases": [
+      "duration",
+      "iso-duration"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "duration",
+    "related": [
+      "timestamp-converter",
+      "cron-explainer",
+      "timezone-converter",
+      "log-timestamp-normalizer"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "ISO 8601 Duration Converter - PT1H30M to seconds",
+      "description": "Convert ISO 8601 durations such as PT1H30M or P1DT12H to seconds, hh:mm:ss and plain English, turn seconds back into ISO, and add a duration to a date.",
+      "intro": "Paste an ISO 8601 duration such as PT1H30M, a number of seconds or plain text like 1h 30m, and see it as ISO, seconds, hh:mm:ss and words, plus the date it ends on.",
+      "body": "## The format\n\nAn ISO 8601 duration starts with `P` (period), lists date units, then `T` and time units:\n\n`P`[n`Y`][n`M`][n`W`][n`D`][`T`[n`H`][n`M`][n`S`]]\n\n- `P3D` is 3 days; `PT36H` is 36 hours.\n- `P1M` is one month but `PT1M` is one minute: the `T` decides which `M` you mean.\n- `PT0.5S` is half a second. Only the smallest unit present may have a fraction, and a comma works as the decimal mark too.\n- `P2W` is two weeks. ISO 8601-1 and XML Schema don't allow weeks mixed with other units; JavaScript's Temporal and ISO 8601-2 do.\n- A leading minus, as in `-PT15M`, is a negative duration (ISO 8601-2 and Temporal).\n\nYou'll meet these durations in the YouTube Data API (`contentDetails.duration`), schema.org (`cookTime`, `duration`), XML Schema's `xs:duration`, Java's `java.time.Duration` and `Period`, .NET's `XmlConvert`, Azure and AWS configuration, and HTML's `<time datetime>`.\n\n## Why months and years aren't exact\n\nDays, hours, minutes and seconds have fixed lengths in UTC. Months and years don't: a month is 28 to 31 days. So the total in seconds assumes 365-day years and 30-day months, and the tool marks it as approximate. The end date, though, uses the real calendar: one month after 31 January is 28 February (29 in a leap year), the same rule Java, Temporal and most date libraries apply. Date arithmetic is done in UTC; days are 24 hours, so a duration that crosses a daylight-saving change in your local time zone can end an hour off in local time.\n\n## Other input\n\nPlain seconds are converted to days, hours, minutes and seconds, never to months or years, because those would be ambiguous. Human text such as \"2 days 4 hours\", \"90 min\", \"1h 30m\" and clock times like \"1:30:00\" are accepted as well, so you can produce the ISO form for an API.",
+      "faq": [
+        {
+          "q": "What does PT1H30M mean?",
+          "a": "One hour and thirty minutes. P marks a duration, T starts the time part, and H and M are hours and minutes. It's 5,400 seconds."
+        },
+        {
+          "q": "What is the difference between P1M and PT1M?",
+          "a": "P1M is one month, because M before the T is months. PT1M is one minute, because M after the T is minutes."
+        },
+        {
+          "q": "How do I parse a YouTube video duration?",
+          "a": "The YouTube Data API returns contentDetails.duration in ISO 8601, such as PT4M13S. Paste it here for seconds and hh:mm:ss, or use the CLI in scripts: npx toolshed-cli duration PT4M13S --json."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "A video length",
+        "input": {
+          "duration": "PT1H30M15S",
+          "start": "2026-12-10T09:00:00Z"
+        }
+      },
+      {
+        "name": "One month from January 31",
+        "input": {
+          "duration": "P1M",
+          "start": "2026-01-31T00:00:00Z"
+        }
+      },
+      {
+        "name": "Seconds to ISO",
+        "input": {
+          "duration": "93784"
+        }
+      }
+    ]
+  },
+  {
     "id": "json-diff",
     "name": "JSON Diff",
     "short": "Compare two JSON documents, ignoring key order, and get the changes as a JSON Patch.",
@@ -3239,6 +3457,77 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "json-to-sql-insert",
+    "name": "JSON to SQL INSERT",
+    "short": "Turn a JSON array into INSERT statements for Postgres, MySQL or SQLite, with CREATE TABLE.",
+    "category": "json-data",
+    "keywords": [
+      "json to sql",
+      "json to insert",
+      "json to postgres",
+      "json to mysql",
+      "json to sqlite",
+      "generate insert statements",
+      "seed data sql",
+      "create table from json"
+    ],
+    "aliases": [
+      "json2sql",
+      "sql-insert"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "data",
+    "related": [
+      "csv-to-json",
+      "json-to-csv",
+      "sql-formatter",
+      "json-to-typescript"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "JSON to SQL INSERT - Postgres, MySQL, SQLite",
+      "description": "Convert a JSON array to SQL INSERT statements for PostgreSQL, MySQL or SQLite, with correct quoting, batching and a CREATE TABLE with inferred types.",
+      "intro": "Paste a JSON array of objects and get INSERT statements for PostgreSQL, MySQL or SQLite, plus a CREATE TABLE with column types inferred from the data. Quotes, NULLs and reserved words are handled.",
+      "body": "## What you get\n\nEach object in the array becomes a row and each key a column. Columns appear in the order they are first seen; a row missing a key gets `NULL` for it, and the summary warns you. Rows are grouped into multi-row `INSERT ... VALUES (...), (...)` statements, 100 per statement by default, which loads much faster than one statement per row and stays well under each database's statement size limits.\n\n## Quoting and escaping, per dialect\n\n- **Strings** are single-quoted with embedded quotes doubled, so `O'Neil` becomes `'O''Neil'`. In MySQL, backslashes are escaped too, because MySQL treats `\\` as an escape character in string literals unless the `NO_BACKSLASH_ESCAPES` mode is on.\n- **Identifiers** are left bare when they're simple lowercase names, and quoted otherwise: `\"Created At\"` in PostgreSQL and SQLite, `` `order` `` in MySQL. Reserved words such as `order`, `user` and `key` are always quoted.\n- **Booleans** are `TRUE`/`FALSE` in PostgreSQL and MySQL, and `1`/`0` in SQLite, which stores them as integers.\n- **Nested objects and arrays** are written as JSON text, cast with `::jsonb` in PostgreSQL.\n- **null** becomes `NULL`.\n\n## Inferred column types\n\nWith \"CREATE TABLE\" on, each column's type comes from its values: whole numbers become `BIGINT` (`INTEGER` in SQLite), decimals `DOUBLE PRECISION` or `DOUBLE`, booleans `BOOLEAN`, ISO 8601 date-times `TIMESTAMPTZ` or `DATETIME(6)`, plain dates `DATE`, nested values `JSONB` or `JSON`, and everything else `TEXT`. A column with a null or missing value anywhere is nullable; the rest get `NOT NULL`. Columns that mix types fall back to `TEXT` with a warning. Treat the generated table as a starting point: add primary keys, lengths and indexes yourself.\n\n## Safety\n\nThe SQL is generated in your browser and nothing is sent anywhere. The escaping is correct for literal values, but for anything driven by user input in an application, use parameterised queries in your driver instead of generated SQL.",
+      "faq": [
+        {
+          "q": "How do I import a large JSON file into PostgreSQL?",
+          "a": "For thousands of rows, generated INSERTs in batches of 100 to 1000 work well in psql. For millions, convert the JSON to CSV and use COPY, or load it into a jsonb column and use jsonb_to_recordset."
+        },
+        {
+          "q": "Why are some column names in quotes?",
+          "a": "Names that are reserved words (order, user, key) or contain capitals, spaces or symbols must be quoted, or the database reads them as keywords or folds their case. Simple lowercase names are left bare."
+        },
+        {
+          "q": "What happens to nested objects?",
+          "a": "They're stored as JSON text: a JSONB value in PostgreSQL, JSON in MySQL and TEXT in SQLite. To spread nested fields into their own columns, flatten the JSON first, for example with the JSON to CSV tool."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Users into Postgres",
+        "input": {
+          "data": "[\n  {\"id\": 1, \"name\": \"Asha Rao\", \"email\": \"asha@example.com\", \"active\": true, \"signed_up\": \"2026-11-02T10:15:00Z\", \"tags\": [\"admin\"]},\n  {\"id\": 2, \"name\": \"Ravi O'Neil\", \"email\": null, \"active\": false, \"signed_up\": \"2026-12-01T08:00:00Z\", \"tags\": []}\n]",
+          "table": "users"
+        }
+      },
+      {
+        "name": "MySQL with a reserved column name",
+        "input": {
+          "data": "[{\"order\": 1, \"key\": \"a\\\\b\"}]",
+          "table": "items",
+          "dialect": "mysql",
+          "createTable": false
+        }
+      }
+    ]
+  },
+  {
     "id": "json-to-typescript",
     "name": "JSON to TypeScript",
     "short": "Generate TypeScript interfaces from JSON examples, with optional and nullable fields.",
@@ -3370,6 +3659,72 @@ export const meta: ToolMeta[] = [
           "text": "[{\"sku\":\"A-1\",\"price\":499,\"tags\":[\"new\"],\"discount\":null},{\"sku\":\"B-2\",\"price\":12.5,\"tags\":[],\"discount\":0.1,\"stock\":3}]",
           "rootName": "Product",
           "zodVersion": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jsonc-to-json",
+    "name": "JSONC to JSON (Strip Comments)",
+    "short": "Strip comments and trailing commas from tsconfig, VS Code settings and other JSONC files.",
+    "category": "json-data",
+    "keywords": [
+      "jsonc to json",
+      "strip json comments",
+      "remove comments from json",
+      "trailing comma json",
+      "tsconfig json",
+      "json with comments",
+      "json5"
+    ],
+    "aliases": [
+      "jsonc",
+      "strip-comments"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "json-formatter",
+      "yaml-json",
+      "toml-json",
+      "json-schema-validator"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "JSONC to JSON - strip comments and trailing commas",
+      "description": "Convert JSONC (JSON with comments) to standard JSON: remove // and /* */ comments and trailing commas from tsconfig.json or VS Code settings, in your browser.",
+      "intro": "Paste a tsconfig.json, VS Code settings file or any JSON with comments, and get plain JSON that any parser accepts. Errors show the exact line and column.",
+      "body": "## What JSONC is\n\nJSONC, \"JSON with Comments\", is JSON plus two conveniences: `//` line comments and `/* */` block comments, and, in most tools, trailing commas after the last item of an object or array. It isn't a formal standard; it's the format Microsoft's `jsonc-parser` reads, which is used by VS Code, the TypeScript compiler (`tsconfig.json`) and many other tools for their configuration files.\n\nStandard JSON (RFC 8259) allows neither, so `JSON.parse`, `jq`, Python's `json` module and most APIs reject JSONC with an \"unexpected token\" error. This tool turns JSONC into standard JSON.\n\n## How it converts\n\nThe input is parsed with `jsonc-parser`, the same parser VS Code uses, and printed back with `JSON.stringify`. So:\n\n- Comments are removed wherever they are, including inside arrays and after values.\n- Trailing commas are removed.\n- Strings containing `//` or `/*`, such as URLs and glob patterns, are left alone, which regular-expression strippers get wrong.\n- Key order and values are kept. Numbers are printed the way JavaScript prints them, so `1.0` becomes `1` and very large integers may lose precision.\n\nThe summary counts the comments and trailing commas removed. If the input isn't valid JSONC, you get every error with its line and column.\n\n## JSONC vs JSON5\n\nJSON5 goes further than JSONC: unquoted keys, single-quoted strings, hexadecimal numbers, `Infinity` and more. This tool accepts only JSONC; JSON5-only syntax such as unquoted keys is reported as an error. Plain JSON input passes through unchanged apart from formatting.\n\n## Keeping your comments\n\nConverting removes comments for good. If the file is configuration you'll keep editing, keep the JSONC original and convert copies when a tool needs plain JSON, for example in a build step that feeds the file to a strict parser such as jq, Python or a JSON Schema validator: `npx toolshed-cli jsonc tsconfig.json --raw > tsconfig.plain.json`.",
+      "faq": [
+        {
+          "q": "Does tsconfig.json allow comments?",
+          "a": "Yes. TypeScript reads tsconfig.json as JSONC, so comments and trailing commas are fine there. Other tools that read the file with a strict JSON parser will fail, which is when you need to strip them."
+        },
+        {
+          "q": "Will it break URLs that contain //?",
+          "a": "No. The input is tokenized by a real parser, so // inside a string such as \"https://example.com\" stays in the string. Only real comments are removed."
+        },
+        {
+          "q": "Can it convert JSON5?",
+          "a": "Only the JSONC subset: comments and trailing commas. Unquoted keys, single quotes and other JSON5 features are reported as errors."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "tsconfig.json with comments",
+        "input": {
+          "text": "{\n  // Strict mode catches most type errors\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"target\": \"ES2022\", /* modern runtimes */\n    \"paths\": { \"@/*\": [\"./src/*\"], },\n  },\n}"
+        }
+      },
+      {
+        "name": "Unclosed object",
+        "input": {
+          "text": "{\n  \"editor.tabSize\": 2,\n  \"files.exclude\": {\n"
         }
       }
     ]
@@ -6223,6 +6578,73 @@ export const meta: ToolMeta[] = [
         "name": "Double-encoded input",
         "input": {
           "text": "hello%2520world"
+        }
+      }
+    ]
+  },
+  {
+    "id": "url-parser",
+    "name": "URL Parser",
+    "short": "Split a URL into scheme, host, port, path, query and fragment, with parameters decoded.",
+    "category": "api",
+    "keywords": [
+      "url parser",
+      "parse url",
+      "url decoder",
+      "query string",
+      "url components",
+      "punycode",
+      "remove utm parameters",
+      "url breakdown"
+    ],
+    "aliases": [
+      "urlparse",
+      "parse-url"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "url",
+    "related": [
+      "query-string-parser",
+      "url-encoder",
+      "http-headers-analyzer",
+      "s3-presigned-url-decoder"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "URL Parser - split and decode any URL",
+      "description": "Parse a URL into scheme, host, port, path, query parameters and fragment, all decoded. Shows punycode domains in Unicode and strips utm and fbclid tracking.",
+      "intro": "Paste a URL to see every part of it decoded: scheme, credentials, host, port, path segments, query parameters and fragment. Tracking parameters are listed and a clean URL without them is ready to copy.",
+      "body": "## The parts of a URL\n\n`https://user:pass@shop.example.com:8443/products/red%20shoes?size=9#reviews` breaks down as:\n\n| Part | Value |\n| --- | --- |\n| Scheme | `https` |\n| Credentials | `user` and a password (shown masked) |\n| Host | `shop.example.com` |\n| Port | `8443` (443 if omitted, the https default) |\n| Path | `/products/red%20shoes`, segments `products` and `red shoes` |\n| Query | `?size=9`, one parameter |\n| Fragment | `#reviews`, which is never sent to the server |\n\nThe tool parses with the browser's own `URL` implementation, which follows the WHATWG URL Standard, so it splits URLs exactly the way browsers, Node.js and Deno do. The normalised `href` is what they'd send: lowercase host, default port removed, and characters that need it percent-encoded.\n\n## Query parameters\n\nEach parameter is shown with its key and value decoded (`%20` and `+` become spaces) next to the raw text. Repeated keys such as `?tag=a&tag=b` are all listed, with a warning, because frameworks disagree: PHP and Express keep different values, and some keep only the last one. For editing parameters or converting them to JSON, use the query string parser.\n\n## Tracking parameters\n\n`utm_source`, `utm_medium` and the other `utm_*` parameters, plus `fbclid`, `gclid`, `msclkid`, `igshid`, `mc_cid` and similar click IDs, exist only for analytics. The \"without tracking\" URL removes them and keeps everything else, so you can share a link without the campaign data.\n\n## Internationalised domains\n\nDomain names with non-ASCII letters are stored in DNS as punycode, such as `xn--mnchen-3ya.de` for `münchen.de`. The tool decodes punycode labels to Unicode. Look out for domains that use look-alike letters from other scripts to imitate a familiar site; the unicode inspector shows each character's script.\n\n## Warnings\n\nYou're warned about credentials in the URL (they leak into logs and browser history), whitespace, double encoding (`%2520`), and a default port written out explicitly. Passwords in the URL are masked in every output field, so the result is safe to copy into a ticket or chat.",
+      "faq": [
+        {
+          "q": "Is the URL fragment sent to the server?",
+          "a": "No. The part after # stays in the browser; it's used for scrolling to an anchor and by single-page apps for routing. Servers never see it in the request."
+        },
+        {
+          "q": "What's the difference between %20 and + in a URL?",
+          "a": "Both mean a space in the query string of an HTML form submission (application/x-www-form-urlencoded). In the path, only %20 is a space; a + there is a literal plus sign."
+        },
+        {
+          "q": "What is punycode?",
+          "a": "An ASCII encoding for Unicode domain names, defined in RFC 3492. DNS only handles ASCII, so münchen.de is stored as xn--mnchen-3ya.de. Browsers show the Unicode form unless it looks like a spoofing attempt."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Campaign link with tracking parameters",
+        "input": {
+          "url": "https://shop.example.com:443/products/red%20shoes?size=9&color=red&utm_source=newsletter&utm_medium=email&fbclid=IwAR0x#reviews"
+        }
+      },
+      {
+        "name": "Internationalised domain",
+        "input": {
+          "url": "https://xn--mnchen-3ya.de/stra%C3%9Fe?q=caf%C3%A9+au+lait"
         }
       }
     ]
