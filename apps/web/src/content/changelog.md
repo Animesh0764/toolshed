@@ -1,5 +1,12 @@
 ## 2026-12-10
 
+- **New tools (batch 2).**
+  - **New:** Slugify. URL slugs from titles, with accents removed and Hindi, Cyrillic and Greek transliterated; duplicates flagged.
+  - **New:** Word & Character Counter. Words, grapheme characters, code points, UTF-16 units and UTF-8 bytes, reading time, a token estimate and common length limits.
+  - **New:** Line Tools. Trim, dedupe, sort (natural, by length), reverse, shuffle and number lines, in a fixed, predictable order.
+  - **New:** Byte Size Converter. KB vs KiB, bits vs bytes, why a 1 TB drive shows 931 GB, and transfer times.
+  - **New:** CSS Unit Converter. px, rem, em, %, vw, vh, pt, cm and more with your root size and viewport; converts whole shorthands.
+  - **New:** ASCII Tree Generator. File paths or an indented outline to a tree diagram for READMEs.
 - Every tool now has a Markdown version for LLMs and agents at `/tools/<id>.md`: input fields with CLI flags, output fields, examples, FAQ and references. `/llms.txt` links to them.
 - On phones, pages no longer scroll sideways, and small links and controls have bigger tap areas.
 - The homepage has a "Try the JSON Formatter" button next to search.

@@ -3,6 +3,74 @@ import type { ToolMeta } from "./meta-types";
 
 export const meta: ToolMeta[] = [
   {
+    "id": "ascii-tree",
+    "name": "ASCII Tree Generator",
+    "short": "Turn a list of file paths or an indented outline into a tree diagram for READMEs.",
+    "category": "generators",
+    "keywords": [
+      "ascii tree",
+      "file tree generator",
+      "directory tree",
+      "folder structure",
+      "tree command",
+      "project structure markdown",
+      "readme tree"
+    ],
+    "aliases": [
+      "tree",
+      "dirtree"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "paths",
+    "related": [
+      "gitignore-generator",
+      "markdown-table-generator",
+      "glob-tester",
+      "line-tools"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "ASCII Tree Generator - folder structure for READMEs",
+      "description": "Paste file paths or an indented outline and get a tree diagram like the tree command makes, in Unicode or plain ASCII, ready for a README or a docs page.",
+      "intro": "Paste file paths, one per line, or an indented outline, and get a folder tree like the one the tree command prints, ready to drop into a README.",
+      "body": "## Two ways to describe the structure\n\n**File paths**, one per line, are the easiest to get from a real project. Run `git ls-files` to list tracked files (so `node_modules` and build output are left out), or `find . -type f -not -path './.git/*'`. Windows backslashes and leading `./` are handled. Folders are worked out from the paths; to show an empty folder, write it with a trailing slash, such as `public/`.\n\n**An indented outline** is easier when you're sketching a structure that doesn't exist yet. Indent children with two or four spaces or tabs, and end folder names with a slash. Markdown list markers (`-`, `*`) at the start of a line are ignored, so you can paste a bulleted list.\n\nLines starting with `#` are treated as comments and skipped.\n\n## Styles\n\n- **Unicode** uses box-drawing characters (├── └── │), the same as the `tree` command. It looks best on GitHub, in most docs sites and in modern terminals.\n- **ASCII** uses `|--` and `` `-- ``, for plain-text email, old terminals and anywhere box-drawing characters turn into question marks.\n- **Plain** uses indentation only.\n\n## Ordering\n\nBy default folders come before files and names are sorted naturally and case-insensitively, so `file2` comes before `file10` and `README.md` sorts with the r's. Turn sorting off to keep the order you typed, which is useful for documentation where the order tells a story.\n\n## Using it in a README\n\nThe Markdown output wraps the tree in a fenced code block with the `text` language, so GitHub renders it in a monospace font without syntax colouring. Trees for large projects get long; list only the folders that matter, or trim the path list first.\n\nFrom the command line, pipe the path list straight in: `git ls-files | npx toolshed-cli tree -`. Add `--style ascii` for plain ASCII, or `--json` to get the directory and file counts with the tree. Everything runs locally; your file names are never uploaded.",
+      "faq": [
+        {
+          "q": "How do I get the list of paths for my project?",
+          "a": "Run git ls-files in the repository: it lists tracked files and skips ignored ones like node_modules. Outside git, use find . -type f. Paste the output here or pipe it to the CLI."
+        },
+        {
+          "q": "How do I show an empty folder?",
+          "a": "Write it on its own line with a trailing slash, such as public/. Without the slash, a name with no children is shown as a file."
+        },
+        {
+          "q": "Why do the lines look broken in my editor?",
+          "a": "The Unicode style needs a monospace font that has box-drawing characters, which almost all do. If your target can't show them, switch to the ASCII style."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Paths from git ls-files",
+        "input": {
+          "paths": "src/index.ts\nsrc/lib/utils.ts\nsrc/lib/parse.ts\nREADME.md\npackage.json\ntest/index.test.ts"
+        }
+      },
+      {
+        "name": "Indented outline, ASCII style",
+        "input": {
+          "paths": "app/\n  routes/\n    home.tsx\n  root.tsx\npublic/",
+          "style": "ascii",
+          "root": "my-app"
+        }
+      }
+    ]
+  },
+  {
     "id": "aws-arn-parser",
     "name": "AWS ARN Parser",
     "short": "Split an AWS ARN into partition, service, region, account and resource, and check it.",
@@ -313,6 +381,81 @@ export const meta: ToolMeta[] = [
         "input": {
           "password": "U*U",
           "hash": "$2a$05$CCCCCCCCCCCCCCCCCCCCC.E5YPO9kmyuRGyh0XouQYb4YMJKvyOeW"
+        }
+      }
+    ]
+  },
+  {
+    "id": "byte-size-converter",
+    "name": "Byte Size Converter (KB, MB, GB, KiB, MiB)",
+    "short": "Convert bytes, KB, MB, GB and KiB, MiB, GiB, and bits and bytes, with download times.",
+    "category": "encoding",
+    "keywords": [
+      "byte converter",
+      "mb to gb",
+      "kib vs kb",
+      "gib to gb",
+      "bits to bytes",
+      "mbps to mb/s",
+      "file size converter",
+      "data size"
+    ],
+    "aliases": [
+      "bytes",
+      "filesize",
+      "data-size"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "value",
+    "related": [
+      "number-base",
+      "css-unit-converter",
+      "hex-encoder",
+      "text-stats"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Byte Size Converter - KB vs KiB, MB, GB, bits",
+      "description": "Convert between bytes, KB, MB, GB, TB and KiB, MiB, GiB, TiB, and bits and bytes. See why a 1 TB drive shows 931 GB, and how long a download takes.",
+      "intro": "Type a size such as 1.5 GB, 512 MiB or 100 Mbps and see it in every unit, decimal and binary, plus how long it takes to transfer at common link speeds.",
+      "body": "## KB or KiB: two meanings of \"gigabyte\"\n\nThere are two sets of units for data size, and they differ by up to 15% at the terabyte scale:\n\n| Decimal (SI) | Bytes | Binary (IEC) | Bytes |\n| --- | --- | --- | --- |\n| 1 kB | 1,000 | 1 KiB | 1,024 |\n| 1 MB | 1,000,000 | 1 MiB | 1,048,576 |\n| 1 GB | 1,000,000,000 | 1 GiB | 1,073,741,824 |\n| 1 TB | 10¹² | 1 TiB | 1,099,511,627,776 |\n\nDrive makers, network speeds, macOS (since 10.6) and most Linux tools with `--si` use decimal units. Windows Explorer, RAM sizes and many programs divide by 1024 but still print \"KB\", \"MB\" and \"GB\". That's why a drive sold as 1 TB, which really is 10¹² bytes, shows up in Windows as about 931 GB: it is 931.32 GiB.\n\nThe tool reads \"GB\" as decimal by default. Switch the convention to binary to read it the way Windows does; \"GiB\" and the other IEC units always mean powers of 1024.\n\n## Bits and bytes\n\nA byte is 8 bits. Network and internet speeds are quoted in bits per second, with a lowercase b: Mbps or Mb/s. File sizes and download progress bars use bytes, with a capital B. So a 100 Mbps connection moves at most 12.5 MB per second, and less after TCP, TLS and Wi-Fi overhead, typically 5 to 10% on a good wired link.\n\nThe tool accepts \"Mbps\", \"Mb/s\" and \"Mb\" as megabits, and \"MB\" as megabytes. Lowercase \"mb\" is ambiguous; it's read as megabytes, the more common intent.\n\n## Transfer times\n\nThe transfer table shows how long the size takes at 10 Mbps, 100 Mbps, 1 Gbps and 10 Gbps, using the raw line rate. Real transfers are slower because of protocol overhead and congestion, so treat the times as a lower bound.\n\n## Accepted input\n\nNumbers with or without a space before the unit, decimals, thousands separators and scientific notation all work: `1.5GB`, `1,048,576`, `4.7e9 B`, `2^30`, `4 gigabytes`, `250 mebibytes`. A number with no unit is bytes.",
+      "faq": [
+        {
+          "q": "Why does my 1 TB drive show as 931 GB?",
+          "a": "The drive holds 10^12 bytes (decimal TB). Windows divides by 1024 three times and labels the result GB, so it shows 931.32. Nothing is missing; it's the same number of bytes in a different unit."
+        },
+        {
+          "q": "Is 1 MB 1000 or 1024 KB?",
+          "a": "Officially 1 MB is 1000 kB and 1 MiB is 1024 KiB (IEC 80000-13). In practice Windows and RAM vendors use MB to mean 1024 KB. This tool shows both and lets you choose how to read ambiguous input."
+        },
+        {
+          "q": "How many MB per second is 100 Mbps?",
+          "a": "12.5 MB/s at most: divide megabits by 8 to get megabytes. Expect around 11 to 11.8 MB/s in real downloads because of protocol overhead."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Why a 1 TB drive shows 931 GB",
+        "input": {
+          "value": "1 TB"
+        }
+      },
+      {
+        "name": "Network speed in bits",
+        "input": {
+          "value": "100 Mbps"
+        }
+      },
+      {
+        "name": "Binary convention",
+        "input": {
+          "value": "512 MB",
+          "convention": "binary"
         }
       }
     ]
@@ -903,6 +1046,81 @@ export const meta: ToolMeta[] = [
           "hour": 2,
           "minute": 0,
           "dayOfMonth": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "css-unit-converter",
+    "name": "CSS Unit Converter (px, rem, em, vw)",
+    "short": "Convert CSS lengths between px, rem, em, %, vw, vh, pt and cm, with your base sizes.",
+    "category": "encoding",
+    "keywords": [
+      "px to rem",
+      "rem to px",
+      "css unit converter",
+      "px to em",
+      "px to vw",
+      "pt to px",
+      "rem calculator",
+      "fluid typography clamp"
+    ],
+    "aliases": [
+      "px2rem",
+      "rem",
+      "css-units"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "value",
+    "related": [
+      "color-converter",
+      "byte-size-converter",
+      "number-base",
+      "case-converter"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "CSS Unit Converter - px to rem, em, vw, pt",
+      "description": "Convert CSS lengths between px, rem, em, %, vw, vh, pt, cm and mm using your root font size and viewport. Converts whole shorthands like padding at once.",
+      "intro": "Type a CSS length, or a whole shorthand such as 8px 16px, and see it in px, rem, em, viewport units and print units, using your own root font size and viewport.",
+      "body": "## How the units relate\n\nCSS has absolute units, which are fixed ratios of each other, and relative units, which depend on a font size or the viewport.\n\n**Absolute units** are defined by the CSS Values and Units specification: `1in = 96px = 72pt = 6pc = 2.54cm = 25.4mm = 101.6Q`. A CSS pixel is a fixed fraction of an inch for layout purposes, not a device pixel, so on a high-density phone screen one CSS pixel spans two or three physical pixels.\n\n**Font-relative units:**\n\n- `rem` is relative to the root element's font size. Browsers default to 16px, so `1rem = 16px` unless your CSS or the user's browser settings change it.\n- `em` is relative to the font size of the element itself, and for the `font-size` property, to the parent's. Nested `em` sizes compound: 1.2em inside 1.2em is 1.44 times the outer size.\n- `%` for `font-size` is relative to the parent's font size; for widths it's relative to the containing block, which this tool doesn't know.\n\n**Viewport units:** `1vw` is 1% of the viewport width and `1vh` 1% of its height; `vmin` and `vmax` use the smaller or larger side. On phones, `vh` uses the largest viewport (browser bars hidden); use `svh` or `dvh` when content must fit with the bars showing.\n\n## Why rem for font sizes\n\nIf a user sets their browser's default font size to 20px because they find 16px hard to read, text sized in `rem` grows with it, while text in `px` stays fixed. That's why accessibility guidance favours `rem` for font sizes and often for spacing. Convert your design's pixel values here using the root size your CSS sets, usually 16.\n\n## Converting shorthands\n\nPaste a whole value such as `8px 12px 16px 24px` to convert every part at once; the summary line is ready to paste back as `0.5rem 0.75rem 1rem 1.5rem`. Values can be separated by spaces or commas.\n\n## Avoid the 62.5% trick\n\nSetting `html { font-size: 62.5% }` makes `1rem = 10px` for easy maths, but it forces you to reset body text to 1.6rem and breaks third-party components that assume 16px. If you use it, set the root size to 10 here.",
+      "faq": [
+        {
+          "q": "How many px is 1rem?",
+          "a": "16px by default, because browsers set the root font size to 16px. If your CSS sets html { font-size } to something else, or the user changes their browser's default, 1rem follows that value."
+        },
+        {
+          "q": "What is the difference between em and rem?",
+          "a": "rem is always relative to the root font size, so it's predictable anywhere. em is relative to the current element's font size (the parent's, for font-size itself), so nested em values multiply."
+        },
+        {
+          "q": "How do I convert px to pt?",
+          "a": "Multiply by 0.75: CSS defines 1pt as 1/72 inch and 1px as 1/96 inch, so 16px is 12pt. Points are mainly useful in print stylesheets."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "px to rem",
+        "input": {
+          "value": "24px"
+        }
+      },
+      {
+        "name": "A padding shorthand to rem",
+        "input": {
+          "value": "8px 12px 16px 24px"
+        }
+      },
+      {
+        "name": "vw on a phone",
+        "input": {
+          "value": "50vw",
+          "viewportWidth": 390
         }
       }
     ]
@@ -3678,6 +3896,81 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "line-tools",
+    "name": "Line Tools - Sort, Dedupe, Trim",
+    "short": "Sort, dedupe, trim, reverse, shuffle and number lines, and remove blank ones.",
+    "category": "text-regex",
+    "keywords": [
+      "sort lines",
+      "remove duplicate lines",
+      "dedupe",
+      "unique lines",
+      "remove blank lines",
+      "trim lines",
+      "shuffle lines",
+      "number lines"
+    ],
+    "aliases": [
+      "lines",
+      "sort-lines",
+      "uniq"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "text-diff",
+      "text-stats",
+      "case-converter",
+      "csv-to-json"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Line Tools - sort, dedupe, trim and remove blank lines",
+      "description": "Sort lines A to Z or naturally, remove duplicate and blank lines, trim whitespace, reverse, shuffle and number them. Runs in your browser, nothing uploaded.",
+      "intro": "Paste a list and clean it up: trim spaces, drop blank lines, remove duplicates and sort, in one step. Duplicates are listed with how often they appeared.",
+      "body": "## What each operation does\n\n- **Trim** removes spaces and tabs at the start and end of every line, so \"banana \" and \"banana\" become the same line.\n- **Remove blank lines** drops empty lines and lines that are only whitespace.\n- **Remove duplicates** keeps the first occurrence of each line, in its original position, and lists the lines that were repeated with their counts. It's like `sort -u`, but it doesn't need to sort first.\n- **Sort A→Z** uses locale-aware comparison (`Intl.Collator`), so accented letters sort next to their plain versions instead of after \"z\".\n- **Natural sort** compares numbers inside lines by value: `file2` comes before `file10`. Use it for file names, versions and anything numbered.\n- **Sort by length** puts the shortest lines first, with ties sorted alphabetically.\n- **Reverse**, **shuffle** and **number** do what they say. Numbering pads the numbers so the text lines up.\n- **Lowercase** and **uppercase** change every line.\n\n## The order operations run in\n\nOperations always run in the same order, whatever order you pick them in: trim, change case, remove blanks, dedupe, sort, shuffle, reverse, then number. That way the same choices always give the same result, and combinations behave as you'd expect: trimming before deduping means lines that differ only by trailing spaces count as duplicates, and numbering last numbers the final list.\n\n## Ignore case\n\nWith \"ignore case\" on, `Apple` and `apple` count as duplicates (the first spelling is kept) and sort together. Without it, they are different lines.\n\n## Same as the command line\n\nThe usual shell equivalents are `sort`, `sort -V` for natural order, `sort -u` or `awk '!seen[$0]++'` to dedupe while keeping order, `tac` to reverse, `shuf` to shuffle and `nl` to number. This tool gives the same results without remembering the flags, and the CLI version takes piped input: `cat list.txt | npx toolshed-cli lines -`.\n\nA trailing newline at the end of the input isn't treated as an extra empty line.",
+      "faq": [
+        {
+          "q": "How do I remove duplicate lines but keep the original order?",
+          "a": "Choose only 'Remove duplicates' and leave the sort options off. The first occurrence of each line stays where it was. Add 'Trim' if lines may differ only by trailing spaces."
+        },
+        {
+          "q": "What is natural sort?",
+          "a": "Natural sort compares runs of digits as numbers, so item2 sorts before item10. Plain alphabetical sort compares character by character and puts item10 first because '1' comes before '2'."
+        },
+        {
+          "q": "Is the shuffle random?",
+          "a": "Yes. It uses a Fisher-Yates shuffle with random numbers from your browser's crypto API, so every order is equally likely."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Only your browser's memory. Lists of hundreds of thousands of lines sort in well under a second, and nothing is uploaded."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Clean up a list: trim, drop blanks, dedupe, sort",
+        "input": {
+          "text": "  banana\napple\n\ncherry\nbanana \napple\n"
+        }
+      },
+      {
+        "name": "Natural sort of file names",
+        "input": {
+          "text": "file10.txt\nfile2.txt\nfile1.txt",
+          "ops": [
+            "sort-natural"
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "log-timestamp-normalizer",
     "name": "Log Timestamp Normalizer",
     "short": "Convert mixed log timestamps (syslog, nginx, ISO, epoch, klog…) to one format in UTC.",
@@ -4952,6 +5245,83 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "slugify",
+    "name": "Slugify - URL Slug Generator",
+    "short": "Turn titles into clean URL slugs, with accents, Hindi and Cyrillic transliterated.",
+    "category": "text-regex",
+    "keywords": [
+      "slugify",
+      "url slug",
+      "slug generator",
+      "permalink",
+      "seo url",
+      "transliterate",
+      "kebab case url"
+    ],
+    "aliases": [
+      "slug"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "case-converter",
+      "url-encoder",
+      "unicode-inspector",
+      "url-parser"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Slugify - URL slug generator with transliteration",
+      "description": "Turn titles into clean URL slugs. Accents become plain letters, Hindi and Cyrillic are transliterated, and long slugs are cut at a word. Runs in your browser.",
+      "intro": "Paste a title, or many titles one per line, and get URL-safe slugs. Accents, Hindi (Devanagari), Cyrillic and Greek are transliterated to Latin letters, and duplicates are flagged.",
+      "body": "## What a slug is\n\nA slug is the readable part of a URL that identifies a page, such as `/blog/creme-brulee-10-tips`. Good slugs use only lowercase ASCII letters, digits and a separator, so they never need percent-encoding, look the same everywhere they are shared, and tell people and search engines what the page is about.\n\n## What this tool does to your text\n\n1. **Transliterates** scripts that aren't Latin. Hindi and other Devanagari text is romanised (`नमस्ते दुनिया` → `namaste-duniya`), including the inherent \"a\" of consonants and the dropped final vowel. Russian and Ukrainian Cyrillic and Greek letters are mapped to their common Latin spellings.\n2. **Removes accents** by decomposing characters (Unicode NFKD) and dropping the combining marks, so `é` becomes `e` and `ñ` becomes `n`. Letters that don't decompose, such as `ß`, `æ` and `ø`, are spelled out as `ss`, `ae` and `o`.\n3. **Spells out symbols** that carry meaning: `&` becomes \"and\", `%` becomes \"percent\", `₹` becomes \"rs\". You can turn this off.\n4. **Joins words** with your separator after dropping every other character. Apostrophes join words instead of splitting them, so \"don't\" becomes `dont`, not `don-t`.\n5. **Shortens** long slugs at the last separator before the limit, so a word is never cut in half, and removes trailing separators.\n\n## Choosing a separator\n\nUse hyphens for URLs. Google treats a hyphen as a word separator but an underscore as part of the word, so `clean-code` reads as two words and `clean_code` as one. Underscores and dots are offered for file names, database keys and identifiers.\n\n## Duplicates and empty slugs\n\nWhen you paste a list, the tool reports slugs that more than one line produced, so you can add a suffix before they collide in your CMS. A line made only of punctuation or emoji gives an empty slug and is counted in the summary.\n\n## Stop words\n\nDropping words like \"the\", \"of\" and \"and\" makes slugs shorter. It's optional because short slugs aren't a ranking factor on their own, and sometimes the small words carry meaning. If every word is a stop word, the words are kept.",
+      "faq": [
+        {
+          "q": "Should URL slugs use hyphens or underscores?",
+          "a": "Hyphens. Google's guidance is to use hyphens to separate words in URLs, because it treats underscores as joining words. Underscores are fine for file names and identifiers."
+        },
+        {
+          "q": "How are Hindi titles turned into slugs?",
+          "a": "Devanagari letters are romanised: consonants get their inherent 'a' unless a vowel sign or virama follows, the final 'a' of a word is dropped, and anusvara becomes 'n'. So नमस्ते becomes 'namaste' and दुनिया becomes 'duniya'."
+        },
+        {
+          "q": "Can I keep uppercase letters in the slug?",
+          "a": "Yes. Turn off 'Lowercase the slug'. Most sites lowercase slugs because many servers treat /Page and /page as different URLs, which can split links and analytics."
+        },
+        {
+          "q": "Is my text sent anywhere?",
+          "a": "No. The slugs are made in your browser, and the page makes no network requests while you type."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "Blog title with accents and symbols",
+        "input": {
+          "text": "Crème Brûlée: 10 Tips & Tricks (2026 Edition!)"
+        }
+      },
+      {
+        "name": "Hindi and Russian titles",
+        "input": {
+          "text": "नमस्ते दुनिया\nПривет мир"
+        }
+      },
+      {
+        "name": "Snake case with stop words removed",
+        "input": {
+          "text": "The Art of Writing Clean Code",
+          "separator": "_",
+          "stopWords": true
+        }
+      }
+    ]
+  },
+  {
     "id": "sql-formatter",
     "name": "SQL Formatter",
     "short": "Format SQL for PostgreSQL, MySQL, SQL Server, BigQuery and more, with mistake checks.",
@@ -5233,6 +5603,78 @@ export const meta: ToolMeta[] = [
         "input": {
           "left": "API_KEY=abc123\nREGION=ap-south-1\n",
           "right": "API_KEY=abc123\r\nREGION=ap-south-1\r\n"
+        }
+      }
+    ]
+  },
+  {
+    "id": "text-stats",
+    "name": "Word & Character Counter",
+    "short": "Count words, characters, lines and UTF-8 bytes, with reading time and a token estimate.",
+    "category": "text-regex",
+    "keywords": [
+      "word counter",
+      "character counter",
+      "count characters",
+      "byte count",
+      "reading time",
+      "token counter",
+      "line count",
+      "letter count"
+    ],
+    "aliases": [
+      "wc",
+      "word-count",
+      "char-count"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "unicode-inspector",
+      "case-converter",
+      "line-tools",
+      "text-diff"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "Word & Character Counter - bytes, lines, reading time",
+      "description": "Count words, characters, lines, sentences and UTF-8 bytes, with reading time, an LLM token estimate and common length limits. Runs in your browser.",
+      "intro": "Paste text to count words, characters, lines and bytes. Emoji and Indian scripts are counted the way people see them, and the byte and UTF-16 counts show what databases and APIs see.",
+      "body": "## Why there are four different character counts\n\n\"How long is this text?\" has several correct answers, and the one you need depends on who is asking:\n\n- **Characters** are what a person sees: `👍🏽` is one character, and `नमस्ते` is three: न, म and the conjunct स्ते. This tool counts grapheme clusters with the browser's `Intl.Segmenter`, the same rules used for cursor movement.\n- **Code points** count Unicode scalar values. `👍🏽` is two (the thumb and the skin-tone modifier), and Devanagari vowel signs and viramas are separate code points.\n- **UTF-16 units** are JavaScript's `string.length`, and what Java, C#, and many APIs and form validators count. Emoji outside the Basic Multilingual Plane take two units each.\n- **UTF-8 bytes** are what you store and send. ASCII is one byte per character, Devanagari three, and most emoji four. MySQL `VARCHAR(n)` counts characters, but index and row size limits are in bytes, and HTTP headers and many queues limit bytes.\n\nThe example \"नमस्ते 👍🏽\" shows the gap: 5 characters (counting the space), 9 code points, 11 UTF-16 units and 27 bytes. Conjuncts like स्ते became single characters in Unicode 15.1, so older browsers may count one or two more.\n\n## Words, sentences and paragraphs\n\nWords and sentences are found with `Intl.Segmenter` too, so they follow Unicode's segmentation rules rather than splitting on spaces. Numbers count as words. Paragraphs are blocks separated by a blank line.\n\n## Reading and speaking time\n\nReading time uses 238 words per minute, the average silent reading rate for English non-fiction found in Brysbaert's 2019 meta-analysis of 190 studies. Speaking time uses 140 words per minute, a typical presentation pace.\n\n## LLM token estimate\n\nThe token count is an estimate, not a tokenizer: English averages about four characters per token in GPT and Claude tokenizers, and Hindi, Chinese and other non-Latin scripts often use one token per character or more, so those are counted separately. Code, numbers and rare words use more tokens. For an exact count, use the model provider's token-counting API.\n\n## Common limits\n\nThe tool checks the text against a few limits people hit every day: a 280-character X post, a 60-character SEO title, a 160-character meta description, a single 160-character SMS and a 72-character Git commit subject line (the first line). X actually weights some characters double and counts every link as 23, so treat that row as a guide.",
+      "faq": [
+        {
+          "q": "Why is the character count different from JavaScript's length?",
+          "a": "string.length counts UTF-16 code units, so an emoji outside the Basic Multilingual Plane counts as 2 and a family emoji can count as 11. This tool's character count uses grapheme clusters, which is what a person sees."
+        },
+        {
+          "q": "How many bytes is a Hindi character?",
+          "a": "Each Devanagari code point is 3 bytes in UTF-8, and a visible character often combines two or three code points, such as a consonant plus a vowel sign. So नमस्ते is 3 characters, 6 code points and 18 bytes."
+        },
+        {
+          "q": "How accurate is the token estimate?",
+          "a": "Within about 10 to 20 percent for ordinary English prose. It's less accurate for code, numbers and non-English text. Use your provider's token-counting endpoint when you need the exact number for billing or context limits."
+        },
+        {
+          "q": "Is my text uploaded?",
+          "a": "No. All counting happens in your browser, and the page makes no network requests while you type."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "A short paragraph",
+        "input": {
+          "text": "Toolshed runs locally. Paste text and see the counts instantly!\n\nNothing leaves your browser."
+        }
+      },
+      {
+        "name": "Emoji and Hindi: characters vs bytes",
+        "input": {
+          "text": "नमस्ते 👍🏽"
         }
       }
     ]

@@ -126,9 +126,36 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [x] `e164-phone-formatter` - India · pure - phone numbers to E.164, India-first
 - [x] `upi-vpa-validator` - India · pure - UPI ID format and the app/bank behind the handle
 
+## P2 - Batch 2 (2026-12-10)
+
+- [ ] `xml-formatter` - JSON & Data · pure - format, minify, validate with line/column; XML → JSON
+- [ ] `toml-json` - JSON & Data · pure - TOML ↔ JSON with date and table notes
+- [ ] `jsonc-to-json` - JSON & Data · pure - strip comments and trailing commas (tsconfig, VS Code settings)
+- [ ] `json-to-sql-insert` - JSON & Data · pure - JSON array → INSERT for Postgres, MySQL, SQLite
+- [ ] `url-parser` - APIs · pure - URL parts, decoded query params, punycode hosts
+- [ ] `aes-encrypt-decrypt` - Security · pure - AES-GCM / AES-CBC with a key or PBKDF2 passphrase (Web Crypto)
+- [ ] `ssh-key-fingerprint` - Security · pure - SHA256/MD5 fingerprints, type and size of an OpenSSH public key
+- [ ] `jwk-pem-converter` - Security · pure - JWK ↔ PEM, public and private
+- [ ] `csr-decoder` - Security · pure - PKCS#10 CSR subject, SANs, key, signature check
+- [ ] `basic-auth-header` - APIs · pure - build and decode Authorization: Basic
+- [ ] `csp-evaluator` - Security · pure - grade a Content-Security-Policy and suggest fixes
+- [ ] `cookie-parser` - APIs · pure - Set-Cookie / Cookie attributes explained, with warnings
+- [ ] `robots-txt-tester` - APIs · pure - test a URL against robots.txt with Google's matching rules
+- [ ] `dockerfile-linter` - Backend · pure - common Dockerfile mistakes
+- [ ] `glob-tester` - Text · pure - test glob patterns against paths
+- [ ] `commit-message-linter` - Backend · pure - Conventional Commits check and the version bump
+- [ ] `s3-presigned-url-decoder` - Backend · pure - bucket, key, expiry, signer of a SigV4 presigned URL
+- [ ] `iso8601-duration` - Encoding · pure - PT1H30M ↔ seconds and plain English
+- [x] `slugify` - Text · pure - URL slugs with transliteration
+- [x] `text-stats` - Text · pure - words, characters, lines, bytes, reading time, token estimate
+- [x] `line-tools` - Text · pure - sort, dedupe, reverse, trim, number lines
+- [x] `byte-size-converter` - Encoding · pure - KB vs KiB, bits vs bytes
+- [x] `css-unit-converter` - Encoding · pure - px, rem, em, vw, pt
+- [x] `ascii-tree` - Generators · pure - paths → tree diagram
+
 ## P2 - Ideas pool
 
-`kafka-config-explainer`, `s3-presign-decoder`, `dockerfile-linter`, `commit-message-linter`, `mermaid-live`, `ascii-tree-from-paths`, `svg-optimizer` (browser), `image-to-base64` (browser), `aadhaar-format-masker` (mask only, never validate or store), `ist-business-days`, `razorpay-order-mock`.
+`kafka-config-explainer`, `mermaid-live`, `svg-optimizer` (browser), `image-to-base64` (browser), `aadhaar-format-masker` (mask only, never validate or store), `ist-business-days`, `razorpay-order-mock`.
 
 ## Programmatic page datasets (M3)
 
