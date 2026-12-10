@@ -35,15 +35,20 @@ const jsonLd = [
         Decode and verify JWTs, explain cron schedules, format JSON and more. Nothing you paste leaves your browser,
         and every tool also works as <code class="font-mono text-fg">npx toolshed-cli</code> and as an MCP tool.
       </p>
-      <label class="sr-only" for="hero-search">Search tools</label>
-      <input
-        id="hero-search"
-        data-hero-search
-        autofocus
-        autocomplete="off"
-        placeholder="Search tools… (try “jwt” or “cron”)"
-        class="input h-11 max-w-[560px] px-4 text-[15px]"
-      />
+      <div class="flex max-w-[760px] flex-wrap items-center gap-2">
+        <label class="sr-only" for="hero-search">Search tools</label>
+        <input
+          id="hero-search"
+          data-hero-search
+          autofocus
+          autocomplete="off"
+          placeholder="Search tools… (try “jwt” or “cron”)"
+          class="input h-11 min-w-[240px] max-w-[560px] flex-1 px-4 text-[15px]"
+        />
+        <a href="/tools/json-formatter/" class="btn-primary h-11 px-4 text-[14px] max-sm:w-full max-sm:justify-center">
+          Try the JSON Formatter <span aria-hidden="true">→</span>
+        </a>
+      </div>
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-faint">
         <span>Works in:</span>
         <span class="text-dim">Browser</span><span aria-hidden="true">·</span>
