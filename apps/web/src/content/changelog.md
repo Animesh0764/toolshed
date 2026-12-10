@@ -19,6 +19,12 @@
   - **New:** robots.txt Tester. RFC 9309 matching: longest rule wins, * and $ wildcards, per-crawler groups, including AI crawlers.
   - **New:** Commit Message Linter. Conventional Commits 1.0 parsing, the usual mistakes, and the semver bump it triggers.
   - **New:** Dockerfile Linter. Unpinned images, root user, apt caches, COPY order, secrets in ENV/ARG and shell-form CMD.
+  - **New:** AES Encrypt & Decrypt. AES-256-GCM with a PBKDF2 passphrase, openssl enc -pbkdf2 compatible CBC, or your own key and IV; checked against NIST and GCM-spec vectors.
+  - **New:** SSH Key Fingerprint. SHA256 and MD5 fingerprints from .pub, authorized_keys, known_hosts or RFC 4716 blocks, matching ssh-keygen -l.
+  - **New:** JWK ↔ PEM Converter. RSA, EC, Ed25519 and X25519, PKCS#1, SEC1, PKCS#8 and SPKI, JWKS in, with RFC 7638 thumbprints.
+  - **New:** CSR Decoder. Subject, SANs, key and a verified self-signature for PKCS#10 requests, with the checks CAs apply.
+  - **New:** CSP Evaluator. Finds XSS bypasses in a Content-Security-Policy (unsafe-inline, wildcards, JSONP hosts, missing object-src and base-uri) with fixes.
+  - **New:** S3 Presigned URL Decoder. Bucket, key, signer and expiry for S3, R2 and GCS signed URLs, and why one returns 403.
 - Every tool now has a Markdown version for LLMs and agents at `/tools/<id>.md`: input fields with CLI flags, output fields, examples, FAQ and references. `/llms.txt` links to them.
 - On phones, pages no longer scroll sideways, and small links and controls have bigger tap areas.
 - The homepage has a "Try the JSON Formatter" button next to search.

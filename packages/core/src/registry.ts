@@ -2,6 +2,7 @@
 import type { AnyTool } from "./define";
 
 export const tools: Record<string, () => Promise<AnyTool>> = {
+  "aes-encrypt-decrypt": () => import("./tools/aes-encrypt-decrypt/index").then((m) => m.default),
   "ascii-tree": () => import("./tools/ascii-tree/index").then((m) => m.default),
   "aws-arn-parser": () => import("./tools/aws-arn-parser/index").then((m) => m.default),
   "base32": () => import("./tools/base32/index").then((m) => m.default),
@@ -18,6 +19,8 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "cors-debugger": () => import("./tools/cors-debugger/index").then((m) => m.default),
   "cron-explainer": () => import("./tools/cron-explainer/index").then((m) => m.default),
   "cron-generator": () => import("./tools/cron-generator/index").then((m) => m.default),
+  "csp-evaluator": () => import("./tools/csp-evaluator/index").then((m) => m.default),
+  "csr-decoder": () => import("./tools/csr-decoder/index").then((m) => m.default),
   "css-unit-converter": () => import("./tools/css-unit-converter/index").then((m) => m.default),
   "csv-to-json": () => import("./tools/csv-to-json/index").then((m) => m.default),
   "curl-converter": () => import("./tools/curl-converter/index").then((m) => m.default),
@@ -55,6 +58,7 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "json-to-zod": () => import("./tools/json-to-zod/index").then((m) => m.default),
   "jsonc-to-json": () => import("./tools/jsonc-to-json/index").then((m) => m.default),
   "jsonpath-tester": () => import("./tools/jsonpath-tester/index").then((m) => m.default),
+  "jwk-pem-converter": () => import("./tools/jwk-pem-converter/index").then((m) => m.default),
   "jwks-verify": () => import("./tools/jwks-verify/index").then((m) => m.default),
   "jwt-decoder": () => import("./tools/jwt-decoder/index").then((m) => m.default),
   "jwt-encoder": () => import("./tools/jwt-encoder/index").then((m) => m.default),
@@ -77,11 +81,13 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "redis-command-explainer": () => import("./tools/redis-command-explainer/index").then((m) => m.default),
   "regex-tester": () => import("./tools/regex-tester/index").then((m) => m.default),
   "robots-txt-tester": () => import("./tools/robots-txt-tester/index").then((m) => m.default),
+  "s3-presigned-url-decoder": () => import("./tools/s3-presigned-url-decoder/index").then((m) => m.default),
   "secret-generator": () => import("./tools/secret-generator/index").then((m) => m.default),
   "semver-checker": () => import("./tools/semver-checker/index").then((m) => m.default),
   "slugify": () => import("./tools/slugify/index").then((m) => m.default),
   "sql-formatter": () => import("./tools/sql-formatter/index").then((m) => m.default),
   "sql-to-prisma": () => import("./tools/sql-to-prisma/index").then((m) => m.default),
+  "ssh-key-fingerprint": () => import("./tools/ssh-key-fingerprint/index").then((m) => m.default),
   "string-escape": () => import("./tools/string-escape/index").then((m) => m.default),
   "text-diff": () => import("./tools/text-diff/index").then((m) => m.default),
   "text-stats": () => import("./tools/text-stats/index").then((m) => m.default),
@@ -102,7 +108,7 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "yaml-json": () => import("./tools/yaml-json/index").then((m) => m.default),
 };
 
-export const toolIds = ["ascii-tree","aws-arn-parser","base32","base64","basic-auth-header","bcrypt","byte-size-converter","case-converter","chmod-calculator","cidr-calculator","color-converter","commit-message-linter","cookie-parser","cors-debugger","cron-explainer","cron-generator","css-unit-converter","csv-to-json","curl-converter","docker-run-to-compose","dockerfile-linter","dsn-converter","e164-phone-formatter","env-converter","env-diff","fake-data-generator","github-actions-cron","gitignore-generator","glob-tester","go-struct-to-ts","graphql-formatter","gstin-validator","har-viewer","hash-generator","hex-encoder","hmac-generator","http-headers-analyzer","http-status","iam-policy-explainer","ifsc-lookup","indian-number-format","iso8601-duration","json-diff","json-formatter","json-schema-validator","json-to-csv","json-to-go-struct","json-to-json-schema","json-to-sql-insert","json-to-typescript","json-to-zod","jsonc-to-json","jsonpath-tester","jwks-verify","jwt-decoder","jwt-encoder","k8s-yaml-validator","keypair-generator","line-tools","log-timestamp-normalizer","markdown-table-generator","mime-lookup","nginx-config-formatter","number-base","openapi-to-ts","pan-validator","password-strength","pg-conn-string-parser","pg-explain-visualizer","protobuf-decoder","qr-generator","query-string-parser","redis-command-explainer","regex-tester","robots-txt-tester","secret-generator","semver-checker","slugify","sql-formatter","sql-to-prisma","string-escape","text-diff","text-stats","timestamp-converter","timezone-converter","toml-json","totp-generator","unicode-inspector","upi-link-generator","upi-vpa-validator","url-encoder","url-parser","user-agent-parser","uuid-generator","webhook-signature-verifier","x509-decoder","xml-formatter","yaml-json"] as const;
+export const toolIds = ["aes-encrypt-decrypt","ascii-tree","aws-arn-parser","base32","base64","basic-auth-header","bcrypt","byte-size-converter","case-converter","chmod-calculator","cidr-calculator","color-converter","commit-message-linter","cookie-parser","cors-debugger","cron-explainer","cron-generator","csp-evaluator","csr-decoder","css-unit-converter","csv-to-json","curl-converter","docker-run-to-compose","dockerfile-linter","dsn-converter","e164-phone-formatter","env-converter","env-diff","fake-data-generator","github-actions-cron","gitignore-generator","glob-tester","go-struct-to-ts","graphql-formatter","gstin-validator","har-viewer","hash-generator","hex-encoder","hmac-generator","http-headers-analyzer","http-status","iam-policy-explainer","ifsc-lookup","indian-number-format","iso8601-duration","json-diff","json-formatter","json-schema-validator","json-to-csv","json-to-go-struct","json-to-json-schema","json-to-sql-insert","json-to-typescript","json-to-zod","jsonc-to-json","jsonpath-tester","jwk-pem-converter","jwks-verify","jwt-decoder","jwt-encoder","k8s-yaml-validator","keypair-generator","line-tools","log-timestamp-normalizer","markdown-table-generator","mime-lookup","nginx-config-formatter","number-base","openapi-to-ts","pan-validator","password-strength","pg-conn-string-parser","pg-explain-visualizer","protobuf-decoder","qr-generator","query-string-parser","redis-command-explainer","regex-tester","robots-txt-tester","s3-presigned-url-decoder","secret-generator","semver-checker","slugify","sql-formatter","sql-to-prisma","ssh-key-fingerprint","string-escape","text-diff","text-stats","timestamp-converter","timezone-converter","toml-json","totp-generator","unicode-inspector","upi-link-generator","upi-vpa-validator","url-encoder","url-parser","user-agent-parser","uuid-generator","webhook-signature-verifier","x509-decoder","xml-formatter","yaml-json"] as const;
 
 export async function loadTool(id: string): Promise<AnyTool | undefined> {
   return tools[id]?.();

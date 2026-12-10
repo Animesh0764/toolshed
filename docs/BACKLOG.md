@@ -133,18 +133,18 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [x] `jsonc-to-json` - JSON & Data · pure - strip comments and trailing commas (tsconfig, VS Code settings)
 - [x] `json-to-sql-insert` - JSON & Data · pure - JSON array → INSERT for Postgres, MySQL, SQLite
 - [x] `url-parser` - APIs · pure - URL parts, decoded query params, punycode hosts
-- [ ] `aes-encrypt-decrypt` - Security · pure - AES-GCM / AES-CBC with a key or PBKDF2 passphrase (Web Crypto)
-- [ ] `ssh-key-fingerprint` - Security · pure - SHA256/MD5 fingerprints, type and size of an OpenSSH public key
-- [ ] `jwk-pem-converter` - Security · pure - JWK ↔ PEM, public and private
-- [ ] `csr-decoder` - Security · pure - PKCS#10 CSR subject, SANs, key, signature check
+- [x] `aes-encrypt-decrypt` - Security · pure - AES-GCM / AES-CBC with a key or PBKDF2 passphrase (Web Crypto)
+- [x] `ssh-key-fingerprint` - Security · pure - SHA256/MD5 fingerprints, type and size of an OpenSSH public key
+- [x] `jwk-pem-converter` - Security · pure - JWK ↔ PEM, public and private
+- [x] `csr-decoder` - Security · pure - PKCS#10 CSR subject, SANs, key, signature check
 - [x] `basic-auth-header` - APIs · pure - build and decode Authorization: Basic
-- [ ] `csp-evaluator` - Security · pure - grade a Content-Security-Policy and suggest fixes
+- [x] `csp-evaluator` - Security · pure - grade a Content-Security-Policy and suggest fixes
 - [x] `cookie-parser` - APIs · pure - Set-Cookie / Cookie attributes explained, with warnings
 - [x] `robots-txt-tester` - APIs · pure - test a URL against robots.txt with Google's matching rules
 - [x] `dockerfile-linter` - Backend · pure - common Dockerfile mistakes
 - [x] `glob-tester` - Text · pure - test glob patterns against paths
 - [x] `commit-message-linter` - Backend · pure - Conventional Commits check and the version bump
-- [ ] `s3-presigned-url-decoder` - Backend · pure - bucket, key, expiry, signer of a SigV4 presigned URL
+- [x] `s3-presigned-url-decoder` - Backend · pure - bucket, key, expiry, signer of a SigV4 presigned URL
 - [x] `iso8601-duration` - Encoding · pure - PT1H30M ↔ seconds and plain English
 - [x] `slugify` - Text · pure - URL slugs with transliteration
 - [x] `text-stats` - Text · pure - words, characters, lines, bytes, reading time, token estimate

@@ -3,6 +3,97 @@ import type { ToolMeta } from "./meta-types";
 
 export const meta: ToolMeta[] = [
   {
+    "id": "aes-encrypt-decrypt",
+    "name": "AES Encrypt & Decrypt",
+    "short": "AES-GCM and AES-CBC encryption with a passphrase or raw key, compatible with openssl enc.",
+    "category": "security",
+    "keywords": [
+      "aes encryption",
+      "aes decrypt",
+      "aes-256-gcm",
+      "aes-cbc",
+      "encrypt text online",
+      "openssl enc",
+      "pbkdf2",
+      "web crypto"
+    ],
+    "aliases": [
+      "aes",
+      "encrypt",
+      "decrypt"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "text",
+    "related": [
+      "secret-generator",
+      "hash-generator",
+      "hmac-generator",
+      "base64"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "AES Encrypt & Decrypt - GCM, CBC, OpenSSL compatible",
+      "description": "Encrypt and decrypt text with AES-256-GCM or AES-CBC using a passphrase (PBKDF2) or a raw key and IV. Decrypts openssl enc output. Runs locally in your browser.",
+      "intro": "Encrypt or decrypt text with AES using your browser's Web Crypto API. Use a passphrase, a raw key and IV, or the format openssl enc produces. Nothing is uploaded.",
+      "body": "## Three formats\n\n**Passphrase (recommended).** AES-256-GCM with a key derived from your passphrase by PBKDF2-SHA256, 600,000 iterations by default, OWASP's current recommendation. The output is base64 of `salt (16 bytes) ‖ nonce (12 bytes) ‖ ciphertext ‖ tag (16 bytes)`, so it carries everything needed to decrypt except the passphrase and iteration count. GCM is authenticated: if anyone changes a single byte, decryption fails instead of returning garbage.\n\n**OpenSSL.** Compatible with `openssl enc -aes-256-cbc -pbkdf2 -md sha256` and the `-a` (base64) option, OpenSSL 1.1.1 and later. The output starts with `Salted__` and an 8-byte salt, so the base64 begins with `U2FsdGVkX1`. PBKDF2 derives 48 bytes: the 32-byte key and the 16-byte IV. Set the iterations to the `-iter` you use; OpenSSL's default with `-pbkdf2` is 10,000. Output made without `-pbkdf2` uses the old, weak EVP_BytesToKey derivation and isn't supported.\n\n**Raw key.** Give your own key in hex (128, 192 or 256 bits) and choose GCM, CBC or CTR. When encrypting, leave the IV empty to generate a random one; it's shown in the output, and you'll need it to decrypt. This mode is for interoperating with code that manages its own keys, such as checking a backend's output.\n\n## Getting it right\n\n- **Never reuse a GCM nonce or CTR counter with the same key.** Doing so lets an attacker recover plaintext and, for GCM, forge messages. Random 12-byte nonces are safe for up to about 2³² messages per key.\n- **CBC and CTR don't detect tampering.** Use GCM, or add an HMAC over the IV and ciphertext.\n- **A passphrase is only as strong as its guessability.** PBKDF2 slows guessing, but a short or common passphrase still falls quickly. Use several random words or a password manager's output.\n\n## Privacy\n\nEncryption happens in your browser through Web Crypto, the same implementation that protects HTTPS. Nothing is sent, and because the tool is marked sensitive, your text, passphrase and key aren't saved to history or share links.",
+      "faq": [
+        {
+          "q": "How do I decrypt something encrypted with openssl enc?",
+          "a": "Choose the OpenSSL format, paste the base64 output (it starts with U2FsdGVkX1), enter the passphrase and set the iteration count to the -iter value used (10,000 if it wasn't set). It must have been encrypted with -pbkdf2 and -md sha256."
+        },
+        {
+          "q": "Is AES-GCM better than AES-CBC?",
+          "a": "For new designs, yes. GCM authenticates the ciphertext, so tampering is detected, and it doesn't need padding. CBC only provides confidentiality and has a history of padding-oracle attacks."
+        },
+        {
+          "q": "Can you recover my text if I forget the passphrase?",
+          "a": "No. Nothing is stored, and without the passphrase the ciphertext can't be decrypted. Keep the passphrase in a password manager."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "NIST SP 800-38D: GCM",
+        "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final"
+      },
+      {
+        "label": "RFC 8018: PBKDF2",
+        "url": "https://www.rfc-editor.org/rfc/rfc8018"
+      },
+      {
+        "label": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      },
+      {
+        "label": "openssl-enc(1)",
+        "url": "https://docs.openssl.org/master/man1/openssl-enc/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Encrypt with a passphrase (AES-256-GCM)",
+        "input": {
+          "action": "encrypt",
+          "text": "Meet at the usual place at 9.",
+          "passphrase": "correct horse battery staple"
+        }
+      },
+      {
+        "name": "Decrypt OpenSSL output",
+        "input": {
+          "action": "decrypt",
+          "format": "openssl",
+          "text": "U2FsdGVkX18BAgMEBQYHCCKzBCUCYM+z0oPk9EkmK8WWn4ArzvKyGtVm4MbFUWlY",
+          "passphrase": "correct-horse",
+          "iterations": 10000
+        }
+      }
+    ]
+  },
+  {
     "id": "ascii-tree",
     "name": "ASCII Tree Generator",
     "short": "Turn a list of file paths or an indented outline into a tree diagram for READMEs.",
@@ -1270,6 +1361,162 @@ export const meta: ToolMeta[] = [
           "hour": 2,
           "minute": 0,
           "dayOfMonth": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "csp-evaluator",
+    "name": "CSP Evaluator",
+    "short": "Check a Content-Security-Policy for XSS bypasses, missing directives and mistakes.",
+    "category": "security",
+    "keywords": [
+      "csp evaluator",
+      "content security policy",
+      "csp checker",
+      "csp header",
+      "unsafe-inline",
+      "strict-dynamic",
+      "csp nonce",
+      "xss protection"
+    ],
+    "aliases": [
+      "csp",
+      "csp-check"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "policy",
+    "related": [
+      "http-headers-analyzer",
+      "cors-debugger",
+      "cookie-parser",
+      "hash-generator"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "CSP Evaluator - check your Content-Security-Policy",
+      "description": "Paste a Content-Security-Policy to find XSS bypasses: unsafe-inline, wildcards, JSONP hosts, missing object-src and base-uri, and typos, with fixes.",
+      "intro": "Paste a Content-Security-Policy header or meta tag to see how well it stops cross-site scripting. Each problem is explained with its severity and a fix.",
+      "body": "## What it checks\n\n**Script execution (high severity)**\n\n- No `script-src` and no `default-src`, so scripts are unrestricted.\n- `'unsafe-inline'` without a nonce or hash: injected inline scripts and `onclick` handlers run. With a nonce or hash present, CSP2+ browsers ignore `'unsafe-inline'`, so it's reported as harmless backward compatibility.\n- Wildcards: `*`, `https:`, `http:`, `data:` or `blob:` in `script-src`.\n- `'strict-dynamic'` without a nonce or hash, which blocks every script.\n- Keywords without quotes, such as `self` instead of `'self'`, which the browser treats as a host name.\n\n**Bypasses (medium)**\n\n- Allowlisted hosts known to serve JSONP endpoints or script gadgets, such as `www.google.com`, `ajax.googleapis.com`, `cdnjs.cloudflare.com` and `cdn.jsdelivr.net`. Research by Google (Weichselbaum et al., \"CSP Is Dead, Long Live CSP!\", 2016) found that most allowlist policies on the web could be bypassed this way.\n- `'unsafe-eval'`, short nonces, `http:` sources and repeated directives (only the first counts).\n- Missing `object-src 'none'`: plugins can execute script regardless of `script-src`.\n- Missing `base-uri`: an injected `<base href>` redirects relative script URLs, which defeats nonces.\n\n**Hygiene (low and info)**\n\nMissing `frame-ancestors` (clickjacking) and `form-action`, deprecated directives like `block-all-mixed-content` and `plugin-types`, `report-uri` without `report-to`, `'unsafe-inline'` styles, and directives that `<meta>` tags can't use (`frame-ancestors`, `report-uri`, `sandbox`).\n\n## A strict policy\n\nThe recommended pattern is nonce-based:\n\n`script-src 'nonce-{RANDOM}' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'`\n\nGenerate a fresh random nonce (128 bits or more) for every response and add it to each `<script nonce=\"…\">` tag. `'strict-dynamic'` lets those scripts load others, so you don't maintain a host list. `https:` and `'unsafe-inline'` are only fallbacks for old browsers that don't understand nonces; modern browsers ignore them. Static sites can use hashes (`'sha256-…'`) of their inline scripts instead of nonces.\n\nDeploy changes as `Content-Security-Policy-Report-Only` first, check the reports, then enforce. The policy is analysed in your browser; nothing is sent.",
+      "faq": [
+        {
+          "q": "Is 'unsafe-inline' always bad?",
+          "a": "In script-src without a nonce or hash, yes: it lets injected scripts run. Next to a nonce or hash it's ignored by modern browsers and only helps very old ones, so strict policies include it on purpose. In style-src it's a much smaller risk."
+        },
+        {
+          "q": "Why is allowlisting a CDN a problem?",
+          "a": "Public CDNs host every version of popular libraries, including old AngularJS builds and JSONP endpoints that execute attacker-controlled code. Allowing the whole CDN host lets an attacker load those."
+        },
+        {
+          "q": "Does a CSP in a meta tag work?",
+          "a": "Mostly, but frame-ancestors, report-uri, report-to and sandbox are ignored in <meta>, and the policy only applies to content after the tag. Send it as a header when you can."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "W3C Content Security Policy Level 3",
+        "url": "https://www.w3.org/TR/CSP3/"
+      },
+      {
+        "label": "CSP Is Dead, Long Live CSP! (Weichselbaum et al., 2016)",
+        "url": "https://research.google/pubs/csp-is-dead-long-live-csp-on-the-insecurity-of-whitelists-and-the-future-of-content-security-policy/"
+      },
+      {
+        "label": "OWASP Content Security Policy Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      }
+    ],
+    "examples": [
+      {
+        "name": "A typical allowlist policy",
+        "input": {
+          "policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src * data:"
+        }
+      },
+      {
+        "name": "A strict nonce-based policy",
+        "input": {
+          "policy": "Content-Security-Policy: script-src 'nonce-rAnd0mBase64Value1234==' 'strict-dynamic' https: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"
+        }
+      }
+    ]
+  },
+  {
+    "id": "csr-decoder",
+    "name": "CSR Decoder",
+    "short": "Decode a certificate signing request: subject, SANs, key type and signature check.",
+    "category": "security",
+    "keywords": [
+      "csr decoder",
+      "decode csr",
+      "certificate signing request",
+      "pkcs10",
+      "check csr",
+      "csr san",
+      "openssl req",
+      "ssl csr"
+    ],
+    "aliases": [
+      "csr",
+      "pkcs10"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "csr",
+    "related": [
+      "x509-decoder",
+      "keypair-generator",
+      "jwk-pem-converter",
+      "ssh-key-fingerprint"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "CSR Decoder - check a certificate signing request",
+      "description": "Decode a PEM certificate signing request: subject, SANs, key type and size, and the signature check. Catch mistakes before you send it to your CA.",
+      "intro": "Paste a certificate signing request (CSR) to check what it asks for before you send it to a certificate authority: the names it covers, the key, and whether its signature is valid.",
+      "body": "## What a CSR contains\n\nA certificate signing request (PKCS#10, RFC 2986) is what you send a certificate authority to get a TLS certificate. It contains:\n\n- **The subject**, a distinguished name such as `C=IN, ST=Karnataka, L=Bengaluru, O=Toolshed Demo, CN=api.example.com`. For domain-validated certificates, CAs ignore everything except the names.\n- **Requested extensions**, most importantly **subjectAltName** (SAN), the list of DNS names and IP addresses the certificate will cover. Browsers have ignored the Common Name since 2017 and only check SANs.\n- **The public key**: RSA (2048 or 3072 bits is typical) or ECDSA (P-256 or P-384).\n- **A signature** made with the matching private key, which proves the requester holds that key. The private key never leaves your server and is never in the CSR.\n\n## Checks\n\n- **Signature**: verified against the CSR's own public key with your browser's Web Crypto API, for RSA (PKCS#1 v1.5 with SHA-1/256/384/512), ECDSA (P-256, P-384, P-521) and Ed25519. A failure means the CSR was altered or corrupted.\n- **Key strength**: RSA under 2048 bits, SHA-1 or MD5 signatures and EC keys with explicit curve parameters are rejected by public CAs, so they're reported as problems.\n- **Names**: a missing SAN list, a Common Name that isn't among the SANs, and wildcards (which cover one subdomain level and not the bare domain) are flagged.\n- **challengePassword**: an old attribute that is sent to the CA in plain text.\n\nThe public key's SHA-256 hash lets you confirm that a CSR, a certificate and a private key belong together: `openssl pkey -in key.pem -pubout -outform DER | openssl dgst -sha256` prints the same hash for the matching key.\n\n## Making a CSR\n\nWith OpenSSL 1.1.1 or later, one command makes a key and a CSR with SANs:\n\n`openssl req -new -newkey rsa:2048 -nodes -keyout site.key -out site.csr -subj \"/CN=example.com\" -addext \"subjectAltName=DNS:example.com,DNS:www.example.com\"`\n\nFor ECDSA, use `-newkey ec -pkeyopt ec_paramgen_curve:P-256 -pkeyopt ec_param_enc:named_curve`. ACME clients such as certbot make CSRs for you.\n\nDecoding happens in your browser; the CSR isn't uploaded. If you paste a private key by mistake, the tool refuses it.",
+      "faq": [
+        {
+          "q": "Does a CSR contain my private key?",
+          "a": "No. It contains the public key and a signature made with the private key. The private key stays on the machine that generated the CSR; keep it there."
+        },
+        {
+          "q": "Why do I need SANs if I set the Common Name?",
+          "a": "Browsers only check the subjectAltName extension when matching a certificate to a host name. Most CAs copy the CN into a SAN, but listing every name as a SAN in the CSR avoids surprises."
+        },
+        {
+          "q": "How do I check that a CSR matches my private key?",
+          "a": "Compare public keys: the SHA-256 shown here should match openssl pkey -in your.key -pubout -outform DER | openssl dgst -sha256. If they differ, the CSR was made with another key."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 2986: PKCS #10 Certification Request Syntax",
+        "url": "https://www.rfc-editor.org/rfc/rfc2986"
+      },
+      {
+        "label": "RFC 5280 §4.2.1.6: Subject Alternative Name",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.6"
+      }
+    ],
+    "examples": [
+      {
+        "name": "RSA 2048 CSR with SANs (OpenSSL)",
+        "input": {
+          "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIC8DCCAdgCAQAwZzELMAkGA1UEBhMCSU4xEjAQBgNVBAgMCUthcm5hdGFrYTES\nMBAGA1UEBwwJQmVuZ2FsdXJ1MRYwFAYDVQQKDA1Ub29sc2hlZCBEZW1vMRgwFgYD\nVQQDDA9hcGkuZXhhbXBsZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK\nAoIBAQCskXF68pYm79XJuqQ/CnWr/vwImEkwaeC5Sk6Gg56b3nEUJeqBDoVPu3yz\nJqzdoq3unllcnvfHPmRV0XoktgdRnQg5RAJlVnD9Of6BcRKNACw+3Alc0svwfv9X\nsTIq26Q3GnBDqh02Lc5eXWGtj562ZLlutc/hnnlsOQrwR6M5DeMCYOmIaasvwDJI\nZTKXyt/C6tgJFczm36Uj+DzVKmNxKlUvgPfSR0tGHsF9SD1UoePa7SKNHTKDb7+B\n37gvV8jfV5WJJoeFamqR3SnYQdPb1jJMrA+eQO6dVcAGK2iWiOBDZOGfx5oMWLQU\nLVvOVQwFDS8NzlGrMmAqNqwZ50AJAgMBAAGgRDBCBgkqhkiG9w0BCQ4xNTAzMDEG\nA1UdEQQqMCiCD2FwaS5leGFtcGxlLmNvbYIPd3d3LmV4YW1wbGUuY29thwQKAAAF\nMA0GCSqGSIb3DQEBCwUAA4IBAQALh0FNgJYKRPwm+k6/Fvdett/PQcGGS5KFhRsE\npVcmIag+lJktdmZQpIUUuCBnnx+IUU8AQx2siyWVMLEK1Nfs3ZOvVEA9uxtGX2iE\nqtJTNCxSz92OLv7j9dw54aSYMP7h+go91Qk4rAtQxRhkolyulV/Hq4zzkkk04XgV\nZ58xU88Qe+ie9ZrzchInX6LSC/W8caVI30x0LKT0Y/rDwjT9ByaX/oVQb60fQae8\n8iEZmnau0gtT3qqi1NwwrC7b1y1zLfDbQTnYzzIn6K/3FlDxccA4kV8TTcRoWbMG\nZzGNpZ96HQaofYC8i/BqLu/v2zHWZGLsv15L5y13jBuKcb8O\n-----END CERTIFICATE REQUEST-----"
+        }
+      },
+      {
+        "name": "ECDSA P-256 CSR",
+        "input": {
+          "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADApMRgwFgYDVQQDDA9zaG9wLmV4YW1wbGUuaW4xDTALBgNVBAoM\nBERlbW8wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ9zobSMGnaNxgduTxDjQjk\nKJHGGiMaYxjpZ09BU0ibYTzbsOgMAevUEJnCpFAk98ukwvUeVu0fc4PCeZRcunV3\noC0wKwYJKoZIhvcNAQkOMR4wHDAaBgNVHREEEzARgg9zaG9wLmV4YW1wbGUuaW4w\nCgYIKoZIzj0EAwIDSAAwRQIhAKxlxa5POapM63G9+4s9gKrIz6Ez/z0ilOSjMq8h\ni4HoAiBMwO8fhOVwwvsWMDXT0JkP6Ji0MSa1sb+pcjgTyh6O2g==\n-----END CERTIFICATE REQUEST-----"
         }
       }
     ]
@@ -4028,6 +4275,87 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "jwk-pem-converter",
+    "name": "JWK ↔ PEM Converter",
+    "short": "Convert RSA, EC and Ed25519 keys between JWK and PEM, public or private, with thumbprint.",
+    "category": "security",
+    "keywords": [
+      "jwk to pem",
+      "pem to jwk",
+      "jwks to pem",
+      "convert jwk",
+      "rsa public key jwk",
+      "jwk thumbprint",
+      "rfc 7638",
+      "spki pkcs8"
+    ],
+    "aliases": [
+      "jwk2pem",
+      "pem2jwk",
+      "jwk"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "key",
+    "related": [
+      "jwks-verify",
+      "jwt-decoder",
+      "keypair-generator",
+      "x509-decoder"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "JWK to PEM Converter - and PEM to JWK",
+      "description": "Convert keys between JWK and PEM: RSA, EC P-256/384/521, Ed25519 and X25519, public or private, from a JWKS or certificate, with the RFC 7638 thumbprint.",
+      "intro": "Paste a JWK, a JWKS or a PEM key and get the other format, plus the public key on its own and the RFC 7638 thumbprint to use as a kid. Conversion uses your browser's Web Crypto API.",
+      "body": "## JWK and PEM\n\nThe same key can be written two ways:\n\n- **JWK** (JSON Web Key, RFC 7517) is JSON: `{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"…\",\"y\":\"…\"}`. It's what JWKS endpoints publish (`/.well-known/jwks.json`), what OAuth and OpenID Connect libraries consume, and what Web Crypto exports.\n- **PEM** is base64 DER between `-----BEGIN …-----` lines. It's what OpenSSL, nginx, Java, Go's `crypto/x509` and most server software read.\n\nThis tool converts both ways for RSA, EC (P-256, P-384, P-521), Ed25519 and X25519 keys, public and private.\n\n## PEM formats it reads\n\n| Header | Format |\n| --- | --- |\n| `PUBLIC KEY` | SubjectPublicKeyInfo (SPKI), any algorithm |\n| `PRIVATE KEY` | PKCS#8, any algorithm |\n| `RSA PUBLIC KEY` / `RSA PRIVATE KEY` | PKCS#1, RSA only |\n| `EC PRIVATE KEY` | SEC1, as `openssl ecparam -genkey` writes |\n| `CERTIFICATE` | the certificate's public key is extracted |\n\nOutput PEM is always SPKI (`PUBLIC KEY`) or PKCS#8 (`PRIVATE KEY`), the forms every modern library accepts. Encrypted private keys must be decrypted with OpenSSL first.\n\n## Public key and thumbprint\n\nFor a private key you also get the public half, as JWK and PEM, so you can publish it in a JWKS. Each key gets its **JWK thumbprint** (RFC 7638): a SHA-256 hash of the key's required public members in a canonical order, base64url-encoded. Many issuers use it as the `kid`, and it's the same for the JWK and PEM forms of a key, so it's a quick way to check that two files hold the same key.\n\nMembers like `kid`, `use` and `alg` are kept when converting a JWK; PEM has no place for them, so they're lost going the other way.\n\n## Privacy\n\nPrivate keys are sensitive. The conversion runs entirely in your browser with Web Crypto, nothing is sent, and the tool is marked sensitive so inputs aren't saved to history or share links. If you've pasted a production private key into any website, rotate it.",
+      "faq": [
+        {
+          "q": "How do I convert a JWKS from an identity provider to PEM?",
+          "a": "Paste the JSON from the jwks_uri (such as https://your-tenant/.well-known/jwks.json). Every key in the set is converted to a PUBLIC KEY PEM, with its kid."
+        },
+        {
+          "q": "What is a JWK thumbprint?",
+          "a": "An RFC 7638 hash that identifies a key: SHA-256 over its required public members (e, kty, n for RSA; crv, kty, x, y for EC) in a fixed order. It's often used as the kid."
+        },
+        {
+          "q": "Why does my PEM start with BEGIN RSA PRIVATE KEY?",
+          "a": "That's the older PKCS#1 format, written by openssl genrsa before OpenSSL 3. It's supported here; the output uses PKCS#8 (BEGIN PRIVATE KEY), which works for every algorithm."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 7517: JSON Web Key (JWK)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7517"
+      },
+      {
+        "label": "RFC 7638: JWK Thumbprint",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638"
+      },
+      {
+        "label": "RFC 5208: PKCS #8",
+        "url": "https://www.rfc-editor.org/rfc/rfc5208"
+      }
+    ],
+    "examples": [
+      {
+        "name": "RFC 7517 RSA public JWK to PEM",
+        "input": {
+          "key": "{\n  \"kty\": \"RSA\",\n  \"n\": \"0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw\",\n  \"e\": \"AQAB\",\n  \"alg\": \"RS256\",\n  \"kid\": \"2011-04-29\"\n}"
+        }
+      },
+      {
+        "name": "EC private key (SEC1 PEM) to JWK",
+        "input": {
+          "key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEINBYQdyFDsDjRGiKap0AQfwmrDfFvg9E7oqwNtVvS4wUoAoGCCqGSM49\nAwEHoUQDQgAEkvDXiQo/2vF8NWorEaz0GZTkxSRSDdth2NhGxMW/0beOzic4HuvL\nnAMcQKkyiJP5AbAD762qCMGzqrLZK+eB7g==\n-----END EC PRIVATE KEY-----"
+        }
+      }
+    ]
+  },
+  {
     "id": "jwks-verify",
     "name": "JWT Verify with JWKS",
     "short": "Verify a JWT with a JWKS URL or OIDC issuer: key by kid, signature, iss, aud and expiry.",
@@ -5726,6 +6054,73 @@ export const meta: ToolMeta[] = [
     ]
   },
   {
+    "id": "s3-presigned-url-decoder",
+    "name": "S3 Presigned URL Decoder",
+    "short": "Decode an S3, R2 or GCS presigned URL: bucket, key, signer, expiry and if it has expired.",
+    "category": "backend",
+    "keywords": [
+      "s3 presigned url",
+      "presigned url decoder",
+      "x-amz-expires",
+      "sigv4",
+      "signed url expired",
+      "r2 presigned url",
+      "gcs signed url",
+      "x-amz-credential"
+    ],
+    "aliases": [
+      "presign",
+      "s3-url"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": false,
+    "status": "stable",
+    "primary": "url",
+    "related": [
+      "url-parser",
+      "aws-arn-parser",
+      "iam-policy-explainer",
+      "timestamp-converter"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "S3 Presigned URL Decoder - expiry, bucket, key",
+      "description": "Decode an S3, Cloudflare R2 or Google Cloud Storage presigned URL: bucket, key, region, access key, signing time, expiry and whether it has expired.",
+      "intro": "Paste a presigned URL to see which bucket and object it grants access to, who signed it, when it was signed and when it expires. Useful when a link suddenly returns 403.",
+      "body": "## Anatomy of a SigV4 presigned URL\n\nA presigned URL is an ordinary request URL with the AWS Signature Version 4 authentication moved into the query string:\n\n| Parameter | Meaning |\n| --- | --- |\n| `X-Amz-Algorithm` | `AWS4-HMAC-SHA256` |\n| `X-Amz-Credential` | `access-key-id/date/region/service/aws4_request` |\n| `X-Amz-Date` | When it was signed, `20261209T230000Z` in UTC |\n| `X-Amz-Expires` | Seconds of validity after `X-Amz-Date`, at most 604800 (7 days) |\n| `X-Amz-SignedHeaders` | Headers the request must send unchanged, usually just `host` |\n| `X-Amz-Security-Token` | Present when signed with temporary STS credentials |\n| `X-Amz-Signature` | The HMAC signature |\n\nThe AWS SDK v3 also adds `x-id` with the operation, such as `GetObject` or `PutObject`, and `response-content-disposition` or `response-content-type` parameters override the headers S3 sends back, for example to force a download with a file name.\n\n## Why a presigned URL returns 403\n\n- **It expired**: `X-Amz-Date` plus `X-Amz-Expires` is in the past. The tool compares it with your clock.\n- **The signing credentials expired first.** URLs signed by a Lambda function, ECS task or SSO session use temporary credentials (access keys starting with `ASIA`); the URL dies when that session does, often after 1 to 12 hours, whatever `X-Amz-Expires` says.\n- **Expiry over 7 days** is rejected outright.\n- **The request doesn't match**: a different HTTP method than the one signed (a GET URL can't PUT), changed signed headers, or a URL that was re-encoded by a chat app.\n- **Clock skew** on the machine that signed it.\n- **The key's permissions changed**, or the key was deleted.\n\n## Providers\n\nBucket and key are read from virtual-hosted URLs (`bucket.s3.region.amazonaws.com/key`) and path-style URLs (`s3.region.amazonaws.com/bucket/key`). Cloudflare R2 and DigitalOcean Spaces, which use SigV4, and Google Cloud Storage V4 signed URLs (`X-Goog-*`) are recognised too. Legacy SigV2 URLs (`AWSAccessKeyId`, `Expires`, `Signature`) are decoded with a warning, because S3 is phasing them out.\n\nThe tool doesn't check the signature itself, which needs the secret key. A presigned URL works for anyone who has it, so the tool is marked sensitive and the URL isn't saved or shared.",
+      "faq": [
+        {
+          "q": "What's the maximum expiry for an S3 presigned URL?",
+          "a": "7 days (604800 seconds) with Signature Version 4. URLs signed with temporary credentials stop working earlier, when the session behind them expires."
+        },
+        {
+          "q": "Why does my presigned URL expire before X-Amz-Expires?",
+          "a": "It was probably signed with temporary credentials from STS, an IAM role, Lambda or SSO (access key IDs starting with ASIA). The URL is only valid while those credentials are."
+        },
+        {
+          "q": "Can I tell if a presigned URL is for upload or download?",
+          "a": "URLs from the AWS SDK v3 include x-id=GetObject or x-id=PutObject. Otherwise the URL itself doesn't say: the HTTP method is part of the signature, so a GET URL fails with 403 if used for PUT."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "S3 GetObject URL from the AWS SDK",
+        "input": {
+          "url": "https://invoices-prod.s3.ap-south-1.amazonaws.com/2026/12/INV-1042.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20261209%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T230000Z&X-Amz-Expires=3600&X-Amz-Signature=5d672d79c15b13162d9279b0855cfba6789a8edb4c82c400e06b5924a6f2b5d7&X-Amz-SignedHeaders=host&x-id=GetObject&response-content-disposition=attachment%3B%20filename%3D%22INV-1042.pdf%22"
+        }
+      },
+      {
+        "name": "Cloudflare R2 upload URL, still valid",
+        "input": {
+          "url": "https://4f2b1c.r2.cloudflarestorage.com/uploads/avatars/u_81.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=3c1d9e%2F20261209T120000Z%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261209T120000Z&X-Amz-Expires=604800&X-Amz-Signature=abc123&X-Amz-SignedHeaders=host&x-id=PutObject"
+        }
+      }
+    ]
+  },
+  {
     "id": "secret-generator",
     "name": "Password & Secret Generator",
     "short": "Generate passwords, API keys and hex or base64 secrets, with entropy in bits.",
@@ -6100,6 +6495,87 @@ export const meta: ToolMeta[] = [
         "input": {
           "sql": "CREATE TYPE order_status AS ENUM ('pending', 'paid', 'shipped', 'cancelled');\n\nCREATE TABLE users (\n  id          BIGSERIAL PRIMARY KEY,\n  email       VARCHAR(255) NOT NULL UNIQUE,\n  full_name   TEXT,\n  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE orders (\n  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id     BIGINT NOT NULL REFERENCES users (id) ON DELETE CASCADE,\n  status      order_status NOT NULL DEFAULT 'pending',\n  total       NUMERIC(12, 2) NOT NULL,\n  metadata    JSONB\n);\n\nCREATE INDEX orders_user_id_idx ON orders (user_id);",
           "target": "drizzle"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ssh-key-fingerprint",
+    "name": "SSH Key Fingerprint",
+    "short": "Get SHA256 and MD5 fingerprints, type and size of SSH public keys, as ssh-keygen -l shows.",
+    "category": "security",
+    "keywords": [
+      "ssh fingerprint",
+      "ssh-keygen -l",
+      "ssh key fingerprint",
+      "sha256 fingerprint",
+      "md5 fingerprint",
+      "authorized_keys",
+      "known_hosts",
+      "github ssh key"
+    ],
+    "aliases": [
+      "ssh-fp",
+      "ssh-fingerprint",
+      "sshkey"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "keys",
+    "related": [
+      "keypair-generator",
+      "x509-decoder",
+      "hash-generator",
+      "csr-decoder"
+    ],
+    "since": "2026-12-10",
+    "seo": {
+      "title": "SSH Key Fingerprint - SHA256 and MD5 like ssh-keygen",
+      "description": "Get the SHA256 and MD5 fingerprints, type and size of SSH public keys from .pub, authorized_keys or known_hosts lines, matching ssh-keygen -l. In your browser.",
+      "intro": "Paste SSH public keys to get the fingerprints ssh-keygen -l prints, in SHA256 and MD5 form, with key type and size. Use it to match a key against GitHub, a server prompt or AWS.",
+      "body": "## What a fingerprint is\n\nAn SSH key fingerprint is a hash of the public key's binary form, the base64 blob after the key type in an `id_ed25519.pub` line. It's short enough to compare by eye, and it's what you see when:\n\n- SSH asks \"The authenticity of host … can't be established. ED25519 key fingerprint is SHA256:…\".\n- GitHub, GitLab and Bitbucket list the keys on your account.\n- AWS shows an EC2 key pair, and `ssh-add -l` lists your agent's keys.\n\nTwo formats are in use:\n\n- **SHA256**, the default since OpenSSH 6.8: `SHA256:` followed by the unpadded base64 of the SHA-256 hash. GitHub and current OpenSSH show this.\n- **MD5**, the older format: 16 bytes as colon-separated hex, `MD5:1d:b2:…`. Get it from OpenSSH with `ssh-keygen -E md5 -lf key.pub`. AWS shows MD5 for imported keys (and a SHA-1 hash of the private key for keys it created, which can't be computed from the public key).\n\nThe tool computes both from the decoded key blob, exactly as `ssh-keygen -l` does, so the values match character for character.\n\n## Accepted input\n\n- A `.pub` file's line: `ssh-ed25519 AAAA… comment`.\n- An `authorized_keys` file, including lines with options such as `from=\"…\"`, `command=\"…\"` or `no-pty` in front.\n- A `known_hosts` file: the host pattern is shown next to each key. Hashed host names (`|1|…`) can't be reversed.\n- RFC 4716 \"SSH2\" blocks (`---- BEGIN SSH2 PUBLIC KEY ----`), as exported by PuTTYgen and some vendors.\n\nKey types: Ed25519, ECDSA (P-256, P-384, P-521), RSA, DSA, and the FIDO security-key variants (`sk-ssh-ed25519@openssh.com`, `sk-ecdsa-sha2-nistp256@openssh.com`).\n\n## Warnings\n\nYou're told when a key is DSA (removed from OpenSSH 10), RSA under 2048 bits, or when the type at the start of the line doesn't match the type inside the key data, which happens when lines are edited by hand.\n\nOnly public keys are accepted; if you paste a private key, the tool refuses it. Nothing is uploaded.",
+      "faq": [
+        {
+          "q": "How do I see my SSH key's fingerprint?",
+          "a": "Run ssh-keygen -lf ~/.ssh/id_ed25519.pub, or paste the .pub file's contents here. Add -E md5 to ssh-keygen for the older MD5 format."
+        },
+        {
+          "q": "How do I check which key GitHub has?",
+          "a": "GitHub's SSH keys settings page shows each key's SHA256 fingerprint. Paste your local .pub file here and compare the SHA256 values."
+        },
+        {
+          "q": "Why does AWS show a different fingerprint?",
+          "a": "For key pairs AWS generated, the console shows a SHA-1 hash of the private key, which can't be computed from the public key. For keys you imported, it shows the MD5 fingerprint of the public key, which this tool computes."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RFC 4253 §6.6: Public Key Algorithms",
+        "url": "https://www.rfc-editor.org/rfc/rfc4253#section-6.6"
+      },
+      {
+        "label": "RFC 4716: The Secure Shell Public Key File Format",
+        "url": "https://www.rfc-editor.org/rfc/rfc4716"
+      },
+      {
+        "label": "ssh-keygen(1)",
+        "url": "https://man.openbsd.org/ssh-keygen.1"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Ed25519 public key",
+        "input": {
+          "keys": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHS2x08JuRhFvy2poGblSKLjCtkSwKZhpiMGO8IAZCdG asha@laptop"
+        }
+      },
+      {
+        "name": "authorized_keys with several keys",
+        "input": {
+          "keys": "# team keys\nssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCfEeLDCVcGnxEGc/UkoeFyzHmCwtSG65bHocpwNgVwzBypQg9VCA+tfyIYJIdwFrbF2qFhVTucnFJ6zoqkYAvFUkbbgqFQ7leKCpi0IuKjUJ7l+bWDIFni8kajrAyXr3apYQCQEldSaTw7rI9c6Wg+4++73MkZtHsIIPMAykO3TNq3fxBHdc+DR/IlHwePuRz6OBsf048dYccmgaVZFI9BUGfZunz1OiKrZccrGjmUb0AVDIq3sjh/imueLCgWvgnN5RzNPJilMGQJssrPu0cRCgXdZoqkF/CFd6OKw2bvPOcvQfQ1iM25Xiux7yoSPlLVggeDP//pr1C0fK4WlZ46B2k/mbEGEV8xu+WgI97VeR0nQN91XcvBjihyoqtANqSs2ZFQhV2z4S0FKLWPbdu8efx5ypdAlCPYiJMQ9t2CPtcr0AxSDTDUzd3/5vrndaSERg4vSlhO1No2iHiZanRza32NIwuPxw6cHLoYqTY+2q8Xolbu1S3UE4afJeyHHDs= deploy@ci\nfrom=\"10.0.0.0/8\",no-pty ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBA89JVUx/mhckQQhgvpvB1NxIFl8ERf9BgfcMyjThxir9iFyrwSfc53uojy5zAJ/zswurxI68h6G5b59rqK2O4M="
         }
       }
     ]
