@@ -3,6 +3,7 @@ import { loadTool } from "@toolshed/core/registry";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AutoForm } from "./AutoForm";
 import { cliCommand, mcpExample } from "./lib/cli-command";
+import { takeHandoff } from "./lib/handoff";
 import { EXCLUDED_PATHS, startNetCounter } from "./lib/net-counter";
 import { decodeShare, encodeShare, hasShare, SHARE_MAX_BYTES } from "./lib/share";
 import { pushRecent, storage, toggleFavorite } from "./lib/storage";
@@ -100,7 +101,11 @@ export function ToolWorkspace({ tool, fields, initialResult, initialInput }: Too
       mounted.current = true;
       run(initial);
     };
-    if (hasShare(location.hash)) {
+    const handoff = takeHandoff(tool.id);
+    if (handoff) {
+      setExampleIdx(-1);
+      start(withDefaults(fields, handoff));
+    } else if (hasShare(location.hash)) {
       decodeShare(location.hash).then((shared) => start(shared === undefined ? values : withDefaults(fields, shared)));
     } else {
       const saved = tool.sensitive || initialInput ? null : storage.get<Values | null>(`input:${tool.id}`, null);

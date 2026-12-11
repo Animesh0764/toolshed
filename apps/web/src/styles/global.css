@@ -29,6 +29,10 @@
 }
 
 @layer base {
+  /* Full-bleed decorations (the hero dot grid) use 100vw, which includes the scrollbar; never let them scroll sideways. */
+  body {
+    overflow-x: clip;
+  }
   /* Long tokens (hashes, MIME types, DSNs) wrap instead of pushing the page sideways on phones. */
   code,
   .prose-ts td {
@@ -61,6 +65,32 @@
 }
 
 @layer components {
+  /* Homepage hero: a faint dot grid (a repeating pattern, not a blob) that fades out towards the edges. */
+  .hero-grid {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background-image: radial-gradient(color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    pointer-events: none;
+  }
+  /* Raised panels for the paste box and its result. */
+  .panel-raised {
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset,
+      0 12px 32px -12px rgb(0 0 0 / 0.45);
+  }
+  .panel-raised:focus-within {
+    box-shadow:
+      0 0 0 3px var(--accent-dim),
+      0 12px 32px -12px rgb(0 0 0 / 0.45);
+  }
   .input {
     width: 100%;
     border: 1px solid var(--border);

@@ -5,7 +5,8 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./paste-anything": "./src/PasteAnything.tsx"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
