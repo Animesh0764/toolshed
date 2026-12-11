@@ -82,7 +82,7 @@ export function CommandPalette() {
   if (!open) return null;
 
   const go = (id: string, newTab: boolean) => {
-    const url = `/tools/${id}/`;
+    const url = docs?.find((d) => d.id === id)?.url ?? `/tools/${id}/`;
     if (newTab) window.open(url, "_blank", "noopener");
     else location.href = url;
   };

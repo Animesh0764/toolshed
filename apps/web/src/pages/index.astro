@@ -3,7 +3,18 @@ import { PasteAnything } from "@toolshed/ui/paste-anything";
 import InstallSnippet from "../components/InstallSnippet.astro";
 import ToolList from "../components/ToolList.astro";
 import Base from "../layouts/Base.astro";
-import { categoriesWithTools, LAUNCH_DATE, MOST_USED, meta, metaById, newest, SITE_NAME, toolsInCategory } from "../lib/data";
+import {
+  categoriesWithTools,
+  intentsInCategory,
+  LAUNCH_DATE,
+  MOST_USED,
+  meta,
+  metaById,
+  newest,
+  SITE_NAME,
+  TOOL_COUNT,
+  toolsInCategory,
+} from "../lib/data";
 
 const site = Astro.site?.href ?? "/";
 const mostUsed = MOST_USED.map((id) => metaById[id]).filter((m) => !!m);
@@ -38,14 +49,14 @@ const jsonLd = [
     <section class="hero-grid flex min-h-[100svh] flex-col justify-center gap-5 pb-16 pt-8 md:gap-6">
       <a href="/changelog/" class="tap inline-flex w-fit items-center gap-2 rounded-full border border-line bg-elev px-3 py-1 text-[12px] text-dim hover:border-accent hover:text-fg">
         <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-        {meta.length} tools{thisWeek > 0 && <span class="text-accent">· {thisWeek} new this week</span>}
+        {TOOL_COUNT} tools{thisWeek > 0 && <span class="text-accent">· {thisWeek} new this week</span>}
         <span aria-hidden="true" class="text-faint">→</span>
       </a>
       <h1 class="max-w-[32ch] text-[32px] font-semibold leading-[1.08] tracking-tight sm:text-[40px] lg:text-[48px]">
         One set of developer tools for your <span class="text-accent">browser</span>, your <span class="text-accent">terminal</span> and your <span class="text-accent">AI&nbsp;agent</span>.
         <span class="mt-2.5 block text-[20px] font-medium leading-snug tracking-normal text-dim sm:text-[23px] lg:text-[26px]">All running locally, nothing uploaded.</span>
       </h1>
-      <PasteAnything client:load tools={pasteTools} total={meta.length} />
+      <PasteAnything client:load tools={pasteTools} total={TOOL_COUNT} />
       <div class="flex flex-wrap items-center gap-2 text-[12.5px] text-dim">
         <span class="inline-flex items-center gap-2 rounded-full border border-ok/30 bg-ok-dim px-3 py-1 text-ok"><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>0 uploads, runs in your browser</span>
         <span class="inline-flex items-center gap-2 rounded-full border border-line bg-elev px-3 py-1"><code class="font-mono text-fg">npx toolshed-cli</code> terminal</span>
@@ -53,7 +64,7 @@ const jsonLd = [
         <a href="https://github.com/Animesh0764/toolshed" class="tap inline-flex items-center gap-2 rounded-full border border-line bg-elev px-3 py-1 hover:border-accent hover:text-fg">Open source (MIT) →</a>
       </div>
       <a href="#new" class="tap mt-2 hidden w-fit items-center gap-2 text-[12.5px] text-faint hover:text-fg md:inline-flex">
-        <span aria-hidden="true">↓</span> Browse all {meta.length} tools
+        <span aria-hidden="true">↓</span> Browse all {TOOL_COUNT} tools
       </a>
     </section>
 
@@ -86,7 +97,7 @@ const jsonLd = [
             <a href={`/${c.id}/`} class="flex items-baseline gap-4 px-1 py-3 hover:bg-elev">
               <span class="w-[220px] shrink-0 text-[14px] text-fg">{c.name}</span>
               <span class="text-[13px] text-dim max-sm:hidden">{c.blurb}</span>
-              <span class="ml-auto font-mono text-[12px] text-faint">{toolsInCategory(c.id).length}</span>
+              <span class="ml-auto font-mono text-[12px] text-faint">{toolsInCategory(c.id).length + intentsInCategory(c.id).length}</span>
             </a>
           </li>
         ))}

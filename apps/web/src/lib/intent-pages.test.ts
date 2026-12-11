@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { CATEGORY_IDS, runTool } from "@toolshed/core";
+import { meta } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import { describe, expect, it } from "vitest";
 import { INTENT_PAGES } from "./intent-pages";
@@ -22,6 +23,11 @@ describe("intent pages", () => {
     for (const s of slugs) {
       expect(s, s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(reserved.has(s), `${s} collides with a route`).toBe(false);
+      // They share the search index with tools, keyed by id.
+      expect(
+        meta.some((m) => m.id === s),
+        `${s} collides with a tool id`,
+      ).toBe(false);
     }
   });
 

@@ -9,6 +9,7 @@ import ToolList from "../../components/ToolList.astro";
 import Base from "../../layouts/Base.astro";
 import {
   categoriesWithTools,
+  intentsInCategory,
   metaById,
   pageTitle,
   SITE_NAME,
@@ -42,7 +43,7 @@ let intent:
       siblings: IntentPage[];
     }
   | undefined;
-let cat: { c: Cat; tools: ReturnType<typeof toolsInCategory> } | undefined;
+let cat: { c: Cat; tools: ReturnType<typeof toolsInCategory>; quick: IntentPage[] } | undefined;
 
 if (props.kind === "intent") {
   const p = props.p;
@@ -88,7 +89,7 @@ if (props.kind === "intent") {
 } else {
   const c = props.c;
   const tools = toolsInCategory(c.id as CategoryId);
-  cat = { c, tools };
+  cat = { c, tools, quick: intentsInCategory(c.id as CategoryId) };
   title = `${c.name} tools | ${SITE_NAME}`;
   const names = tools.map((t) => t.name).join(", ");
   description = `${c.blurb} Free ${c.name.toLowerCase()} tools that run locally in your browser: ${names}.`.slice(0, 158);
@@ -123,6 +124,16 @@ if (props.kind === "intent") {
         and to AI agents through MCP.
       </p>
       <ToolList tools={cat.tools} />
+      {cat.quick.length > 0 && (
+        <section class="mt-10" aria-labelledby="quick">
+          <h2 id="quick" class="mb-3 text-[11px] font-medium uppercase tracking-wider text-faint">Quick converters ({cat.quick.length})</h2>
+          <ul class="grid grid-cols-[minmax(0,1fr)] gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+            {cat.quick.map((q) => (
+              <li class="border-b border-line"><a href={`/${q.slug}/`} class="tap flex px-1 py-2 text-[13.5px] text-dim hover:bg-elev hover:text-fg">{q.h1.charAt(0).toUpperCase() + q.h1.slice(1)}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )}
 </Base>

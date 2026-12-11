@@ -3,6 +3,7 @@ import { meta, metaById } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import type { WorkspaceTool } from "@toolshed/ui";
 import { marked } from "marked";
+import { INTENT_PAGES } from "./intent-pages";
 
 export { CATEGORIES, meta, metaById };
 export const SITE_NAME = "Toolshed";
@@ -59,3 +60,7 @@ export const MOST_USED = [
   "uuid-generator",
   "regex-tester",
 ];
+
+/** Quick-converter pages count as tools in what the site shows (each is a working, preset tool page). */
+export const intentsInCategory = (c: CategoryId) => INTENT_PAGES.filter((p) => metaById[p.tool]?.category === c);
+export const TOOL_COUNT = meta.length + INTENT_PAGES.length;
