@@ -1,5 +1,15 @@
 ## 2026-12-11
 
+- **India calculators for FY 2026-27.**
+  - **New:** Income Tax Calculator. New vs old regime side by side: FY 2026-27 slabs, ₹75,000 standard deduction, no tax up to ₹12 lakh with marginal relief, surcharge and cess.
+  - **New:** GST Calculator. Add or remove GST with the CGST/SGST or IGST split, aware of the GST 2.0 slabs.
+  - **New:** EMI Calculator. EMI, total interest and a year-by-year amortisation schedule.
+  - **New:** SIP Calculator. Future value with an optional annual step-up.
+  - **New:** FD and RD Calculator. Quarterly compounding as Indian banks calculate it.
+  - **New:** PPF Calculator. At the current 7.1% rate, with 5-year extensions.
+  - **New:** HRA Exemption Calculator. With the 2026 list of eight 50% cities, including Bengaluru, Hyderabad, Pune and Ahmedabad.
+  - **New:** Salary Calculator. CTC to monthly in-hand after PF, professional tax and income tax.
+
 - **Paste anything on the homepage.** A full-screen hero that recognises about 40 kinds of input (JWTs, cron, timestamps, JSON, certificates, colours, GSTIN…) and runs the right tool on your device.
 - **66 quick converters at short URLs**, each a working tool preset for one job with its own guide: [SHA-256](/sha256-generator/), [MD5](/md5-generator/) and other hash generators, [camelCase](/camelcase-converter/), [snake_case](/snake-case-converter/) and other case converters, [epoch to date](/epoch-to-date/) and [epoch to IST](/epoch-to-ist/), [MB to GB](/mb-to-gb/) and other size conversions, [px to rem](/px-to-rem/) and other CSS units, [hex to RGB](/hex-to-rgb/), [hex to OKLCH](/hex-to-oklch/), [CMYK to hex](/cmyk-to-hex/) and 17 more colour pairs, and [binary to decimal](/binary-to-decimal/) with every other base pair.
 - **Colour converter:** now also reads and writes Lab, LCH, HWB and CMYK, using the CSS Color 4 conversion matrices.

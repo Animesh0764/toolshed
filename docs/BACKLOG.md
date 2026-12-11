@@ -180,3 +180,11 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [ ] `pdf-compress` - Files & PDF
   > blocked: pdf-lib can't re-encode images, so real compression needs a different engine; won't ship a tool that barely shrinks files
 - [x] Agent skill at `/skill.md`, RFC 9727 `/.well-known/api-catalog`, MCP server card, per-client setup on /agents/
+
+## P2 - Homepage, quick converters, India calculators (2026-12-11)
+
+- [x] Paste-anything hero (`detectInput` in core, `PasteAnything` island)
+- [x] 66 top-level intent pages (hash, case, epoch, sizes, CSS units, colour pairs, number bases) in `apps/web/src/lib/intent-pages.ts`
+- [x] `color-converter`: Lab, LCH, HWB, CMYK
+- [x] `income-tax-calculator`, `gst-calculator`, `emi-calculator`, `sip-calculator`, `fd-rd-calculator`, `ppf-calculator`, `hra-exemption-calculator`, `salary-calculator` - India · pure
+- [ ] Yearly: update `lib/india-tax.ts` RULES after each Union Budget, `PPF_RATE` each quarter, and GST slabs if the Council changes them

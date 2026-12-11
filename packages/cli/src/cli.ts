@@ -214,7 +214,17 @@ async function runCommand(tool: AnyTool, argv: string[], io: Io): Promise<number
       io.err(`${pc.red("error")} Could not read ${value}: ${(e as NodeJS.ErrnoException).code ?? "read failed"}`);
       return EXIT.usage;
     }
-    if (value !== undefined) input[tool.primary] = value;
+    if (value !== undefined) {
+      // Positionals arrive as text; a numeric main field (an amount, a CTC) needs a number.
+      if (primaryField?.kind === "number") {
+        const n = Number(value.replace(/[,_\s]/g, ""));
+        if (!value.trim() || Number.isNaN(n)) {
+          io.err(`${pc.red("error")} ${kebab(tool.primary)} must be a number.`);
+          return EXIT.usage;
+        }
+        input[tool.primary] = n;
+      } else input[tool.primary] = value;
+    }
   } else if (args.positional !== undefined) {
     io.err(`${pc.red("error")} ${tool.id} takes no positional input. Use flags.`);
     return EXIT.usage;

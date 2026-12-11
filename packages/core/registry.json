@@ -4645,6 +4645,190 @@
     }
   },
   {
+    "id": "emi-calculator",
+    "name": "EMI Calculator (Home, Car, Personal Loan)",
+    "short": "Monthly EMI, total interest and a year-by-year amortisation schedule for any loan.",
+    "category": "india",
+    "keywords": [
+      "emi calculator",
+      "home loan emi calculator",
+      "car loan emi",
+      "personal loan emi",
+      "loan amortization schedule",
+      "emi formula",
+      "loan calculator india"
+    ],
+    "aliases": [
+      "emi",
+      "loan-emi"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "principal",
+    "related": [
+      "sip-calculator",
+      "fd-rd-calculator",
+      "income-tax-calculator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "EMI Calculator - home, car and personal loan EMI",
+      "description": "Calculate the monthly EMI, total interest and year-by-year amortisation for a home, car or personal loan from amount, rate and tenure. Runs in your browser.",
+      "intro": "Enter the loan amount, interest rate and tenure to get the EMI, total interest and how each year's payments split between interest and principal.",
+      "body": "## The EMI formula\n\nIndian banks calculate EMIs on a reducing balance with monthly rests:\n\n`EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)`\n\nwhere **P** is the loan amount, **r** the monthly interest rate (annual rate ÷ 12 ÷ 100) and **n** the number of monthly instalments. A ₹50 lakh home loan at 8.5% for 20 years has r = 0.0070833 and n = 240, which gives an EMI of **₹43,391**. Over 20 years you pay about ₹54.1 lakh in interest, more than the loan itself.\n\n## Where your EMI goes\n\nEach month, interest is charged on the outstanding balance, and the rest of the EMI repays principal. Early on the balance is high, so most of the EMI is interest: in the first year of the example above, about ₹4.2 lakh of the ₹5.2 lakh paid is interest. The year-by-year table shows the shift, which is why **prepaying early** saves far more interest than prepaying late.\n\n## Rate, tenure and total cost\n\n- A longer tenure lowers the EMI but raises the total interest sharply: the same ₹50 lakh at 8.5% costs ₹49,237 a month over 15 years with about ₹38.6 lakh of interest, against ₹43,391 and ₹54.1 lakh over 20 years.\n- Most home loans in India are floating-rate, linked to an external benchmark such as the RBI repo rate. When rates change, banks usually change the tenure and keep the EMI, so check your statement after a rate move.\n\n## Notes\n\nActual EMIs can differ by a rupee or two because of rounding and because some lenders charge interest for broken periods before the first EMI. Processing fees, insurance and GST on fees are not included. For tax, interest on a self-occupied home loan is deductible up to ₹2 lakh a year in the old regime only; compare both regimes with the [income tax calculator](/tools/income-tax-calculator/).",
+      "faq": [
+        {
+          "q": "How is EMI calculated?",
+          "a": "EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), with r the monthly rate and n the number of months. It keeps the instalment equal while the interest share falls each month."
+        },
+        {
+          "q": "Is it better to reduce EMI or tenure after a prepayment?",
+          "a": "Reducing the tenure saves more interest; reducing the EMI eases monthly cash flow. The earlier you prepay, the more interest you save either way."
+        },
+        {
+          "q": "Does the EMI include processing fees or insurance?",
+          "a": "No. It covers principal and interest only."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RBI: guidelines on floating-rate loans (EMI resetting)",
+        "url": "https://www.rbi.org.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹50 lakh home loan, 8.5%, 20 years",
+        "input": {
+          "principal": 5000000,
+          "rate": 8.5,
+          "tenure": 20,
+          "tenureUnit": "years"
+        }
+      },
+      {
+        "name": "₹8 lakh car loan, 9.25%, 60 months",
+        "input": {
+          "principal": 800000,
+          "rate": 9.25,
+          "tenure": 60,
+          "tenureUnit": "months"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "principal": {
+          "default": 5000000,
+          "description": "Loan amount in ₹",
+          "type": "number",
+          "minimum": 1
+        },
+        "rate": {
+          "default": 8.5,
+          "description": "Interest rate, % per year",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "tenure": {
+          "default": 20,
+          "description": "Tenure",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "tenureUnit": {
+          "default": "years",
+          "description": "Tenure in years or months",
+          "type": "string",
+          "enum": [
+            "years",
+            "months"
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "emi": {
+          "type": "number",
+          "description": "Monthly instalment, rounded to the rupee"
+        },
+        "months": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "totalInterest": {
+          "type": "number"
+        },
+        "totalPayment": {
+          "type": "number"
+        },
+        "interestShare": {
+          "type": "number",
+          "description": "Interest as % of total payment"
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "principalPaid": {
+                "type": "number"
+              },
+              "interestPaid": {
+                "type": "number"
+              },
+              "closingBalance": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "year",
+              "principalPaid",
+              "interestPaid",
+              "closingBalance"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Year-by-year amortisation"
+        }
+      },
+      "required": [
+        "summary",
+        "emi",
+        "months",
+        "totalInterest",
+        "totalPayment",
+        "interestShare",
+        "schedule"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "env-converter",
     "name": ".env Converter",
     "short": "Convert .env files to JSON, Kubernetes Secrets/ConfigMaps, docker -e, compose and back.",
@@ -5120,6 +5304,170 @@
         "summary",
         "output",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "fd-rd-calculator",
+    "name": "FD and RD Calculator",
+    "short": "FD and RD maturity value with quarterly compounding, the way Indian banks calculate it.",
+    "category": "india",
+    "keywords": [
+      "fd calculator",
+      "fixed deposit calculator",
+      "rd calculator",
+      "recurring deposit calculator",
+      "fd maturity calculator",
+      "fd interest calculator",
+      "post office rd calculator"
+    ],
+    "aliases": [
+      "fd",
+      "rd"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "amount",
+    "related": [
+      "ppf-calculator",
+      "sip-calculator",
+      "emi-calculator",
+      "income-tax-calculator"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "FD and RD Calculator - maturity and interest",
+      "description": "Calculate the maturity value and interest of a fixed deposit or recurring deposit with quarterly compounding, the way Indian banks and post offices do it.",
+      "intro": "Enter the deposit, rate and tenure to get the maturity amount and interest for an FD or a monthly RD, with quarterly compounding.",
+      "body": "## Fixed deposit maturity\n\nIndian banks compound FD interest **quarterly** for deposits of six months or more:\n\n`A = P × (1 + r ÷ 4)^(4t)`\n\nwhere P is the deposit, r the annual rate as a decimal and t the time in years. ₹1,00,000 for one year at 7% matures at **₹1,07,186**, slightly more than 7% simple interest because each quarter's interest earns interest too. That's why a 7% FD has an effective annual yield of about 7.19%.\n\n## Recurring deposit maturity\n\nAn RD invests the same amount every month. Each instalment compounds quarterly for the time it stays in the account: the first for the full tenure, the last for one month. The maturity is the sum of all of them. ₹5,000 a month for 5 years at 6.7% (the post office RD rate) is ₹3,00,000 deposited and about **₹3,56,829** at maturity. That's the standard quarterly-compounding RD formula banks use; a bank's own figure can differ by a rupee or two because of how it rounds each quarter's interest.\n\n## Compounding and payout options\n\nChoose monthly, half-yearly or yearly compounding to match other products. If you take interest out every month or quarter (a non-cumulative FD), there is no compounding: each payout is simply principal × rate ÷ 12 or ÷ 4, and the maturity is the original deposit.\n\n## Tax and TDS\n\nFD and RD interest is added to your income and taxed at your slab rate in either regime. A bank deducts 10% TDS if your interest from it in a year exceeds ₹50,000 (₹1 lakh for senior citizens), or 20% without a PAN. If your total income is below the taxable limit, submit Form 15G (or 15H if you're 60 or older) to avoid TDS. Interest is taxable every year as it accrues, even in a cumulative FD that only pays at maturity.\n\nFor a tax-free government alternative, compare the [PPF calculator](/tools/ppf-calculator/); for market-linked investing, the [SIP calculator](/tools/sip-calculator/).",
+      "faq": [
+        {
+          "q": "How do banks calculate FD interest in India?",
+          "a": "With quarterly compounding: A = P × (1 + r/4)^(4t). Some banks use simple interest for deposits under six months."
+        },
+        {
+          "q": "Is RD interest compounded?",
+          "a": "Yes, quarterly. Each monthly instalment earns compound interest for the months it stays deposited."
+        },
+        {
+          "q": "Is FD interest taxable?",
+          "a": "Yes, at your slab rate, each year. Banks deduct TDS above ₹50,000 of interest a year (₹1 lakh for seniors) unless you submit Form 15G or 15H."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "RBI: interest rates on deposits",
+        "url": "https://www.rbi.org.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹1 lakh FD for 1 year at 7% (quarterly)",
+        "input": {
+          "type": "fd",
+          "amount": 100000,
+          "rate": 7,
+          "months": 12
+        }
+      },
+      {
+        "name": "₹5,000 a month RD for 5 years at 6.7%",
+        "input": {
+          "type": "rd",
+          "amount": 5000,
+          "rate": 6.7,
+          "months": 60
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "type": {
+          "default": "fd",
+          "description": "fd: one lump sum · rd: the same amount every month",
+          "type": "string",
+          "enum": [
+            "fd",
+            "rd"
+          ]
+        },
+        "amount": {
+          "default": 100000,
+          "description": "Deposit in ₹ (for RD: the monthly instalment)",
+          "type": "number",
+          "minimum": 1
+        },
+        "rate": {
+          "default": 7,
+          "description": "Interest rate, % per year",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "months": {
+          "default": 12,
+          "description": "Tenure in months",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "compounding": {
+          "default": "quarterly",
+          "description": "How often interest is compounded (Indian banks: quarterly)",
+          "type": "string",
+          "enum": [
+            "quarterly",
+            "monthly",
+            "half-yearly",
+            "yearly"
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "deposited": {
+          "type": "number"
+        },
+        "interest": {
+          "type": "number"
+        },
+        "maturity": {
+          "type": "number"
+        },
+        "effectiveYield": {
+          "type": "number",
+          "description": "Annual yield after compounding, %"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "deposited",
+        "interest",
+        "maturity",
+        "effectiveYield",
+        "notes"
       ],
       "additionalProperties": false
     }
@@ -5941,6 +6289,184 @@
         "summary",
         "formatted",
         "stats",
+        "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "gst-calculator",
+    "name": "GST Calculator (Add or Remove GST)",
+    "short": "Add GST to a price or remove it from an inclusive one, with the CGST, SGST or IGST split.",
+    "category": "india",
+    "keywords": [
+      "gst calculator",
+      "gst calculator india",
+      "remove gst from price",
+      "add gst",
+      "cgst sgst calculator",
+      "igst calculator",
+      "gst inclusive price",
+      "reverse gst"
+    ],
+    "aliases": [
+      "gst-calc"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "amount",
+    "related": [
+      "gstin-validator",
+      "indian-number-format",
+      "income-tax-calculator",
+      "upi-link-generator"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "GST Calculator - add or remove GST, CGST/SGST/IGST",
+      "description": "Add GST to a price or remove it from a GST-inclusive amount at 5%, 18%, 40% or any rate, with the CGST + SGST or IGST split. Free, runs in your browser.",
+      "intro": "Enter an amount and a GST rate to add GST or take it out of an inclusive price, with the CGST, SGST and IGST amounts for your invoice.",
+      "body": "## How GST is calculated\n\n**Adding GST** (the amount excludes tax): GST = amount × rate ÷ 100, and the price including GST is amount + GST. ₹10,000 at 18% is ₹1,800 GST, ₹11,800 in total.\n\n**Removing GST** (the amount already includes tax): the taxable value is amount ÷ (1 + rate ÷ 100), and GST is the difference. ₹1,180 at 18% is ₹1,000 plus ₹180 GST. A common mistake is to take 18% of ₹1,180 (₹212.40), which overstates the tax: GST is 18% of the *taxable value*, not of the total.\n\n## CGST, SGST and IGST\n\n- **Intra-state supply** (seller and place of supply in the same state): GST is split equally into **CGST** (central) and **SGST** (state), or **UTGST** in a union territory without a legislature. 18% becomes 9% + 9%.\n- **Inter-state supply** (different states, and imports): the whole amount is **IGST**, collected by the centre.\n\nThe split doesn't change the total, but your invoice and GSTR-1 must show the right components, and input tax credit is set off in a fixed order (IGST first).\n\n## GST rates after GST 2.0\n\nFrom **22 September 2025**, the GST Council's reform replaced the four main slabs (5%, 12%, 18%, 28%) with two, **5% and 18%**, plus a **40%** rate for luxury and sin goods. Essentials remain at 0%, and a few items keep special rates, such as 3% on gold, silver and jewellery and 0.25% on rough diamonds. If you enter 12% or 28%, the tool calculates it but reminds you to check the current rate for the item, since most goods in those slabs moved.\n\nAmounts are rounded to the paisa, with CGST and SGST each half of the GST; where the GST has an odd paisa, SGST takes the remainder so the parts always add up to the total.\n\n## Before you file\n\nThis calculator does the arithmetic. Which rate applies depends on the HSN or SAC code of your goods or services, and place-of-supply rules decide whether a sale is intra- or inter-state. Check the current rate notification or the CBIC rate finder for your item, and validate your customer's GSTIN with the [GSTIN validator](/tools/gstin-validator/) before raising an invoice.",
+      "faq": [
+        {
+          "q": "How do I remove 18% GST from a price?",
+          "a": "Divide the price by 1.18 to get the value before GST; the difference is the GST. For ₹1,180 that's ₹1,000 plus ₹180 GST."
+        },
+        {
+          "q": "When do I charge CGST and SGST instead of IGST?",
+          "a": "CGST + SGST for supplies within the same state (or UTGST in a union territory), IGST for supplies between states and for imports."
+        },
+        {
+          "q": "What are the GST slabs now?",
+          "a": "Since 22 September 2025, mainly 5% and 18%, with 40% for luxury and sin goods, 0% for essentials, and special rates such as 3% for gold and silver."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "CBIC: GST rates for goods and services",
+        "url": "https://cbic-gst.gov.in/gst-goods-services-rates.html"
+      },
+      {
+        "label": "GST Council",
+        "url": "https://gstcouncil.gov.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Add 18% GST to ₹10,000 (same state)",
+        "input": {
+          "amount": 10000,
+          "rate": 18,
+          "mode": "add",
+          "supply": "intra-state"
+        }
+      },
+      {
+        "name": "Remove 18% GST from ₹1,180 (other state)",
+        "input": {
+          "amount": 1180,
+          "rate": 18,
+          "mode": "remove",
+          "supply": "inter-state"
+        }
+      },
+      {
+        "name": "Gold jewellery at 3%",
+        "input": {
+          "amount": 75000,
+          "rate": 3,
+          "mode": "add"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "amount": {
+          "default": 10000,
+          "description": "Amount in ₹",
+          "type": "number",
+          "minimum": 0
+        },
+        "rate": {
+          "default": 18,
+          "description": "GST rate in % (slabs: 0, 5, 18, 40; gold and silver 3)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "mode": {
+          "default": "add",
+          "description": "add: amount excludes GST · remove: amount already includes GST",
+          "type": "string",
+          "enum": [
+            "add",
+            "remove"
+          ]
+        },
+        "supply": {
+          "default": "intra-state",
+          "description": "intra-state: CGST + SGST (or UTGST) · inter-state: IGST",
+          "type": "string",
+          "enum": [
+            "intra-state",
+            "inter-state"
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "base": {
+          "type": "number",
+          "description": "Taxable value, before GST"
+        },
+        "gst": {
+          "type": "number",
+          "description": "Total GST"
+        },
+        "total": {
+          "type": "number",
+          "description": "Price including GST"
+        },
+        "cgst": {
+          "type": "number"
+        },
+        "sgst": {
+          "type": "number",
+          "description": "SGST, or UTGST in a union territory"
+        },
+        "igst": {
+          "type": "number"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "base",
+        "gst",
+        "total",
+        "cgst",
+        "sgst",
+        "igst",
         "warnings"
       ],
       "additionalProperties": false
@@ -6960,6 +7486,174 @@
     }
   },
   {
+    "id": "hra-exemption-calculator",
+    "name": "HRA Exemption Calculator",
+    "short": "Exempt and taxable HRA from basic pay, HRA and rent, with the 2026 list of 50% cities.",
+    "category": "india",
+    "keywords": [
+      "hra calculator",
+      "hra exemption calculator",
+      "house rent allowance exemption",
+      "hra tax exemption",
+      "metro city hra",
+      "hra calculation formula",
+      "rent receipt hra"
+    ],
+    "aliases": [
+      "hra"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "basic",
+    "related": [
+      "income-tax-calculator",
+      "salary-calculator",
+      "pan-validator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "HRA Exemption Calculator - 2026 rules, 8 metro cities",
+      "description": "Work out your tax-exempt and taxable HRA from basic pay, HRA received and rent paid, with the 50% rate for Bengaluru, Hyderabad, Pune and Ahmedabad from 2026.",
+      "intro": "Enter your basic pay, HRA and rent to see how much HRA is tax-exempt in the old regime, and which of the three limits applies.",
+      "body": "## The HRA formula\n\nIf you live in rented accommodation and get House Rent Allowance, the exempt part of HRA is the **least** of:\n\n1. the HRA you actually received;\n2. rent paid minus 10% of salary (basic + DA that counts for retirement benefits);\n3. **50%** of salary if you live in one of the specified cities, or **40%** anywhere else.\n\nThe rest of your HRA is taxable. With a basic of ₹6 lakh, HRA of ₹3 lakh and rent of ₹2.4 lakh in Bengaluru, the three amounts are ₹3,00,000, ₹1,80,000 and ₹3,00,000, so **₹1,80,000** is exempt and ₹1,20,000 is taxable. Rent is the limiting factor here: paying more rent (up to ₹3.6 lakh) would raise the exemption.\n\n## Which cities get 50%?\n\nFrom 1 April 2026, under the Income-tax Rules, 2026 that go with the new Income-tax Act, 2025, the 50% rate applies in **eight cities**: Mumbai, Delhi, Kolkata and Chennai, as before, plus **Bengaluru, Hyderabad, Pune and Ahmedabad**, which were added. Employees in those four cities can claim up to 50% instead of 40% from FY 2026-27. Everywhere else, the limit stays 40%.\n\n## Conditions to remember\n\n- **Old regime only.** The new tax regime doesn't allow the HRA exemption.\n- **You must actually pay rent** and not own the home you live in. Paying rent to parents is allowed if they really receive it and declare it as income; paying a spouse is generally not accepted.\n- **Landlord's PAN** is needed when annual rent exceeds ₹1 lakh. Keep rent receipts or a rent agreement as proof.\n- Salary means basic plus DA that's part of retirement benefits, plus any turnover-based commission; it excludes other allowances.\n- If HRA, rent or salary changed during the year, the rule is applied month by month; for a quick estimate this tool uses annual totals.\n\nFeed the exempt amount into the [income tax calculator](/tools/income-tax-calculator/) to compare the two regimes.",
+      "faq": [
+        {
+          "q": "Which cities count as metros for HRA from 2026?",
+          "a": "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad get the 50% limit from 1 April 2026. Other cities get 40%."
+        },
+        {
+          "q": "Can I claim HRA in the new tax regime?",
+          "a": "No. The HRA exemption is available only in the old regime."
+        },
+        {
+          "q": "Can I claim HRA if I pay rent to my parents?",
+          "a": "Yes, if the rent is genuinely paid, your parents own the house and declare the rent as income. Paying your spouse is generally not accepted."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "Income Tax Department",
+        "url": "https://www.incometax.gov.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Bengaluru: basic ₹6 lakh, HRA ₹3 lakh, rent ₹2.4 lakh",
+        "input": {
+          "basic": 600000,
+          "hraReceived": 300000,
+          "rentPaid": 240000,
+          "city": "50-percent-city"
+        }
+      },
+      {
+        "name": "Other city, high rent",
+        "input": {
+          "basic": 500000,
+          "hraReceived": 200000,
+          "rentPaid": 360000,
+          "city": "other"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "basic": {
+          "default": 600000,
+          "description": "Basic salary + DA (forming part of retirement benefits), per year in ₹",
+          "type": "number",
+          "minimum": 0
+        },
+        "hraReceived": {
+          "default": 300000,
+          "description": "HRA received from your employer, per year in ₹",
+          "type": "number",
+          "minimum": 0
+        },
+        "rentPaid": {
+          "default": 240000,
+          "description": "Rent paid, per year in ₹",
+          "type": "number",
+          "minimum": 0
+        },
+        "city": {
+          "default": "50-percent-city",
+          "description": "50-percent-city: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad · other: anywhere else",
+          "type": "string",
+          "enum": [
+            "50-percent-city",
+            "other"
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "exempt": {
+          "type": "number",
+          "description": "Tax-exempt HRA (the least of the three amounts)"
+        },
+        "taxable": {
+          "type": "number",
+          "description": "HRA that's added to taxable salary"
+        },
+        "limitingRule": {
+          "type": "string",
+          "description": "Which of the three limits applied"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rule",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "exempt",
+        "taxable",
+        "limitingRule",
+        "rules",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "http-headers-analyzer",
     "name": "HTTP Headers Analyzer",
     "short": "Security and caching review of response headers: CSP, HSTS, cookies, Cache-Control.",
@@ -7937,6 +8631,393 @@
         "summary",
         "pages",
         "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "income-tax-calculator",
+    "name": "Income Tax Calculator India (New vs Old Regime)",
+    "short": "Compare income tax in the new and old regimes for FY 2026-27, with slabs, rebate and cess.",
+    "category": "india",
+    "keywords": [
+      "income tax calculator",
+      "income tax calculator india",
+      "new vs old regime",
+      "tax calculator fy 2026-27",
+      "salary tax calculator",
+      "87a rebate",
+      "new tax regime calculator"
+    ],
+    "aliases": [
+      "income-tax",
+      "itax"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "income",
+    "related": [
+      "salary-calculator",
+      "hra-exemption-calculator",
+      "gst-calculator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Income Tax Calculator FY 2026-27: New vs Old Regime",
+      "description": "Calculate income tax for FY 2026-27 under the new and old regimes side by side: slabs, ₹75,000 standard deduction, rebate up to ₹12 lakh, surcharge and cess.",
+      "intro": "Enter your annual income and deductions to see your tax under both regimes for FY 2026-27, slab by slab, and which one saves you more.",
+      "body": "## FY 2026-27 slabs\n\nFY 2026-27 (1 April 2026 to 31 March 2027) is the first tax year under the **Income-tax Act, 2025**. The February 2026 Budget kept the rates from FY 2025-26.\n\n**New regime** (the default):\n\n| Taxable income | Rate |\n|---|---|\n| up to ₹4,00,000 | nil |\n| ₹4,00,001 - ₹8,00,000 | 5% |\n| ₹8,00,001 - ₹12,00,000 | 10% |\n| ₹12,00,001 - ₹16,00,000 | 15% |\n| ₹16,00,001 - ₹20,00,000 | 20% |\n| ₹20,00,001 - ₹24,00,000 | 25% |\n| above ₹24,00,000 | 30% |\n\nSalaried employees and pensioners get a **₹75,000 standard deduction**, and a rebate of up to ₹60,000 means **no tax if taxable income is ₹12 lakh or less**: a salary of up to ₹12.75 lakh is tax-free. Just above ₹12 lakh, marginal relief caps the tax at the amount by which income exceeds ₹12 lakh, so earning ₹1 more never costs more than ₹1 in tax.\n\n**Old regime** (you opt in): nil up to ₹2.5 lakh (₹3 lakh from age 60, ₹5 lakh from 80), 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above. It has a ₹50,000 standard deduction and a rebate that makes taxable income up to ₹5 lakh tax-free, but allows the deductions the new regime doesn't: 80C (up to ₹1.5 lakh), 80D, HRA, home loan interest and others.\n\n## Surcharge and cess\n\nAbove ₹50 lakh a surcharge is added to the tax: 10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore, and in the old regime 37% above ₹5 crore (the new regime caps it at 25%). Marginal relief applies at each threshold. Then a 4% Health and Education Cess is added to tax plus surcharge.\n\n## Which regime should you pick?\n\nThe new regime wins for most people unless they have large deductions. A rough rule: if your old-regime deductions (beyond the standard deduction) add up to less than about ₹4-5 lakh at middle incomes, the new regime is usually cheaper. This calculator does the exact comparison with your numbers. Salaried employees can choose each year when filing the return; people with business income can switch back to the new regime only once.\n\n## Limits of this calculator\n\nIt covers resident individuals with salary or other normally-taxed income. It doesn't handle capital gains at special rates, agricultural income, or the alternative minimum tax. Use it to plan, and confirm with Form 16, AIS and the e-filing portal when you file. To work out HRA first, use the [HRA exemption calculator](/tools/hra-exemption-calculator/); to see monthly take-home pay, use the [salary calculator](/tools/salary-calculator/).",
+      "faq": [
+        {
+          "q": "Is income up to ₹12 lakh tax-free in FY 2026-27?",
+          "a": "In the new regime, yes: taxable income up to ₹12 lakh gets a rebate that brings tax to zero. With the ₹75,000 standard deduction, a salary up to ₹12.75 lakh pays no tax."
+        },
+        {
+          "q": "Which deductions are allowed in the new regime?",
+          "a": "Mainly the ₹75,000 standard deduction for salaried people and the employer's NPS contribution. 80C, 80D, HRA and home loan interest on a self-occupied house are old-regime only."
+        },
+        {
+          "q": "Did the 2026 Budget change the slabs?",
+          "a": "No. FY 2026-27 uses the same new-regime slabs, rebate and standard deduction as FY 2025-26, now under the Income-tax Act, 2025."
+        },
+        {
+          "q": "Is my salary information uploaded?",
+          "a": "No. The calculation runs entirely in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "Income Tax Department: e-filing portal",
+        "url": "https://www.incometax.gov.in/"
+      },
+      {
+        "label": "Union Budget 2026-27",
+        "url": "https://www.indiabudget.gov.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹15 lakh salary, no deductions",
+        "input": {
+          "income": 1500000
+        }
+      },
+      {
+        "name": "₹12.75 lakh salary pays no tax (new regime)",
+        "input": {
+          "income": 1275000
+        }
+      },
+      {
+        "name": "₹20 lakh with full old-regime deductions",
+        "input": {
+          "income": 2000000,
+          "deduction80C": 150000,
+          "deduction80D": 25000,
+          "hraExemption": 240000,
+          "homeLoanInterest": 200000
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "income": {
+          "default": 1500000,
+          "description": "Gross annual income in ₹ (salary before deductions)",
+          "type": "number",
+          "minimum": 0
+        },
+        "salaried": {
+          "default": true,
+          "description": "Salaried or pensioner (gets the standard deduction)",
+          "type": "boolean"
+        },
+        "age": {
+          "default": "below-60",
+          "description": "Age (changes old-regime slabs only)",
+          "type": "string",
+          "enum": [
+            "below-60",
+            "60-80",
+            "80-plus"
+          ]
+        },
+        "deduction80C": {
+          "default": 0,
+          "description": "Old regime: 80C investments (PF, PPF, ELSS…), up to ₹1.5 lakh",
+          "type": "number",
+          "minimum": 0
+        },
+        "deduction80D": {
+          "default": 0,
+          "description": "Old regime: 80D health insurance premium",
+          "type": "number",
+          "minimum": 0
+        },
+        "hraExemption": {
+          "default": 0,
+          "description": "Old regime: exempt HRA (use the HRA exemption calculator)",
+          "type": "number",
+          "minimum": 0
+        },
+        "homeLoanInterest": {
+          "default": 0,
+          "description": "Old regime: home loan interest, self-occupied, up to ₹2 lakh",
+          "type": "number",
+          "minimum": 0
+        },
+        "otherDeductions": {
+          "default": 0,
+          "description": "Old regime: other deductions (80E, 80G, 80TTA…)",
+          "type": "number",
+          "minimum": 0
+        },
+        "employerNps": {
+          "default": 0,
+          "description": "Employer's NPS contribution (deductible in both regimes)",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "better": {
+          "type": "string",
+          "enum": [
+            "new",
+            "old",
+            "same"
+          ],
+          "description": "Regime with the lower tax"
+        },
+        "saving": {
+          "type": "number",
+          "description": "Tax saved by choosing the better regime"
+        },
+        "newRegime": {
+          "type": "object",
+          "properties": {
+            "regime": {
+              "type": "string",
+              "enum": [
+                "new",
+                "old"
+              ]
+            },
+            "grossIncome": {
+              "type": "number"
+            },
+            "deductions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "taxableIncome": {
+              "type": "number"
+            },
+            "slabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "range": {
+                    "type": "string"
+                  },
+                  "rate": {
+                    "type": "string"
+                  },
+                  "tax": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "range",
+                  "rate",
+                  "tax"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "taxOnSlabs": {
+              "type": "number"
+            },
+            "rebate": {
+              "type": "number"
+            },
+            "surcharge": {
+              "type": "number"
+            },
+            "cess": {
+              "type": "number"
+            },
+            "totalTax": {
+              "type": "number"
+            },
+            "effectiveRate": {
+              "type": "number",
+              "description": "Total tax as % of gross income"
+            },
+            "monthlyTax": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "regime",
+            "grossIncome",
+            "deductions",
+            "taxableIncome",
+            "slabs",
+            "taxOnSlabs",
+            "rebate",
+            "surcharge",
+            "cess",
+            "totalTax",
+            "effectiveRate",
+            "monthlyTax"
+          ],
+          "additionalProperties": false
+        },
+        "oldRegime": {
+          "type": "object",
+          "properties": {
+            "regime": {
+              "type": "string",
+              "enum": [
+                "new",
+                "old"
+              ]
+            },
+            "grossIncome": {
+              "type": "number"
+            },
+            "deductions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "taxableIncome": {
+              "type": "number"
+            },
+            "slabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "range": {
+                    "type": "string"
+                  },
+                  "rate": {
+                    "type": "string"
+                  },
+                  "tax": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "range",
+                  "rate",
+                  "tax"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "taxOnSlabs": {
+              "type": "number"
+            },
+            "rebate": {
+              "type": "number"
+            },
+            "surcharge": {
+              "type": "number"
+            },
+            "cess": {
+              "type": "number"
+            },
+            "totalTax": {
+              "type": "number"
+            },
+            "effectiveRate": {
+              "type": "number",
+              "description": "Total tax as % of gross income"
+            },
+            "monthlyTax": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "regime",
+            "grossIncome",
+            "deductions",
+            "taxableIncome",
+            "slabs",
+            "taxOnSlabs",
+            "rebate",
+            "surcharge",
+            "cess",
+            "totalTax",
+            "effectiveRate",
+            "monthlyTax"
+          ],
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "taxYear": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "better",
+        "saving",
+        "newRegime",
+        "oldRegime",
+        "notes",
+        "taxYear"
       ],
       "additionalProperties": false
     }
@@ -14212,6 +15293,177 @@
     }
   },
   {
+    "id": "ppf-calculator",
+    "name": "PPF Calculator",
+    "short": "Public Provident Fund maturity with yearly deposits, the current 7.1% rate and extensions.",
+    "category": "india",
+    "keywords": [
+      "ppf calculator",
+      "public provident fund calculator",
+      "ppf maturity",
+      "ppf interest rate",
+      "ppf extension",
+      "ppf 15 years",
+      "tax free investment"
+    ],
+    "aliases": [
+      "ppf"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "yearly",
+    "related": [
+      "fd-rd-calculator",
+      "sip-calculator",
+      "income-tax-calculator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "PPF Calculator - maturity at 7.1%, with extensions",
+      "description": "Calculate Public Provident Fund maturity and tax-free interest from your yearly deposit at the current 7.1% rate, for 15 years or extended in 5-year blocks.",
+      "intro": "Enter your yearly PPF deposit to see the balance year by year and the tax-free maturity amount, at 7.1% or any rate you choose.",
+      "body": "## How PPF interest works\n\nThe Public Provident Fund is a government savings scheme with a **15-year** lock-in. You can deposit between ₹500 and ₹1.5 lakh in each financial year. Interest is compounded **annually**: it's calculated each month on the lowest balance between the 5th and the last day of the month, and credited on 31 March. If you deposit before 5 April, the deposit earns interest for all 12 months, which is what this calculator assumes.\n\nAt the **7.1%** rate notified for October-December 2026 (the rate hasn't changed since April 2020), ₹1.5 lakh a year for 15 years is ₹22.5 lakh invested and about **₹40.68 lakh** at maturity.\n\n## Why PPF is popular\n\n- **EEE tax status:** deposits qualify for the 80C deduction (old regime, within the ₹1.5 lakh limit), the interest is tax-free and the maturity amount is tax-free.\n- **Sovereign guarantee:** it's backed by the Government of India.\n- **Protection:** a PPF balance can't be attached by a court decree for debts.\n\nIn the new tax regime there's no 80C deduction, but the interest and maturity are still tax-free.\n\n## Extensions, loans and withdrawals\n\nAfter 15 years you can extend the account in **blocks of 5 years**, with or without fresh deposits, as many times as you like. From the 3rd to the 6th year you can take a loan against the balance; from the 7th year one partial withdrawal a year is allowed, up to 50% of the balance at the end of the 4th preceding year (or of the previous year, if that's lower).\n\n## Rates change\n\nThe government reviews small-savings rates every quarter, so the rate over 15 years will almost certainly move. Treat the result as an estimate at today's rate, or try a range. Compare with bank deposits using the [FD and RD calculator](/tools/fd-rd-calculator/) and with equity funds using the [SIP calculator](/tools/sip-calculator/).",
+      "faq": [
+        {
+          "q": "What is the PPF interest rate now?",
+          "a": "7.1% a year for October-December 2026, unchanged since April 2020. The government reviews it every quarter."
+        },
+        {
+          "q": "When should I deposit to earn the most interest?",
+          "a": "Before 5 April each year (or before the 5th of a month for monthly deposits), so the money counts in that month's minimum balance."
+        },
+        {
+          "q": "Is PPF maturity taxable?",
+          "a": "No. PPF is exempt at all three stages: deposits (80C, old regime), interest and maturity."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "National Savings Institute: PPF",
+        "url": "https://www.nsiindia.gov.in/"
+      },
+      {
+        "label": "Department of Economic Affairs: small savings rates",
+        "url": "https://dea.gov.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹1.5 lakh a year for 15 years at 7.1%",
+        "input": {
+          "yearly": 150000,
+          "rate": 7.1,
+          "years": 15
+        }
+      },
+      {
+        "name": "₹50,000 a year, extended to 25 years",
+        "input": {
+          "yearly": 50000,
+          "rate": 7.1,
+          "years": 25
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "yearly": {
+          "default": 150000,
+          "description": "Deposit per financial year in ₹ (₹500 to ₹1.5 lakh)",
+          "type": "number",
+          "minimum": 500,
+          "maximum": 150000
+        },
+        "rate": {
+          "default": 7.1,
+          "description": "Interest rate, % per year (7.1% for Oct-Dec 2026)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "years": {
+          "default": 15,
+          "description": "Years: 15, or more in 5-year extensions",
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 50
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "invested": {
+          "type": "number"
+        },
+        "interest": {
+          "type": "number"
+        },
+        "maturity": {
+          "type": "number"
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "deposit": {
+                "type": "number"
+              },
+              "interest": {
+                "type": "number"
+              },
+              "balance": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "year",
+              "deposit",
+              "interest",
+              "balance"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "invested",
+        "interest",
+        "maturity",
+        "schedule",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "protobuf-decoder",
     "name": "Protobuf Decoder",
     "short": "Decode protobuf bytes with or without a .proto file: hex, base64 or gRPC frames to JSON.",
@@ -15486,6 +16738,228 @@
     }
   },
   {
+    "id": "salary-calculator",
+    "name": "Salary Calculator (CTC to In-hand)",
+    "short": "Take-home pay from CTC after PF, professional tax and income tax, new or old regime.",
+    "category": "india",
+    "keywords": [
+      "salary calculator",
+      "ctc to in hand calculator",
+      "in hand salary calculator",
+      "take home salary calculator india",
+      "ctc calculator",
+      "net salary calculator",
+      "salary breakup"
+    ],
+    "aliases": [
+      "ctc",
+      "in-hand"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "ctc",
+    "related": [
+      "income-tax-calculator",
+      "hra-exemption-calculator",
+      "emi-calculator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Salary Calculator - CTC to in-hand salary India",
+      "description": "Convert your CTC to monthly in-hand salary: basic, employer and employee PF, gratuity, professional tax and income tax for FY 2026-27 in the new or old regime.",
+      "intro": "Enter your annual CTC to see your monthly take-home pay and where the rest goes: PF, professional tax and income tax.",
+      "body": "## From CTC to in-hand\n\nCost to Company is everything your employer spends on you, not what reaches your bank account. The calculator works it out in steps:\n\n1. **Remove employer costs** that never reach you as salary: the employer's PF contribution and, if included, gratuity (4.81% of basic). What's left is your **gross salary**.\n2. **Subtract your own deductions:** your PF contribution (the same as the employer's), professional tax, and income tax on the gross salary.\n3. Divide by 12 for the **monthly in-hand** amount.\n\nA ₹12 lakh CTC with 50% basic and PF capped at ₹1,800 a month has ₹21,600 of employer PF, a gross salary of ₹11,78,400, and no income tax in the new regime, because taxable income after the ₹75,000 standard deduction is under ₹12 lakh. After employee PF and ₹2,400 professional tax, that's about **₹96,200 a month**.\n\n## PF: capped or on full basic?\n\nEPF is 12% of basic + DA from both employee and employer. Many companies contribute only on the statutory wage ceiling of ₹15,000 a month, which caps each side at **₹1,800 a month**; others contribute 12% of the full basic. The second gives a bigger retirement corpus but less take-home pay. Check your offer letter or payslip and pick the matching option.\n\n## Professional tax\n\nProfessional tax is a state tax on employment, deducted monthly by your employer, with a maximum of ₹2,500 a year. Maharashtra, Karnataka, West Bengal, Tamil Nadu, Telangana and Gujarat levy it at different slabs; Delhi, Haryana, Uttar Pradesh and Rajasthan don't. Set it to 0 if your state has none.\n\n## Regime and deductions\n\nThe new regime is the default from FY 2026-27 and usually gives more take-home pay unless you claim large deductions. In the old regime, your employee PF counts toward the 80C limit, and you can add other deductions such as HRA exemption and insurance. Compare both with the [income tax calculator](/tools/income-tax-calculator/) and work out HRA with the [HRA exemption calculator](/tools/hra-exemption-calculator/).\n\nBonuses, joining bonuses, variable pay and reimbursements are often part of CTC but paid at other times, so your monthly credit can be lower than this estimate.",
+      "faq": [
+        {
+          "q": "What is the in-hand salary for ₹12 lakh CTC?",
+          "a": "About ₹96,200 a month in the new regime with 50% basic and PF capped at ₹1,800, because income tax is nil below ₹12.75 lakh of salary. It varies with your PF and salary structure."
+        },
+        {
+          "q": "Why is in-hand salary lower than CTC ÷ 12?",
+          "a": "CTC includes the employer's PF (and sometimes gratuity and variable pay), and your PF, professional tax and income tax are deducted from your salary."
+        },
+        {
+          "q": "Is employer PF part of my salary?",
+          "a": "It's part of CTC but goes to your EPF account, not your bank account, so it isn't in your monthly in-hand pay."
+        },
+        {
+          "q": "Is my salary uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "EPFO",
+        "url": "https://www.epfindia.gov.in/"
+      },
+      {
+        "label": "Income Tax Department",
+        "url": "https://www.incometax.gov.in/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹12 lakh CTC, new regime",
+        "input": {
+          "ctc": 1200000
+        }
+      },
+      {
+        "name": "₹25 lakh CTC, PF on full basic, new regime",
+        "input": {
+          "ctc": 2500000,
+          "pf": "12-percent-of-basic"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "ctc": {
+          "default": 1200000,
+          "description": "Annual CTC in ₹",
+          "type": "number",
+          "minimum": 0
+        },
+        "basicPercent": {
+          "default": 50,
+          "description": "Basic salary as % of CTC",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "pf": {
+          "default": "capped-at-1800",
+          "description": "Employee and employer PF: 12% of basic, 12% of ₹15,000 (₹1,800/month), or no PF",
+          "type": "string",
+          "enum": [
+            "12-percent-of-basic",
+            "capped-at-1800",
+            "none"
+          ]
+        },
+        "gratuityInCtc": {
+          "default": false,
+          "description": "CTC includes gratuity (4.81% of basic)",
+          "type": "boolean"
+        },
+        "professionalTax": {
+          "default": 2400,
+          "description": "Professional tax per year in ₹ (state-specific; ₹2,500 max)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2500
+        },
+        "regime": {
+          "default": "new",
+          "description": "Tax regime",
+          "type": "string",
+          "enum": [
+            "new",
+            "old"
+          ]
+        },
+        "oldRegimeDeductions": {
+          "default": 0,
+          "description": "Old regime: 80C (beyond your PF), 80D, HRA exemption and other deductions, per year",
+          "showWhen": {
+            "regime": [
+              "old"
+            ]
+          },
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "monthlyInHand": {
+          "type": "number"
+        },
+        "annualInHand": {
+          "type": "number"
+        },
+        "grossSalary": {
+          "type": "number",
+          "description": "CTC minus employer PF and gratuity"
+        },
+        "basic": {
+          "type": "number"
+        },
+        "employeePf": {
+          "type": "number"
+        },
+        "employerPf": {
+          "type": "number"
+        },
+        "gratuity": {
+          "type": "number"
+        },
+        "professionalTax": {
+          "type": "number"
+        },
+        "incomeTax": {
+          "type": "number"
+        },
+        "breakdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "yearly": {
+                "type": "number"
+              },
+              "monthly": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "item",
+              "yearly",
+              "monthly"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "monthlyInHand",
+        "annualInHand",
+        "grossSalary",
+        "basic",
+        "employeePf",
+        "employerPf",
+        "gratuity",
+        "professionalTax",
+        "incomeTax",
+        "breakdown",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "secret-generator",
     "name": "Password & Secret Generator",
     "short": "Generate passwords, API keys and hex or base64 secrets, with entropy in bits.",
@@ -15879,6 +17353,182 @@
         "results",
         "maxSatisfying",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "sip-calculator",
+    "name": "SIP Calculator (with Annual Step-up)",
+    "short": "Future value of a monthly SIP at an expected return, with an optional yearly step-up.",
+    "category": "india",
+    "keywords": [
+      "sip calculator",
+      "mutual fund sip calculator",
+      "step up sip calculator",
+      "sip returns",
+      "systematic investment plan",
+      "sip maturity",
+      "monthly investment calculator"
+    ],
+    "aliases": [
+      "sip"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "primary": "monthly",
+    "related": [
+      "ppf-calculator",
+      "fd-rd-calculator",
+      "emi-calculator",
+      "indian-number-format"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "SIP Calculator with step-up - mutual fund returns",
+      "description": "Estimate the future value of a monthly SIP from amount, expected return and years, with an optional annual step-up and a yearly table. Runs in your browser.",
+      "intro": "Enter your monthly SIP, expected annual return and period to see what it could grow to, with an optional yearly increase.",
+      "body": "## How SIP value is calculated\n\nA SIP invests a fixed amount every month, and each instalment compounds for the time it stays invested. With a monthly rate i = annual return ÷ 12 and n monthly instalments of P, invested at the start of each month:\n\n`FV = P × ((1 + i)^n − 1) ÷ i × (1 + i)`\n\n₹10,000 a month for 10 years at 12% is ₹12 lakh invested and about **₹23.2 lakh** at the end. This is the same convention fund houses and most Indian SIP calculators use; calculators that assume end-of-month investing show a slightly lower figure.\n\n## Step-up SIPs\n\nA step-up (or top-up) SIP raises the monthly amount by a fixed percentage each year, usually in line with salary increases. ₹5,000 a month stepped up by 10% a year for 15 years invests about ₹19.1 lakh in total, much more than a flat ₹5,000 SIP (₹9 lakh), and the later, larger instalments have less time to compound. The table shows the monthly amount, total invested and estimated value for each year.\n\n## Reading the result honestly\n\n- **Returns aren't fixed.** Equity funds have returned roughly 10-14% a year over long periods in India, but with years of losses along the way. Try a few rates, such as 8%, 10% and 12%, to see the range.\n- **Inflation** reduces what the final amount buys. At 6% inflation, ₹23 lakh in 10 years is worth about ₹13 lakh today.\n- **Tax:** equity fund gains held over 12 months are long-term capital gains, taxed at 12.5% above ₹1.25 lakh a year; shorter holdings are taxed at 20%. Debt fund gains are taxed at your slab rate.\n\n## SIP or lump sum?\n\nInvesting monthly spreads your purchases over many prices, which is called rupee cost averaging: you buy more units when prices are low and fewer when they're high. A lump sum invested at the start compounds for longer and usually ends higher in a rising market, but a SIP removes the risk of investing everything just before a fall, and it fits a monthly salary.\n\nFor guaranteed-return comparisons, see the [PPF calculator](/tools/ppf-calculator/) and the [FD and RD calculator](/tools/fd-rd-calculator/).",
+      "faq": [
+        {
+          "q": "What return should I assume for a SIP?",
+          "a": "Nobody knows future returns. Many planners use 10-12% for diversified equity funds over 10+ years and 6-7% for debt; try several rates to see the range."
+        },
+        {
+          "q": "What is a step-up SIP?",
+          "a": "A SIP whose monthly amount increases by a fixed percentage every year, for example 10%, so your investing keeps pace with income."
+        },
+        {
+          "q": "Why does another calculator show a different value?",
+          "a": "Some assume each instalment is invested at the end of the month instead of the start, or compound annually. The difference is small but grows with time."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The calculation runs in your browser."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "AMFI: SIP information for investors",
+        "url": "https://www.amfiindia.com/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "₹10,000 a month for 10 years at 12%",
+        "input": {
+          "monthly": 10000,
+          "annualReturn": 12,
+          "years": 10
+        }
+      },
+      {
+        "name": "₹5,000 a month, 10% step-up, 15 years at 12%",
+        "input": {
+          "monthly": 5000,
+          "annualReturn": 12,
+          "years": 15,
+          "stepUp": 10
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "monthly": {
+          "default": 10000,
+          "description": "Monthly investment in ₹",
+          "type": "number",
+          "minimum": 1
+        },
+        "annualReturn": {
+          "default": 12,
+          "description": "Expected return, % per year",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "years": {
+          "default": 10,
+          "description": "Investment period in years",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "stepUp": {
+          "default": 0,
+          "description": "Increase the SIP by this % every year (0 for a flat SIP)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "invested": {
+          "type": "number"
+        },
+        "returns": {
+          "type": "number",
+          "description": "Estimated gains"
+        },
+        "maturity": {
+          "type": "number",
+          "description": "Estimated value at the end"
+        },
+        "yearly": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "monthlySip": {
+                "type": "number"
+              },
+              "invested": {
+                "type": "number"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "year",
+              "monthlySip",
+              "invested",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "invested",
+        "returns",
+        "maturity",
+        "yearly",
+        "notes"
       ],
       "additionalProperties": false
     }

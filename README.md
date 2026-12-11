@@ -6,7 +6,7 @@
 
 ![Toolshed home page](docs/images/home.png)
 
-112 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
+120 tools for the things developers paste into random websites every day: JWTs, cron expressions, JSON, webhook signatures, hashes, certificates, .env files, SQL, regexes and more. Each tool is written once and works in three places:
 
 - **Website:** every tool runs in your browser. Nothing you paste is uploaded, and each tool page shows a live count of its network requests (0 for all but two tools, which look things up only when you ask).
 - **CLI:** `npx toolshed-cli <tool>` gives the same output in your terminal and scripts, with exit codes you can use in CI.
@@ -52,7 +52,7 @@ Cursor and other MCP clients:
 { "mcpServers": { "toolshed": { "command": "npx", "args": ["-y", "toolshed-mcp"] } } }
 ```
 
-By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 112 tools cost very little context. Options:
+By default the server registers three small tools, `search_tools`, `describe_tool` and `run_tool`, so all 120 tools cost very little context. Options:
 
 | Flag | What it does |
 |---|---|
@@ -77,7 +77,7 @@ Both packages need Node.js 20 or later.
 | **Text & Regex** | regex tester, text diff, case converter, string escape, Unicode inspector, Markdown table generator, slugify, word and character counter, line tools (sort, dedupe, trim), glob tester |
 | **Generators** | UUID v4 / v7 / ULID, fake data from a JSON Schema, QR codes, .gitignore generator and tester, ASCII tree from file paths |
 | **Files & PDF** | merge, split, rotate, reorder / delete pages, watermark, JPG / PNG to PDF, PDF info (all on your device; the CLI and MCP take file paths) |
-| **India** | GSTIN validator, PAN validator, IFSC lookup, UPI payment link and QR, UPI ID validator, E.164 phone formatter, lakh / crore formatting |
+| **India** | income tax (new vs old regime, FY 2026-27), GST, EMI, SIP, FD and RD, PPF, HRA exemption and CTC-to-in-hand salary calculators, GSTIN validator, PAN validator, IFSC lookup, UPI payment link and QR, UPI ID validator, E.164 phone formatter, lakh / crore formatting |
 
 The site also has reference pages built from the same tools: [cron schedules](https://toolshed.co.in/cron/), [HTTP status codes](https://toolshed.co.in/http-status/), [regex patterns](https://toolshed.co.in/regex/), [MIME types](https://toolshed.co.in/mime/) and [chmod modes](https://toolshed.co.in/chmod/).
 
