@@ -164,3 +164,19 @@ Done: monorepo, tool contract, registry gen/validation, golden/vector tests, CLI
 - [x] `src/content/regex.json` - ~60 patterns (email, URL, IPv4/6, UUID, semver, Indian mobile, PAN, GSTIN, pincode, IFSC…) with tests - 68 patterns, `/regex/` pages; snippets in JS/Python/Go/Java are compiled and run against every example
 - [x] `src/content/mime.json` - extension ↔ MIME - 96 extensions; the type data comes from mime-db through the new `mime-lookup` tool, `/mime/<ext>/` pages
 - [x] `src/content/chmod.json` - common modes - 48 modes with real uses (incl. setuid/setgid/sticky), `/chmod/<mode>/` pages; rare modes left to the calculator rather than thin pages
+
+## P2 - Files & agent discovery (2026-12-11)
+
+- [x] `pdf-merge` - Files & PDF · pure · heavy - merge PDFs in order (pdf-lib)
+- [x] `pdf-split` - Files & PDF · pure · heavy - ranges, every page, every N pages
+- [x] `pdf-rotate` - Files & PDF · pure · heavy - rotate all/listed/odd/even pages
+- [x] `pdf-organize` - Files & PDF · pure · heavy - reorder, delete, duplicate, reverse pages
+- [x] `pdf-watermark` - Files & PDF · pure · heavy - text watermark, centred or tiled
+- [x] `image-to-pdf` - Files & PDF · pure · heavy - JPG/PNG to PDF, fit or A4/Letter
+- [x] `pdf-info` - Files & PDF · pure · heavy - pages, sizes, metadata, version, encryption, form fields
+- [x] `transfer-time-calculator` - Encoding · pure - time, speed or size, with overhead
+- [ ] `pdf-to-image` - Files & PDF · browser - render pages to PNG/JPG
+  > blocked: needs pdf.js plus a canvas; the CLI and MCP have no canvas without a native dependency
+- [ ] `pdf-compress` - Files & PDF
+  > blocked: pdf-lib can't re-encode images, so real compression needs a different engine; won't ship a tool that barely shrinks files
+- [x] Agent skill at `/skill.md`, RFC 9727 `/.well-known/api-catalog`, MCP server card, per-client setup on /agents/
