@@ -1,5 +1,9 @@
 ## 2026-12-11
 
+- **Paste anything on the homepage.** A full-screen hero that recognises about 40 kinds of input (JWTs, cron, timestamps, JSON, certificates, colours, GSTIN…) and runs the right tool on your device.
+- **66 quick converters at short URLs**, each a working tool preset for one job with its own guide: [SHA-256](/sha256-generator/), [MD5](/md5-generator/) and other hash generators, [camelCase](/camelcase-converter/), [snake_case](/snake-case-converter/) and other case converters, [epoch to date](/epoch-to-date/) and [epoch to IST](/epoch-to-ist/), [MB to GB](/mb-to-gb/) and other size conversions, [px to rem](/px-to-rem/) and other CSS units, [hex to RGB](/hex-to-rgb/), [hex to OKLCH](/hex-to-oklch/), [CMYK to hex](/cmyk-to-hex/) and 17 more colour pairs, and [binary to decimal](/binary-to-decimal/) with every other base pair.
+- **Colour converter:** now also reads and writes Lab, LCH, HWB and CMYK, using the CSS Color 4 conversion matrices.
+
 - **New: PDF tools that never upload your files** (new "Files & PDF" category).
   - **New:** Merge PDF. Combine PDFs in the order you choose, pages copied without re-rendering.
   - **New:** Split PDF. By ranges, every page, or every N pages, with zero-padded file names.

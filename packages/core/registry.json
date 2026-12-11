@@ -1992,7 +1992,7 @@
   {
     "id": "color-converter",
     "name": "Color Converter & Contrast Checker",
-    "short": "Convert colors between hex, RGB, HSL and OKLCH, and check WCAG contrast.",
+    "short": "Convert colours between hex, RGB, HSL, HWB, Lab, LCH, OKLCH and CMYK; check contrast.",
     "category": "encoding",
     "keywords": [
       "color converter",
@@ -2002,7 +2002,9 @@
       "hsl to hex",
       "contrast checker",
       "wcag contrast ratio",
-      "oklch converter"
+      "oklch converter",
+      "hex to cmyk",
+      "lab color converter"
     ],
     "aliases": [
       "color",
@@ -2024,7 +2026,7 @@
       "title": "Color Converter - hex, RGB, HSL, OKLCH and contrast",
       "description": "Convert any CSS color between hex, RGB, HSL, OKLCH and OKLab, see its name, and check WCAG contrast against white, black or your background. Runs locally.",
       "intro": "Paste a color in any CSS format to get it in every other format, plus its WCAG contrast ratio against white, black and an optional background. Everything is computed in your browser.",
-      "body": "## Formats\n\nThe converter reads every color syntax CSS supports for sRGB and OKLab colors:\n\n- **Hex**: `#rgb`, `#rgba`, `#rrggbb` and `#rrggbbaa`.\n- **rgb() and hsl()**, in both the legacy comma syntax (`rgb(124, 156, 255)`) and the modern space syntax with an optional slash alpha (`rgb(124 156 255 / 50%)`).\n- **hwb()**, **oklab()** and **oklch()**, with percentages, `deg`, `turn` and `rad` units and `none` components.\n- **The 148 CSS named colors**, such as `rebeccapurple`, and `transparent`.\n\nThe output gives hex, rgb(), hsl(), oklch() and oklab(), plus the CSS name when the color matches one exactly.\n\n## Why OKLCH\n\nOKLCH describes a color by lightness, chroma and hue in a perceptually uniform space: two colors with the same L look equally light, which isn't true in HSL (`hsl(60 100% 50%)` yellow looks far lighter than `hsl(240 100% 50%)` blue). That makes OKLCH good for design tokens and palettes: change L for lighter and darker steps, keep C and H, and the steps look even. All current browsers support `oklch()`.\n\nOKLCH can describe colors outside the sRGB gamut. When you enter one, the tool warns you and shows the nearest sRGB color for hex, RGB and HSL, while the OKLCH and OKLab values keep the original.\n\n## Contrast checking\n\nThe contrast ratio is calculated with the WCAG 2.2 formula from relative luminance, from 1:1 (identical) to 21:1 (black on white). WCAG level AA needs **4.5:1** for normal text and **3:1** for large text (24px, or 18.66px bold) and UI components; AAA needs 7:1 and 4.5:1. Translucent colors are placed over each background first, as a browser would draw them.\n\nThe tool always checks against white and black, which tells you which text color works on top of this color; add a background to check a specific pair.\n\n## Precision\n\nConversions use the reference OKLab matrices from Björn Ottosson, who designed the space, and the sRGB transfer function from IEC 61966-2-1, the same math browsers use. Values are rounded for display: 2 decimal places for percentages and hue, 4 for chroma and OKLab a and b.",
+      "body": "## Formats\n\nThe converter reads every color syntax CSS supports for sRGB and OKLab colors:\n\n- **Hex**: `#rgb`, `#rgba`, `#rrggbb` and `#rrggbbaa`.\n- **rgb() and hsl()**, in both the legacy comma syntax (`rgb(124, 156, 255)`) and the modern space syntax with an optional slash alpha (`rgb(124 156 255 / 50%)`).\n- **hwb()**, **lab()**, **lch()**, **oklab()** and **oklch()**, with percentages, `deg`, `turn` and `rad` units and `none` components.\n- **cmyk()** (or `device-cmyk()`), as percentages: `cmyk(0% 50% 100% 0%)` or `cmyk(0, 50, 100, 0)`.\n- **The 148 CSS named colors**, such as `rebeccapurple`, and `transparent`.\n\nThe output gives hex, rgb(), hsl(), hwb(), lab(), lch(), oklch(), oklab() and CMYK, plus the CSS name when the color matches one exactly.\n\n## Lab, LCH and CMYK\n\n`lab()` and `lch()` are CIE Lab and its polar form, with the D50 white point that CSS Color 4 specifies, so the values match what browsers and design tools such as Figma's color picker report. The conversion goes sRGB → linear light → XYZ D65 → Bradford adaptation to D50 → Lab, using the matrices from the CSS Color 4 specification. CMYK is the plain device formula (K = 1 − max(R, G, B)) that most design tools show for screen colors; it isn't a print conversion, because real CMYK depends on the paper and press profile.\n\n## Why OKLCH\n\nOKLCH describes a color by lightness, chroma and hue in a perceptually uniform space: two colors with the same L look equally light, which isn't true in HSL (`hsl(60 100% 50%)` yellow looks far lighter than `hsl(240 100% 50%)` blue). That makes OKLCH good for design tokens and palettes: change L for lighter and darker steps, keep C and H, and the steps look even. All current browsers support `oklch()`.\n\nOKLCH can describe colors outside the sRGB gamut. When you enter one, the tool warns you and shows the nearest sRGB color for hex, RGB and HSL, while the OKLCH and OKLab values keep the original.\n\n## Contrast checking\n\nThe contrast ratio is calculated with the WCAG 2.2 formula from relative luminance, from 1:1 (identical) to 21:1 (black on white). WCAG level AA needs **4.5:1** for normal text and **3:1** for large text (24px, or 18.66px bold) and UI components; AAA needs 7:1 and 4.5:1. Translucent colors are placed over each background first, as a browser would draw them.\n\nThe tool always checks against white and black, which tells you which text color works on top of this color; add a background to check a specific pair.\n\n## Precision\n\nConversions use the reference OKLab matrices from Björn Ottosson, who designed the space, and the sRGB transfer function from IEC 61966-2-1, the same math browsers use. Values are rounded for display: 2 decimal places for percentages and hue, 4 for chroma and OKLab a and b.",
       "faq": [
         {
           "q": "How do I convert hex to RGB?",
@@ -2068,7 +2070,7 @@
       "properties": {
         "color": {
           "type": "string",
-          "description": "A CSS color: hex, rgb(), hsl(), hwb(), oklab(), oklch() or a name",
+          "description": "A colour: hex, rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), cmyk() or a CSS name",
           "widget": "text",
           "placeholder": "#7c9cff"
         },
@@ -2105,6 +2107,21 @@
         },
         "oklab": {
           "type": "string"
+        },
+        "hwb": {
+          "type": "string"
+        },
+        "lab": {
+          "type": "string",
+          "description": "CIE Lab (D50), as CSS lab()"
+        },
+        "lch": {
+          "type": "string",
+          "description": "CIE LCH (D50), as CSS lch()"
+        },
+        "cmyk": {
+          "type": "string",
+          "description": "Naive device CMYK (no colour profile)"
         },
         "name": {
           "type": [
@@ -2167,6 +2184,10 @@
         "hsl",
         "oklch",
         "oklab",
+        "hwb",
+        "lab",
+        "lch",
+        "cmyk",
         "name",
         "inputFormat",
         "swatchSvg",

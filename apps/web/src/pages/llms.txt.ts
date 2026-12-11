@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { CATEGORIES, meta } from "../lib/data";
+import { INTENT_GROUPS } from "../lib/intent-pages";
 
 export const GET: APIRoute = ({ site }) => {
   const base = site?.href.replace(/\/$/, "") ?? "";
@@ -20,6 +21,9 @@ export const GET: APIRoute = ({ site }) => {
     for (const t of tools) lines.push(`- [${t.name}](${base}/tools/${t.id}.md): ${t.short} (id: \`${t.id}\`)`);
     lines.push("");
   }
+  lines.push("## Quick converters", "", "Single-purpose pages built on the tools above, each preset for one job:", "");
+  for (const g of INTENT_GROUPS) lines.push(`- ${g.group}: ${g.pages.map((p) => `[${p.name}](${base}/${p.slug}/)`).join(", ")}`);
+  lines.push("");
   lines.push(
     "## Optional",
     "",

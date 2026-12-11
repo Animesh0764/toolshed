@@ -3,6 +3,7 @@ import { categoryName } from "@toolshed/core";
 import { ToolWorkspace } from "@toolshed/ui";
 import Base from "../../layouts/Base.astro";
 import { md, meta, SITE_NAME, shippedRelated, toolPageData, workspaceTool } from "../../lib/data";
+import { intentsForTool } from "../../lib/intent-pages";
 
 export function getStaticPaths() {
   return meta.map((m) => ({ params: { slug: m.id }, props: { m } }));
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const { m } = Astro.props;
 const { fields, initialResult } = await toolPageData(m.id);
 const related = shippedRelated(m);
+const quick = intentsForTool(m.id);
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
 const url = `${site}/tools/${m.id}/`;
 const cliName = m.aliases[0] ?? m.id;
@@ -73,6 +75,16 @@ const jsonLd = [
       <article class="prose-ts" set:html={md(m.seo.body)} />
 
       <aside class="flex flex-col gap-8 text-[13px]">
+        {quick.length > 0 && (
+          <section>
+            <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Quick converters</h2>
+            <ul class="flex flex-wrap gap-1.5">
+              {quick.map((q) => (
+                <li><a href={`/${q.slug}/`} class="tap inline-flex rounded-md border border-line px-2 py-0.5 text-[12px] text-dim hover:border-accent hover:text-fg">{q.name}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
         {related.length > 0 && (
           <section>
             <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Related tools</h2>

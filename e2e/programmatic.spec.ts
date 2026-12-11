@@ -142,3 +142,35 @@ test("mime index links every extension", async ({ page }) => {
   await page.goto("/mime/");
   await expect(page.locator('main a[href^="/mime/"][href$="/"]')).toHaveCount(list.length);
 });
+
+// Intent pages: one from each group, prefilled with the page's preset, live, no data requests.
+const intents = [
+  ["sha256-generator", "hash-generator", "dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f"],
+  ["snake-case-converter", "case-converter", "user_account_id"],
+  ["epoch-to-ist", "timestamp-converter", "2026-12-10"],
+  ["mb-to-gb", "byte-size-converter", "1.5 GB"],
+  ["px-to-rem", "css-unit-converter", "1.5rem"],
+  ["hex-to-oklch", "color-converter", "oklch(50.19% 0.1954 268.09)"],
+  ["binary-to-decimal", "number-base", "42"],
+] as const;
+for (const [slug, tool, expected] of intents) {
+  test(`intent page /${slug}/: preset result, 0 requests, structured data`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    page.on("pageerror", (e) => errors.push(e.message));
+    const requests: string[] = [];
+    page.on(
+      "request",
+      (r) => ["fetch", "xhr"].includes(r.resourceType()) && !r.url().endsWith("/search-index.json") && requests.push(r.url()),
+    );
+    await page.goto(`/${slug}/`);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(`[data-tool="${tool}"]`)).toContainText(expected);
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = ld.flatMap((s) => [JSON.parse(s)].flat().map((x: { "@type": string }) => x["@type"]));
+    expect(types).toEqual(expect.arrayContaining(["SoftwareApplication", "FAQPage", "BreadcrumbList"]));
+    expect(requests).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

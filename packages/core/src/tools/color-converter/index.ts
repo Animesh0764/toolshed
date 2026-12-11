@@ -9,7 +9,10 @@ import {
   over,
   parseColor,
   type Rgba,
+  rgbToCmyk,
   rgbToHsl,
+  rgbToHwb,
+  rgbToLab,
   rgbToOklab,
   round,
   to255,
@@ -36,7 +39,7 @@ function check(fg: Rgba, bg: Rgba, against: string) {
 export default defineTool({
   id: "color-converter",
   name: "Color Converter & Contrast Checker",
-  short: "Convert colors between hex, RGB, HSL and OKLCH, and check WCAG contrast.",
+  short: "Convert colours between hex, RGB, HSL, HWB, Lab, LCH, OKLCH and CMYK; check contrast.",
   category: "encoding",
   keywords: [
     "color converter",
@@ -47,13 +50,15 @@ export default defineTool({
     "contrast checker",
     "wcag contrast ratio",
     "oklch converter",
+    "hex to cmyk",
+    "lab color converter",
   ],
   aliases: ["color", "colour"],
   runtime: "pure",
   input: z.object({
     color: z
       .string()
-      .describe("A CSS color: hex, rgb(), hsl(), hwb(), oklab(), oklch() or a name")
+      .describe("A colour: hex, rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), cmyk() or a CSS name")
       .meta({ widget: "text", placeholder: "#7c9cff" }),
     background: z
       .string()
@@ -68,6 +73,10 @@ export default defineTool({
     hsl: z.string(),
     oklch: z.string(),
     oklab: z.string(),
+    hwb: z.string(),
+    lab: z.string().describe("CIE Lab (D50), as CSS lab()"),
+    lch: z.string().describe("CIE LCH (D50), as CSS lch()"),
+    cmyk: z.string().describe("Naive device CMYK (no colour profile)"),
     name: z.string().nullable(),
     inputFormat: z.string(),
     swatchSvg: z.string(),
@@ -94,19 +103,23 @@ export default defineTool({
         return parseColor(s);
       } catch (e) {
         throw new ToolError("parse_error", `Couldn't read the ${what} "${s.trim()}": ${(e as Error).message}.`, {
-          hint: "Use hex (#rgb, #rrggbb, #rrggbbaa), rgb(), hsl(), hwb(), oklab(), oklch() or a CSS color name.",
+          hint: "Use hex (#rgb, #rrggbb, #rrggbbaa), rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), cmyk() or a CSS color name.",
         });
       }
     };
     const { rgba: raw, format } = parse(color, "color");
     const warnings: string[] = [];
+    if (format === "cmyk")
+      warnings.push(
+        "CMYK was converted with the simple formula, without a print profile. Printed colours depend on the paper and press profile (for example FOGRA39 or GRACoL), so treat this as a screen preview.",
+      );
     if (!inGamut(raw))
       warnings.push(
         "This color is outside the sRGB gamut, so hex, RGB and HSL show the nearest sRGB color (clipped). Browsers on wide-gamut screens can show the original OKLCH/OKLab value.",
       );
     const c = clampRgb(raw);
     const alpha = c.a < 1;
-    const [L, A, B] = rgbToOklab(format === "oklch" || format === "oklab" ? raw : c);
+    const [L, A, B] = rgbToOklab(format === "oklch" || format === "oklab" || format === "lab" || format === "lch" ? raw : c);
     const C = Math.sqrt(A * A + B * B);
     let H = (Math.atan2(B, A) * 180) / Math.PI;
     if (H < 0) H += 360;
@@ -121,6 +134,18 @@ export default defineTool({
     const slashA = alpha ? ` / ${a}` : "";
     const oklch = `oklch(${pct(L * 100)} ${round(C, 4)} ${achromatic ? 0 : round(H, 2)}${slashA})`;
     const oklab = `oklab(${pct(L * 100)} ${round(A, 4)} ${round(B, 4)}${slashA})`;
+    const wide = format === "oklch" || format === "oklab" || format === "lab" || format === "lch";
+    const [lL, la, lb] = rgbToLab(wide ? raw : c);
+    const lC = Math.sqrt(la * la + lb * lb);
+    let lH = (Math.atan2(lb, la) * 180) / Math.PI;
+    if (lH < 0) lH += 360;
+    const lab = `lab(${pct(lL)} ${round(la, 2)} ${round(lb, 2)}${slashA})`;
+    const lch = `lch(${pct(lL)} ${round(lC, 2)} ${lC < 0.0015 ? 0 : round(lH, 2)}${slashA})`;
+    const [hh, ww, bb] = rgbToHwb(c);
+    const hwb = `hwb(${round(hh, 1)} ${pct(ww)} ${pct(bb)}${slashA})`;
+    const cmyk = `cmyk(${rgbToCmyk(c)
+      .map((v) => pct(v))
+      .join(" ")})`;
     const plainHex = hex.slice(1, 7);
     const name = alpha ? null : (Object.keys(NAMED).find((n) => NAMED[n] === plainHex && !n.includes("grey")) ?? null);
 
@@ -152,6 +177,10 @@ export default defineTool({
       hsl,
       oklch,
       oklab,
+      hwb,
+      lab,
+      lch,
+      cmyk,
       name,
       inputFormat: format,
       swatchSvg,
@@ -200,10 +229,15 @@ The converter reads every color syntax CSS supports for sRGB and OKLab colors:
 
 - **Hex**: \`#rgb\`, \`#rgba\`, \`#rrggbb\` and \`#rrggbbaa\`.
 - **rgb() and hsl()**, in both the legacy comma syntax (\`rgb(124, 156, 255)\`) and the modern space syntax with an optional slash alpha (\`rgb(124 156 255 / 50%)\`).
-- **hwb()**, **oklab()** and **oklch()**, with percentages, \`deg\`, \`turn\` and \`rad\` units and \`none\` components.
+- **hwb()**, **lab()**, **lch()**, **oklab()** and **oklch()**, with percentages, \`deg\`, \`turn\` and \`rad\` units and \`none\` components.
+- **cmyk()** (or \`device-cmyk()\`), as percentages: \`cmyk(0% 50% 100% 0%)\` or \`cmyk(0, 50, 100, 0)\`.
 - **The 148 CSS named colors**, such as \`rebeccapurple\`, and \`transparent\`.
 
-The output gives hex, rgb(), hsl(), oklch() and oklab(), plus the CSS name when the color matches one exactly.
+The output gives hex, rgb(), hsl(), hwb(), lab(), lch(), oklch(), oklab() and CMYK, plus the CSS name when the color matches one exactly.
+
+## Lab, LCH and CMYK
+
+\`lab()\` and \`lch()\` are CIE Lab and its polar form, with the D50 white point that CSS Color 4 specifies, so the values match what browsers and design tools such as Figma's color picker report. The conversion goes sRGB → linear light → XYZ D65 → Bradford adaptation to D50 → Lab, using the matrices from the CSS Color 4 specification. CMYK is the plain device formula (K = 1 − max(R, G, B)) that most design tools show for screen colors; it isn't a print conversion, because real CMYK depends on the paper and press profile.
 
 ## Why OKLCH
 

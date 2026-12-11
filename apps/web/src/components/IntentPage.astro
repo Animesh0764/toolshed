@@ -1,0 +1,78 @@
+---
+import type { FieldInfo, RunResult } from "@toolshed/core";
+import { ToolWorkspace, type WorkspaceTool } from "@toolshed/ui";
+import { md } from "../lib/data";
+import type { IntentPage } from "../lib/intent-pages";
+
+interface Props {
+  page: IntentPage;
+  tool: WorkspaceTool & { short: string };
+  fields: FieldInfo[];
+  initialResult?: RunResult;
+  siblings: IntentPage[];
+}
+const { page, tool, fields, initialResult, siblings } = Astro.props;
+const cliName = tool.aliases[0] ?? tool.id;
+---
+<div class="mx-auto max-w-[1240px] px-4">
+  <nav aria-label="Breadcrumb" class="pt-6 text-[12.5px] text-faint">
+    <a href="/" class="hover:text-fg">Tools</a>
+    <span class="mx-1.5">/</span>
+    <a href={`/tools/${tool.id}/`} class="hover:text-fg">{tool.name}</a>
+  </nav>
+  <div class="flex flex-wrap items-end justify-between gap-3 pb-4 pt-2">
+    <div class="flex flex-col gap-1.5">
+      <h1 class="text-[22px] font-semibold tracking-tight">{page.h1}</h1>
+      <p class="max-w-[80ch] text-[14px] text-dim">{page.intro}</p>
+    </div>
+    <div class="font-mono text-[12px] text-faint" title="Also available in the CLI">$ toolshed {cliName}</div>
+  </div>
+
+  <ToolWorkspace client:load tool={tool} fields={fields} initialResult={initialResult} initialInput={page.input} />
+
+  <div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <article class="prose-ts" set:html={md(page.body)} />
+    <aside class="flex flex-col gap-8 text-[13px]">
+      <section>
+        <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">{page.group}</h2>
+        <ul class="flex flex-col">
+          {siblings.map((s) => (
+            <li>
+              <a
+                href={`/${s.slug}/`}
+                aria-current={s.slug === page.slug ? "page" : undefined}
+                class:list={["tap -mx-2 block rounded-md px-2 py-1 hover:bg-elev", s.slug === page.slug ? "text-fg" : "text-dim hover:text-fg"]}
+              >{s.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">Full tool</h2>
+        <a href={`/tools/${tool.id}/`} class="group -mx-2 flex flex-col rounded-md px-2 py-1.5 hover:bg-elev">
+          <span class="text-fg">{tool.name}</span>
+          <span class="text-[12px] text-dim">{tool.short}</span>
+        </a>
+      </section>
+      <section>
+        <h2 class="mb-2 text-[11px] font-medium uppercase tracking-wider text-faint">In your terminal</h2>
+        <pre class="code-block">npx toolshed-cli {cliName} --help</pre>
+        <p class="mt-2 text-dim">Or let your agent call it over <a class="link" href="/agents/">MCP</a>.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="mt-14 max-w-[72ch]" aria-labelledby="faq">
+    <h2 id="faq" class="mb-4 text-[17px] font-semibold">FAQ</h2>
+    <div class="flex flex-col divide-y divide-line border-y border-line">
+      {page.faq.map((f) => (
+        <details class="group py-3">
+          <summary class="cursor-pointer list-none text-[14px] text-fg marker:hidden">
+            <span class="mr-2 inline-block text-faint transition-transform duration-150 group-open:rotate-90">›</span>{f.q}
+          </summary>
+          <p class="mt-2 pl-5 text-[14px] leading-relaxed text-dim">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</div>

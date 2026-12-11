@@ -87,6 +87,72 @@ function hwbToRgb(h: number, w: number, bl: number, a: number): Rgba {
   return { r: r * k + w, g: g * k + w, b: b * k + w, a };
 }
 
+type M3 = [[number, number, number], [number, number, number], [number, number, number]];
+const mul = (m: M3, [x, y, z]: [number, number, number]): [number, number, number] =>
+  m.map((r) => r[0] * x + r[1] * y + r[2] * z) as [number, number, number];
+
+// CSS Color 4 sample code (w3.org/TR/css-color-4/#color-conversion-code): sRGB ↔ XYZ D65, Bradford D65 ↔ D50.
+const LIN_SRGB_TO_XYZ: M3 = [
+  [0.41239079926595934, 0.357584339383878, 0.1804807884018343],
+  [0.21263900587151027, 0.715168678767756, 0.07219231536073371],
+  [0.01933081871559182, 0.11919477979462598, 0.9505321522496607],
+];
+const XYZ_TO_LIN_SRGB: M3 = [
+  [3.2409699419045226, -1.537383177570094, -0.4986107602930034],
+  [-0.9692436362808796, 1.8759675015077202, 0.04155505740717559],
+  [0.05563007969699366, -0.20397695888897652, 1.0569715142428786],
+];
+const D65_TO_D50: M3 = [
+  [1.0479298208405488, 0.022946793341019088, -0.05019222954313557],
+  [0.029627815688159344, 0.990434484573249, -0.01707382502938514],
+  [-0.009243058152591178, 0.015055144896577895, 0.7518742899580008],
+];
+const D50_TO_D65: M3 = [
+  [0.9554734527042182, -0.023098536874261423, 0.0632593086610217],
+  [-0.028369706963208136, 1.0099954580058226, 0.021041398966943008],
+  [0.012314001688319899, -0.020507696433477912, 1.3303659366080753],
+];
+const D50_WHITE: [number, number, number] = [0.3457 / 0.3585, 1, (1 - 0.3457 - 0.3585) / 0.3585];
+const EPS = 216 / 24389;
+const KAPPA = 24389 / 27;
+
+/** CIE Lab (D50, as CSS lab() uses): L 0–100, a and b unbounded. */
+export function rgbToLab({ r, g, b }: Rgba): [number, number, number] {
+  const xyz = mul(D65_TO_D50, mul(LIN_SRGB_TO_XYZ, [toLinear(r), toLinear(g), toLinear(b)]));
+  const f = xyz.map((v, i) => {
+    const t = v / (D50_WHITE[i] as number);
+    return t > EPS ? Math.cbrt(t) : (KAPPA * t + 16) / 116;
+  }) as [number, number, number];
+  return [116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])];
+}
+
+export function labToRgb(L: number, A: number, B: number, a = 1): Rgba {
+  const fy = (L + 16) / 116;
+  const fx = A / 500 + fy;
+  const fz = fy - B / 200;
+  const xyz50: [number, number, number] = [
+    (fx ** 3 > EPS ? fx ** 3 : (116 * fx - 16) / KAPPA) * D50_WHITE[0],
+    (L > KAPPA * EPS ? fy ** 3 : L / KAPPA) * D50_WHITE[1],
+    (fz ** 3 > EPS ? fz ** 3 : (116 * fz - 16) / KAPPA) * D50_WHITE[2],
+  ];
+  const [lr, lg, lb] = mul(XYZ_TO_LIN_SRGB, mul(D50_TO_D65, xyz50));
+  return { r: fromLinear(lr), g: fromLinear(lg), b: fromLinear(lb), a };
+}
+
+export function rgbToHwb(c: Rgba): [number, number, number] {
+  const [h] = rgbToHsl(c);
+  const w = Math.min(c.r, c.g, c.b);
+  const bl = 1 - Math.max(c.r, c.g, c.b);
+  return [h, w * 100, bl * 100];
+}
+
+/** Naive device CMYK (no ICC profile), the formula most design tools show for screen colours. */
+export function rgbToCmyk({ r, g, b }: Rgba): [number, number, number, number] {
+  const k = 1 - Math.max(r, g, b);
+  if (k >= 1) return [0, 0, 0, 100];
+  return [((1 - r - k) / (1 - k)) * 100, ((1 - g - k) / (1 - k)) * 100, ((1 - b - k) / (1 - k)) * 100, k * 100];
+}
+
 /** Number with optional %, deg, turn, rad or grad, or "none" (treated as 0). */
 function num(tok: string, pctScale: number, kind: "plain" | "angle" = "plain"): number {
   if (tok === "none") return 0;
@@ -103,7 +169,7 @@ function num(tok: string, pctScale: number, kind: "plain" | "angle" = "plain"): 
   return v;
 }
 
-export type InputFormat = "hex" | "rgb" | "hsl" | "hwb" | "oklab" | "oklch" | "named";
+export type InputFormat = "hex" | "rgb" | "hsl" | "hwb" | "lab" | "lch" | "oklab" | "oklch" | "cmyk" | "named";
 
 export function parseColor(input: string): { rgba: Rgba; format: InputFormat } {
   const s = input.trim().toLowerCase().replace(/;$/, "");
@@ -116,9 +182,27 @@ export function parseColor(input: string): { rgba: Rgba; format: InputFormat } {
     const n = (i: number) => Number.parseInt(h.slice(i, i + 2), 16) / 255;
     return { rgba: { r: n(0), g: n(2), b: n(4), a: h.length === 8 ? n(6) : 1 }, format: "hex" };
   }
-  const fn = /^(rgba?|hsla?|hwb|oklab|oklch)\(\s*(.*)\s*\)$/.exec(s);
+  const cmyk = /^(?:device-)?cmyk\(\s*(.*)\s*\)$/.exec(s);
+  if (cmyk) {
+    const parts = (cmyk[1] as string).split(/[\s,/]+/).filter(Boolean);
+    if (parts.length !== 4) throw new Error("cmyk() needs 4 values");
+    // Bare numbers are percentages (cmyk(0, 50, 100, 0)); fractions below 1 with a dot (0.5) are read as 0–1.
+    const [c, m, y, k] = parts.map((p) => {
+      const v = /%$/.test(p) ? num(p, 1) : Number(p) <= 1 && p.includes(".") ? num(p, 1) : num(p, 1) / 100;
+      return clamp01(v);
+    }) as [number, number, number, number];
+    return { rgba: { r: (1 - c) * (1 - k), g: (1 - m) * (1 - k), b: (1 - y) * (1 - k), a: 1 }, format: "cmyk" };
+  }
+  const fn = /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*(.*)\s*\)$/.exec(s);
   if (!fn) throw new Error("not a recognised colour");
-  const name = (fn[1] as string).replace(/a$/, "") as "rgb" | "hsl" | "hwb" | "oklab" | "oklch";
+  const name = (fn[1] === "rgba" || fn[1] === "hsla" ? (fn[1] as string).slice(0, 3) : fn[1]) as
+    | "rgb"
+    | "hsl"
+    | "hwb"
+    | "lab"
+    | "lch"
+    | "oklab"
+    | "oklch";
   const body = fn[2] as string;
   const [main = "", alphaSlash] = body.split("/").map((x) => x.trim());
   let toks = main.includes(",") ? main.split(",").map((x) => x.trim()) : main.split(/\s+/);
@@ -143,6 +227,14 @@ export function parseColor(input: string): { rgba: Rgba; format: InputFormat } {
         rgba: hwbToRgb(((num(t0, 360, "angle") % 360) + 360) % 360, clamp01(num(t1, 100) / 100), clamp01(num(t2, 100) / 100), a),
         format: "hwb",
       };
+    case "lab":
+      return { rgba: labToRgb(num(t0, 100), num(t1, 125), num(t2, 125), a), format: "lab" };
+    case "lch": {
+      const L = num(t0, 100);
+      const C = Math.max(0, num(t1, 150));
+      const H = (num(t2, 360, "angle") * Math.PI) / 180;
+      return { rgba: labToRgb(L, C * Math.cos(H), C * Math.sin(H), a), format: "lch" };
+    }
     case "oklab":
       return { rgba: oklabToRgb(num(t0, 1), num(t1, 0.4), num(t2, 0.4), a), format: "oklab" };
     case "oklch": {

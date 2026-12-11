@@ -106,3 +106,46 @@ describe("color-converter", () => {
     expect((await out("#777777")).contrast[0]).toMatchObject({ against: "white", aaNormal: false, aaLarge: true });
   });
 });
+
+describe("color-converter: Lab, LCH, HWB, CMYK", () => {
+  const conv = async (color: string) => {
+    const r = await runTool(tool, { color }, createFixedContext());
+    if (!r.ok) throw new Error(r.error.message);
+    return r.output as { hex: string; lab: string; lch: string; hwb: string; cmyk: string; inputFormat: string };
+  };
+
+  it("sRGB red matches the CSS Color 4 Lab/LCH values (D50)", async () => {
+    const o = await conv("#ff0000");
+    // css-color-4 §9: red is lab(54.29% 80.8 69.89) / lch(54.29% 106.84 40.85) to 2 decimals.
+    expect(o.lab).toMatch(/^lab\(54\.29% 80\.8\d? 69\.8\d\)$/);
+    expect(o.lch).toMatch(/^lch\(54\.29% 106\.8\d 40\.8\d\)$/);
+    expect(o.hwb).toBe("hwb(0 0% 0%)");
+    expect(o.cmyk).toBe("cmyk(0% 100% 100% 0%)");
+  });
+
+  it("white and black are the Lab endpoints", async () => {
+    expect((await conv("#fff")).lab).toBe("lab(100% 0 0)");
+    expect((await conv("#000")).lab).toBe("lab(0% 0 0)");
+    expect((await conv("#000")).cmyk).toBe("cmyk(0% 0% 0% 100%)");
+  });
+
+  it.each(["#7c9cff", "#3654d1", "#137347", "#bf2d33", "#808080"])(
+    "round-trips %s through lab(), lch() and cmyk()",
+    async (hex) => {
+      const o = await conv(hex);
+      expect((await conv(o.lab)).hex).toBe(hex);
+      expect((await conv(o.lch)).hex).toBe(hex);
+      expect((await conv(o.cmyk)).hex).toBe(hex);
+      expect((await conv(o.hwb)).hex).toBe(hex);
+    },
+  );
+
+  it("reads cmyk() with bare percentages and warns that it's unprofiled", async () => {
+    const r = await runTool(tool, { color: "cmyk(0, 50, 100, 0)" }, createFixedContext());
+    if (!r.ok) throw new Error(r.error.message);
+    const o = r.output as { hex: string; inputFormat: string; warnings: string[] };
+    expect(o.hex).toBe("#ff8000");
+    expect(o.inputFormat).toBe("cmyk");
+    expect(o.warnings.join(" ")).toMatch(/print profile/);
+  });
+});
