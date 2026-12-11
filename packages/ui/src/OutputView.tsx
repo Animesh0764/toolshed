@@ -56,7 +56,7 @@ export function ErrorView({ error }: { error: RunFailure["error"] }) {
 
 export function OutputView({ output }: { output: unknown }) {
   if (!isObj(output)) return <Block name="output" value={output} />;
-  const { summary, valid, ...rest } = output;
+  const { summary, valid, files, ...rest } = output;
   const entries = Object.entries(rest).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0));
   const scalars = entries.filter(
     ([k, v]) =>
@@ -86,6 +86,7 @@ export function OutputView({ output }: { output: unknown }) {
           {typeof summary === "string" && <p className="text-[14px] leading-snug text-fg">{summary}</p>}
         </div>
       )}
+      {Array.isArray(files) && files.length > 0 && <FilesBlock files={files as OutFile[]} />}
       {blocks.map(([k, v]) => (
         <Block key={k} name={k} value={v} />
       ))}
@@ -102,6 +103,59 @@ export function OutputView({ output }: { output: unknown }) {
         </dl>
       )}
     </div>
+  );
+}
+
+type OutFile = { name: string; mimeType: string; bytes: number; base64: string };
+
+function download(f: OutFile) {
+  const bin = atob(f.base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type: f.mimeType }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = f.name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+const size = (n: number) => (n < 1000 ? `${n} B` : n < 1e6 ? `${(n / 1e3).toFixed(1)} kB` : `${(n / 1e6).toFixed(1)} MB`);
+
+/** Produced files: built into a Blob only when clicked, so nothing is fetched or stored. */
+function FilesBlock({ files }: { files: OutFile[] }) {
+  return (
+    <section className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between">
+        <h3 className="text-[11px] font-medium uppercase tracking-wider text-faint">
+          {files.length === 1 ? "File" : `Files (${files.length})`}
+        </h3>
+        {files.length > 1 && (
+          <button
+            type="button"
+            className="tap link text-[12px]"
+            onClick={() => {
+              for (const [i, f] of files.entries()) setTimeout(() => download(f), i * 250);
+            }}
+          >
+            Download all
+          </button>
+        )}
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+        {files.map((f) => (
+          <li key={f.name} className="flex items-center gap-2 rounded-md border border-line bg-elev px-2.5 py-1.5 text-[13px]">
+            <span className="min-w-0 flex-1 truncate font-mono text-[12.5px]">{f.name}</span>
+            <span className="font-mono text-[12px] text-faint">{size(f.bytes)}</span>
+            <button type="button" data-download className="btn-primary h-7 px-2.5 text-[12px]" onClick={() => download(f)}>
+              Download
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

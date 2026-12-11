@@ -1,3 +1,7 @@
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { isAbsolute, join, parse } from "node:path";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import {
   CallToolRequestSchema,
@@ -5,7 +9,17 @@ import {
   ListToolsRequestSchema,
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js";
-import { type AnyTool, CATEGORY_IDS, type CategoryId, createToolSearch, type RunResult, runTool } from "@toolshed/core";
+import {
+  type AnyTool,
+  CATEGORY_IDS,
+  type CategoryId,
+  createToolSearch,
+  fieldsOf,
+  filesOf,
+  producesFiles as producesFilesSchema,
+  type RunResult,
+  runTool,
+} from "@toolshed/core";
 import { meta, metaById } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import { z } from "zod";
@@ -26,6 +40,63 @@ export interface ServerOptions {
   log?: (msg: string) => void;
   /** Runs `heavy` tools in a worker thread with a timeout. Absent: run inline. */
   runIsolated?: (id: string, input: unknown) => Promise<RunResult>;
+  /** Where produced files are written. Default: a new folder under the OS temp directory per call. */
+  outDir?: string;
+}
+
+const fileFields = (tool: AnyTool) => fieldsOf(tool.input).filter((f) => f.meta.widget === "file");
+const producesFiles = (tool: AnyTool) => producesFilesSchema(tool.output);
+
+const FILE_NOTE =
+  "File inputs take base64 content or an absolute path to a local file. Produced files are written to disk and their paths returned (no base64), so read or move them from there.";
+
+/** Agents usually have paths, not base64: read absolute paths to existing files. */
+async function resolveFileInputs(tool: AnyTool, input: unknown): Promise<unknown> {
+  const fields = fileFields(tool);
+  if (!fields.length || typeof input !== "object" || input === null) return input;
+  const out = { ...(input as Record<string, unknown>) };
+  const read = async (v: unknown) =>
+    typeof v === "string" && v.length < 4096 && isAbsolute(v) && existsSync(v) ? (await readFile(v)).toString("base64") : v;
+  for (const f of fields) {
+    const v = out[f.name];
+    out[f.name] = Array.isArray(v) ? await Promise.all(v.map(read)) : await read(v);
+  }
+  return out;
+}
+
+/** Write produced files and swap their base64 for a path, keeping agent context small. */
+async function writeOutputFiles(output: unknown, outDir: string | undefined): Promise<unknown> {
+  const files = filesOf(output);
+  if (!files.length) return output;
+  const dir = outDir ?? (await mkdtemp(join(tmpdir(), "toolshed-")));
+  await mkdir(dir, { recursive: true });
+  const written = [];
+  for (const f of files) {
+    const { name: stem, ext, base } = parse(parse(f.name).base || "output");
+    let path = join(dir, base);
+    for (let i = 1; existsSync(path); i++) path = join(dir, `${stem} (${i})${ext}`);
+    const bytes = Buffer.from(f.base64, "base64");
+    await writeFile(path, bytes, { flag: "wx" });
+    written.push({ name: f.name, mimeType: f.mimeType, bytes: bytes.length, path });
+  }
+  return { ...(output as Record<string, unknown>), files: written };
+}
+
+/** MCP output schema: produced files carry a path instead of base64. */
+function mcpOutput(tool: AnyTool): z.ZodType {
+  if (!producesFiles(tool)) return tool.output;
+  return (tool.output as unknown as z.ZodObject).extend({
+    files: z
+      .array(
+        z.object({
+          name: z.string(),
+          mimeType: z.string(),
+          bytes: z.number().int(),
+          path: z.string().describe("Absolute path of the written file"),
+        }),
+      )
+      .describe("Files written to disk"),
+  });
 }
 
 /** Tools reachable from MCP: never browser-only. Network tools are listed, but only fetch with --allow-network. */
@@ -45,6 +116,7 @@ function directDescription(tool: AnyTool): string {
   notes.push("Deterministic and runs locally: use this instead of guessing or computing it yourself.");
   if (tool.sensitive) notes.push("Inputs may contain secrets; they are processed locally and never logged.");
   if (tool.primary) notes.push(`Main input: "${tool.primary}".`);
+  if (fileFields(tool).length || producesFiles(tool)) notes.push(FILE_NOTE);
   return notes.join(" ");
 }
 
@@ -70,24 +142,37 @@ async function execute(
   input: unknown,
   allowNetwork: boolean,
   isolate?: ServerOptions["runIsolated"],
+  outDir?: string,
 ): Promise<CallToolResult> {
   const m = metaById[id];
   if (!m || m.runtime === "browser") return errorResult(`Unknown tool "${id}". Use search_tools to find tool ids.`);
   const tool = await loadTool(id);
   if (!tool) return errorResult(`Tool "${id}" failed to load.`);
+  let resolved: unknown;
+  try {
+    resolved = await resolveFileInputs(tool, input);
+  } catch {
+    return errorResult("read_failed: Couldn't read a file path given as input.");
+  }
   const r =
     tool.heavy && isolate
-      ? await isolate(id, input)
-      : await runTool(tool, input, m.runtime === "network" && allowNetwork ? { fetch: globalThis.fetch } : {});
+      ? await isolate(id, resolved)
+      : await runTool(tool, resolved, m.runtime === "network" && allowNetwork ? { fetch: globalThis.fetch } : {});
   if (!r.ok) {
     const e = r.error;
     const pos = e.line ? ` (line ${e.line}${e.column ? `, column ${e.column}` : ""})` : "";
     // Never echo input values back: only the tool's message, hint and zod paths.
     return errorResult(`${e.code}: ${e.message}${pos}${e.hint ? `\nHint: ${e.hint}` : ""}`);
   }
+  let output: unknown;
+  try {
+    output = await writeOutputFiles(r.output, outDir);
+  } catch (e) {
+    return errorResult(`write_failed: Couldn't write the output file (${(e as NodeJS.ErrnoException).code ?? "error"}).`);
+  }
   return {
-    content: [{ type: "text", text: textSummary(r.output) }],
-    structuredContent: r.output as Record<string, unknown>,
+    content: [{ type: "text", text: textSummary(output) }],
+    structuredContent: output as Record<string, unknown>,
   };
 }
 
@@ -155,8 +240,12 @@ export async function createServer(opts: ServerOptions = {}) {
       title: tool.name,
       description: directDescription(tool),
       inputSchema: jsonSchema(tool.input, "input"),
-      outputSchema: jsonSchema(tool.output, "output") as Tool["outputSchema"],
-      annotations: { readOnlyHint: true, openWorldHint: tool.runtime === "network", idempotentHint: true },
+      outputSchema: jsonSchema(mcpOutput(tool), "output") as Tool["outputSchema"],
+      annotations: {
+        readOnlyHint: !producesFiles(tool),
+        openWorldHint: tool.runtime === "network",
+        idempotentHint: true,
+      },
     });
   }
   const useMeta = opts.meta ?? true;
@@ -198,7 +287,8 @@ export async function createServer(opts: ServerOptions = {}) {
         category: tool.category,
         sensitive: tool.sensitive ?? false,
         inputSchema: jsonSchema(tool.input, "input"),
-        outputSchema: jsonSchema(tool.output, "output"),
+        outputSchema: jsonSchema(mcpOutput(tool), "output"),
+        ...(fileFields(tool).length || producesFiles(tool) ? { files: FILE_NOTE } : {}),
         examples: m.examples,
       };
       return {
@@ -207,10 +297,10 @@ export async function createServer(opts: ServerOptions = {}) {
       };
     }
     if (useMeta && name === "run_tool") {
-      return execute(String(args.id ?? ""), args.input ?? {}, allowNetwork, opts.runIsolated);
+      return execute(String(args.id ?? ""), args.input ?? {}, allowNetwork, opts.runIsolated, opts.outDir);
     }
     const id = bySnake.get(name);
-    if (id) return execute(id, args, allowNetwork, opts.runIsolated);
+    if (id) return execute(id, args, allowNetwork, opts.runIsolated, opts.outDir);
     return errorResult(`Unknown tool "${name}".`);
   });
 

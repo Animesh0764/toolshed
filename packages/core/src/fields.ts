@@ -16,6 +16,8 @@ export interface FieldInfo {
 
 export interface FieldMeta {
   widget?: "code" | "text" | "textarea" | "file";
+  /** File widget: accepted types for the picker, e.g. ".pdf,application/pdf". */
+  accept?: string;
   lang?: string;
   secret?: boolean;
   /** Bytes matter (signed payloads): the CLI passes stdin through without trimming the final newline. */

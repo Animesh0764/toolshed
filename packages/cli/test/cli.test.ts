@@ -31,7 +31,9 @@ function toArgv(input: Record<string, unknown>, primary: string | undefined): st
     else if (Array.isArray(v)) for (const x of v) argv.push(`--${kebab(k)}`, String(x));
     else argv.push(`--${kebab(k)}`, typeof v === "object" ? JSON.stringify(v) : String(v));
   }
-  if (primary && input[primary] !== undefined) argv.unshift(String(input[primary]));
+  // A list primary (files to merge) is several positionals.
+  const pv = primary ? input[primary] : undefined;
+  if (pv !== undefined) argv.unshift(...(Array.isArray(pv) ? pv.map(String) : [String(pv)]));
   return argv;
 }
 

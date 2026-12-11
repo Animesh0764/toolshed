@@ -40,13 +40,57 @@ for (const tool of selected) {
       for (let i = 0; i < tool.examples.length; i++) {
         await ws.locator("#example-select").selectOption(String(i));
         const primary = tool.primary ? ws.locator(`[name="${tool.primary}"]`) : undefined;
-        if (primary)
+        const exampleValue = ((tool.examples[i]?.input ?? {}) as Record<string, unknown>)[tool.primary as string];
+        if (primary && (await primary.getAttribute("type")) === "file")
+          // File inputs can't hold a value: the picked files are listed instead.
+          await expect(ws.locator("[data-file-item]")).toHaveCount(Array.isArray(exampleValue) ? exampleValue.length : 1);
+        else if (primary)
           await expect(primary).toHaveValue(
             String(((tool.examples[i]?.input ?? {}) as Record<string, unknown>)[tool.primary as string] ?? ""),
           );
         await expect(ws.locator('[aria-busy="false"]')).toBeVisible();
         await expect(ws.locator('[role="alert"]'), `example "${tool.examples[i]?.name}" errored`).toHaveCount(0);
         await expect(ws.locator("[aria-live]")).not.toBeEmpty();
+      }
+
+      // File tools: uploading a real file produces a downloadable result, read and built on the device.
+      const fileInput = tool.primary ? ws.locator(`input[type="file"][name="${tool.primary}"]`) : undefined;
+      if (fileInput && (await fileInput.count())) {
+        await ws
+          .getByRole("button", { name: /^Remove/ })
+          .first()
+          .waitFor();
+        while (await ws.getByRole("button", { name: /^Remove/ }).count())
+          await ws
+            .getByRole("button", { name: /^Remove/ })
+            .first()
+            .click();
+        const ex = (tool.examples[0]?.input ?? {}) as Record<string, unknown>;
+        const raw = ex[tool.primary as string];
+        const list = (Array.isArray(raw) ? raw : [raw]) as string[];
+        const accept = (await fileInput.getAttribute("accept")) ?? "";
+        await fileInput.setInputFiles(
+          list.map((b64, k) => {
+            const isPdf = Buffer.from(b64, "base64").subarray(0, 5).toString() === "%PDF-";
+            const isPng = Buffer.from(b64, "base64")[0] === 0x89;
+            const ext = isPdf ? "pdf" : isPng ? "png" : "jpg";
+            return {
+              name: `upload-${k + 1}.${ext}`,
+              mimeType: isPdf ? "application/pdf" : isPng ? "image/png" : "image/jpeg",
+              buffer: Buffer.from(b64, "base64"),
+            };
+          }),
+        );
+        expect(accept).not.toBe("");
+        await expect(ws.locator("[data-file-item]").first()).toContainText("upload-1");
+        await ws.getByRole("button", { name: /^Run/ }).first().click();
+        await expect(ws.locator('[aria-busy="false"]')).toBeVisible();
+        await expect(ws.locator('[role="alert"]')).toHaveCount(0);
+        if (tool.examples.length && (await ws.locator("[data-download]").count())) {
+          const dl = page.waitForEvent("download");
+          await ws.locator("[data-download]").first().click();
+          expect((await dl).suggestedFilename()).toMatch(/\.pdf$/);
+        }
       }
 
       // Typing into the primary field re-runs live.
@@ -84,10 +128,18 @@ for (const tool of selected) {
         await page.goto(`/tools/${tool.id}/`);
         await page.waitForLoadState("networkidle");
         const ws = page.locator(`[data-tool="${tool.id}"]`);
-        if (tool.primary) await ws.locator(`[name="${tool.primary}"]`).fill("SECRET-SENTINEL");
+        const primary = tool.primary ? ws.locator(`[name="${tool.primary}"]`) : undefined;
+        if (primary && (await primary.getAttribute("type")) === "file")
+          await primary.setInputFiles({
+            name: "secret.pdf",
+            mimeType: "application/pdf",
+            buffer: Buffer.from("%PDF-1.7\nSECRET-SENTINEL"),
+          });
+        else if (primary) await primary.fill("SECRET-SENTINEL");
         await page.waitForTimeout(400);
         const stored = await page.evaluate(() => JSON.stringify(localStorage));
         expect(stored).not.toContain("SECRET-SENTINEL");
+        expect(stored).not.toContain(Buffer.from("%PDF-1.7\nSECRET-SENTINEL").toString("base64"));
         expect(stored).not.toContain(`ts:v1:input:${tool.id}`);
         await ws.getByRole("button", { name: "Share" }).click();
         await expect(ws.getByRole("button", { name: /Share anyway/ })).toBeVisible();

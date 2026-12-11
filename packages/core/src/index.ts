@@ -5,6 +5,7 @@ export * from "./errors";
 export * from "./fields";
 export * from "./lib/base64url";
 export * from "./lib/cron-platforms";
+export * from "./lib/files";
 export * from "./lib/regex-snippets";
 export * from "./lib/text";
 export * from "./lib/time";

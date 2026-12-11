@@ -8,7 +8,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { type AnyTool, createFixedContext, runTool } from "@toolshed/core";
+import { type AnyTool, createFixedContext, producesFiles, runTool } from "@toolshed/core";
 import { meta } from "@toolshed/core/meta";
 import { tools } from "@toolshed/core/registry";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -36,8 +36,17 @@ describe.skipIf(!existsSync(dist))("bundled MCP server matches the source for ev
         const direct = await runTool(tool, ex.input);
         // Clock- or randomness-dependent output can't be compared exactly; everything else must match.
         const fixed = await runTool(tool, ex.input, createFixedContext());
+        // Produced files are written to disk over MCP: compare names and sizes, and that a path came back.
+        const strip = (o: unknown) => {
+          const files = (o as { files?: { name: string; bytes: number }[] }).files;
+          return producesFiles(tool.output) && files
+            ? { ...(o as object), files: files.map(({ name, bytes }) => ({ name, bytes })) }
+            : o;
+        };
+        const sc = r.structuredContent as { files?: { path?: string }[] } | undefined;
+        if (producesFiles(tool.output)) for (const f of sc?.files ?? []) expect(f.path, ex.name).toMatch(/\S/);
         if (direct.ok && fixed.ok && JSON.stringify(direct.output) === JSON.stringify(fixed.output))
-          expect(r.structuredContent, ex.name).toEqual(direct.output);
+          expect(strip(r.structuredContent), ex.name).toEqual(strip(direct.output));
       }
     },
     60_000,

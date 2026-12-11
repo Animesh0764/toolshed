@@ -1,6 +1,19 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { type AnyTool, CATEGORIES, createToolSearch, fieldsOf, type RunResult, runTool, type ToolMeta } from "@toolshed/core";
+import { join } from "node:path";
+import {
+  type AnyTool,
+  CATEGORIES,
+  createToolSearch,
+  type FieldInfo,
+  fieldsOf,
+  filesOf,
+  formatBytes,
+  producesFiles,
+  type RunResult,
+  runTool,
+  type ToolMeta,
+} from "@toolshed/core";
 import { idByName, meta } from "@toolshed/core/meta";
 import { loadTool } from "@toolshed/core/registry";
 import pc from "picocolors";
@@ -21,6 +34,20 @@ export interface Io {
   fetch?: typeof fetch;
   /** Injectable clock (tests). */
   now?: () => Date;
+  /**
+   * Writes a produced file without overwriting: returns the path actually used. Absent (tests): files
+   * are listed but not written.
+   */
+  writeFile?: (dir: string, name: string, bytes: Uint8Array) => Promise<string>;
+}
+
+const isFileField = (f: FieldInfo | undefined) => f?.meta.widget === "file";
+
+/** A file field's CLI value is a path (or @path); anything that isn't an existing file is taken as base64. */
+async function fileArg(v: string): Promise<string> {
+  const p = v.startsWith("@") && v.length > 1 ? v.slice(1) : v;
+  if (p.length < 4096 && existsSync(p)) return (await readFile(p)).toString("base64");
+  return v;
 }
 
 const VERSION = pkg.version;
@@ -53,7 +80,15 @@ function toolHelp(tool: AnyTool): string {
   ];
   lines.push(
     pc.bold("Usage"),
-    `  toolshed ${tool.aliases?.[0] ?? tool.id}${tool.primary ? ` <${kebab(tool.primary)}|-|@file>` : ""} [flags]`,
+    `  toolshed ${tool.aliases?.[0] ?? tool.id}${
+      tool.primary
+        ? isFileField(fields.find((f) => f.name === tool.primary))
+          ? fields.find((f) => f.name === tool.primary)?.kind === "string-array"
+            ? " <file> [file…]"
+            : " <file>"
+          : ` <${kebab(tool.primary)}|-|@file>`
+        : ""
+    } [flags]`,
     "",
   );
   lines.push(pc.bold("Flags"));
@@ -61,7 +96,7 @@ function toolHelp(tool: AnyTool): string {
     const flag =
       f.kind === "boolean"
         ? `--[no-]${kebab(f.name)}`
-        : `--${kebab(f.name)} <${f.kind === "enum" ? f.options?.join("|") : f.kind === "string-array" ? "value…" : f.kind}>`;
+        : `--${kebab(f.name)} <${f.kind === "enum" ? f.options?.join("|") : isFileField(f) ? "path" : f.kind === "string-array" ? "value…" : f.kind}>`;
     const extra = [
       f.name === tool.primary ? "positional" : "",
       f.default !== undefined && f.default !== "" ? `default: ${JSON.stringify(f.default)}` : "",
@@ -74,6 +109,8 @@ function toolHelp(tool: AnyTool): string {
     `  ${"--json".padEnd(34)} print the exact output JSON`,
     `  ${"--raw".padEnd(34)} print only the primary text output`,
   );
+  if (fields.some(isFileField) || producesFiles(tool.output))
+    lines.push(`  ${"--out-dir <path>".padEnd(34)} where to write produced files (default: current directory)`);
   if (tool.examples[0]) lines.push("", pc.bold("Example input"), `  ${JSON.stringify(tool.examples[0].input)}`);
   return lines.join("\n");
 }
@@ -138,7 +175,7 @@ async function runCommand(tool: AnyTool, argv: string[], io: Io): Promise<number
   const fields = fieldsOf(tool.input);
   let args: ReturnType<typeof parseToolArgs>;
   try {
-    args = parseToolArgs(argv, fields);
+    args = parseToolArgs(argv, fields, tool.primary);
   } catch (e) {
     if (e instanceof UsageError) {
       io.err(`${pc.red("error")} ${e.message}\nRun "toolshed describe ${tool.id}" for flags.`);
@@ -152,7 +189,16 @@ async function runCommand(tool: AnyTool, argv: string[], io: Io): Promise<number
   }
 
   const input = { ...args.input };
-  if (tool.primary) {
+  const primaryField = fields.find((f) => f.name === tool.primary);
+  if (tool.primary && isFileField(primaryField)) {
+    // Files: positionals are paths, read as bytes. Stdin isn't supported for binary input.
+    if (args.positionals.includes("-")) {
+      io.err(`${pc.red("error")} ${tool.id} reads files from paths, not stdin. Pass the file path.`);
+      return EXIT.usage;
+    }
+    if (args.positionals.length)
+      input[tool.primary] = primaryField?.kind === "string-array" ? args.positionals : args.positionals[0];
+  } else if (tool.primary) {
     let value: string | undefined = args.positional;
     try {
       if (value === "-" || (value === undefined && !io.stdinIsTTY && input[tool.primary] === undefined)) {
@@ -174,10 +220,24 @@ async function runCommand(tool: AnyTool, argv: string[], io: Io): Promise<number
     return EXIT.usage;
   }
 
+  // File fields (positional or flags): paths become base64 content.
+  for (const f of fields.filter(isFileField)) {
+    const v = input[f.name];
+    try {
+      if (typeof v === "string") input[f.name] = await fileArg(v);
+      else if (Array.isArray(v)) input[f.name] = await Promise.all(v.map((x) => fileArg(String(x))));
+    } catch (e) {
+      io.err(
+        `${pc.red("error")} Could not read a file for --${kebab(f.name)}: ${(e as NodeJS.ErrnoException).code ?? "read failed"}`,
+      );
+      return EXIT.usage;
+    }
+  }
+
   // Other multi-line string flags (a diff's second side, a schema…) accept @path too.
   for (const f of fieldsOf(tool.input)) {
     const v = input[f.name];
-    if (f.name === tool.primary || f.kind !== "string" || typeof v !== "string") continue;
+    if (f.name === tool.primary || f.kind !== "string" || typeof v !== "string" || isFileField(f)) continue;
     if (!["code", "textarea"].includes(f.meta.widget ?? "") || !v.startsWith("@") || v.length < 2 || !existsSync(v.slice(1)))
       continue;
     try {
@@ -213,8 +273,22 @@ async function runCommand(tool: AnyTool, argv: string[], io: Io): Promise<number
   }
 
   const out = result.output;
+  const produced = filesOf(out);
   if (args.json) io.out(JSON.stringify(out, null, 2));
-  else if (args.raw) io.out(primaryOutput(out) ?? JSON.stringify(out));
+  else if (produced.length) {
+    // Produced files go to disk; the terminal gets the summary and the paths.
+    const dir = args.outDir ?? ".";
+    const written: string[] = [];
+    for (const f of produced) {
+      const bytes = Buffer.from(f.base64, "base64");
+      const path = io.writeFile ? await io.writeFile(dir, f.name, bytes) : join(dir, f.name);
+      written.push(path);
+      if (!args.raw)
+        io.out(`${pc.green("✓")} ${io.writeFile ? "wrote" : "would write"} ${path} ${pc.dim(`(${formatBytes(bytes.length)})`)}`);
+    }
+    if (args.raw) io.out(written.join("\n"));
+    else io.out(renderPretty(out));
+  } else if (args.raw) io.out(primaryOutput(out) ?? JSON.stringify(out));
   else io.out(renderPretty(out));
   const valid = (out as { valid?: unknown })?.valid;
   return valid === false ? EXIT.invalid : EXIT.ok;

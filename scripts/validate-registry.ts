@@ -4,9 +4,9 @@ import { type AnyTool, CATEGORY_IDS, fieldsOf } from "../packages/core/src/index
 import { backlogSlugs, loadAllTools, TOOLS_DIR, toolSlugs } from "./lib";
 
 /** Global CLI flags; an input field with one of these names would be unreachable from the CLI. */
-const RESERVED_FIELDS = ["json", "raw", "help", "version"];
+const RESERVED_FIELDS = ["json", "raw", "help", "version", "outDir"];
 /** Keys of FieldMeta in packages/core/src/fields.ts; any other .meta() key is silently ignored by the UI and CLI. */
-const META_KEYS = ["widget", "lang", "secret", "exact", "label", "placeholder", "showWhen", "description"];
+const META_KEYS = ["widget", "accept", "lang", "secret", "exact", "label", "placeholder", "showWhen", "description"];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 /** Words as rendered on the page: Markdown syntax (table pipes and rules, heading marks, emphasis, backticks, link URLs) removed. */

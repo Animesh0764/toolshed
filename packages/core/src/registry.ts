@@ -45,6 +45,7 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "http-status": () => import("./tools/http-status/index").then((m) => m.default),
   "iam-policy-explainer": () => import("./tools/iam-policy-explainer/index").then((m) => m.default),
   "ifsc-lookup": () => import("./tools/ifsc-lookup/index").then((m) => m.default),
+  "image-to-pdf": () => import("./tools/image-to-pdf/index").then((m) => m.default),
   "indian-number-format": () => import("./tools/indian-number-format/index").then((m) => m.default),
   "iso8601-duration": () => import("./tools/iso8601-duration/index").then((m) => m.default),
   "json-diff": () => import("./tools/json-diff/index").then((m) => m.default),
@@ -73,6 +74,12 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "openapi-to-ts": () => import("./tools/openapi-to-ts/index").then((m) => m.default),
   "pan-validator": () => import("./tools/pan-validator/index").then((m) => m.default),
   "password-strength": () => import("./tools/password-strength/index").then((m) => m.default),
+  "pdf-info": () => import("./tools/pdf-info/index").then((m) => m.default),
+  "pdf-merge": () => import("./tools/pdf-merge/index").then((m) => m.default),
+  "pdf-organize": () => import("./tools/pdf-organize/index").then((m) => m.default),
+  "pdf-rotate": () => import("./tools/pdf-rotate/index").then((m) => m.default),
+  "pdf-split": () => import("./tools/pdf-split/index").then((m) => m.default),
+  "pdf-watermark": () => import("./tools/pdf-watermark/index").then((m) => m.default),
   "pg-conn-string-parser": () => import("./tools/pg-conn-string-parser/index").then((m) => m.default),
   "pg-explain-visualizer": () => import("./tools/pg-explain-visualizer/index").then((m) => m.default),
   "protobuf-decoder": () => import("./tools/protobuf-decoder/index").then((m) => m.default),
@@ -95,6 +102,7 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "timezone-converter": () => import("./tools/timezone-converter/index").then((m) => m.default),
   "toml-json": () => import("./tools/toml-json/index").then((m) => m.default),
   "totp-generator": () => import("./tools/totp-generator/index").then((m) => m.default),
+  "transfer-time-calculator": () => import("./tools/transfer-time-calculator/index").then((m) => m.default),
   "unicode-inspector": () => import("./tools/unicode-inspector/index").then((m) => m.default),
   "upi-link-generator": () => import("./tools/upi-link-generator/index").then((m) => m.default),
   "upi-vpa-validator": () => import("./tools/upi-vpa-validator/index").then((m) => m.default),
@@ -108,7 +116,7 @@ export const tools: Record<string, () => Promise<AnyTool>> = {
   "yaml-json": () => import("./tools/yaml-json/index").then((m) => m.default),
 };
 
-export const toolIds = ["aes-encrypt-decrypt","ascii-tree","aws-arn-parser","base32","base64","basic-auth-header","bcrypt","byte-size-converter","case-converter","chmod-calculator","cidr-calculator","color-converter","commit-message-linter","cookie-parser","cors-debugger","cron-explainer","cron-generator","csp-evaluator","csr-decoder","css-unit-converter","csv-to-json","curl-converter","docker-run-to-compose","dockerfile-linter","dsn-converter","e164-phone-formatter","env-converter","env-diff","fake-data-generator","github-actions-cron","gitignore-generator","glob-tester","go-struct-to-ts","graphql-formatter","gstin-validator","har-viewer","hash-generator","hex-encoder","hmac-generator","http-headers-analyzer","http-status","iam-policy-explainer","ifsc-lookup","indian-number-format","iso8601-duration","json-diff","json-formatter","json-schema-validator","json-to-csv","json-to-go-struct","json-to-json-schema","json-to-sql-insert","json-to-typescript","json-to-zod","jsonc-to-json","jsonpath-tester","jwk-pem-converter","jwks-verify","jwt-decoder","jwt-encoder","k8s-yaml-validator","keypair-generator","line-tools","log-timestamp-normalizer","markdown-table-generator","mime-lookup","nginx-config-formatter","number-base","openapi-to-ts","pan-validator","password-strength","pg-conn-string-parser","pg-explain-visualizer","protobuf-decoder","qr-generator","query-string-parser","redis-command-explainer","regex-tester","robots-txt-tester","s3-presigned-url-decoder","secret-generator","semver-checker","slugify","sql-formatter","sql-to-prisma","ssh-key-fingerprint","string-escape","text-diff","text-stats","timestamp-converter","timezone-converter","toml-json","totp-generator","unicode-inspector","upi-link-generator","upi-vpa-validator","url-encoder","url-parser","user-agent-parser","uuid-generator","webhook-signature-verifier","x509-decoder","xml-formatter","yaml-json"] as const;
+export const toolIds = ["aes-encrypt-decrypt","ascii-tree","aws-arn-parser","base32","base64","basic-auth-header","bcrypt","byte-size-converter","case-converter","chmod-calculator","cidr-calculator","color-converter","commit-message-linter","cookie-parser","cors-debugger","cron-explainer","cron-generator","csp-evaluator","csr-decoder","css-unit-converter","csv-to-json","curl-converter","docker-run-to-compose","dockerfile-linter","dsn-converter","e164-phone-formatter","env-converter","env-diff","fake-data-generator","github-actions-cron","gitignore-generator","glob-tester","go-struct-to-ts","graphql-formatter","gstin-validator","har-viewer","hash-generator","hex-encoder","hmac-generator","http-headers-analyzer","http-status","iam-policy-explainer","ifsc-lookup","image-to-pdf","indian-number-format","iso8601-duration","json-diff","json-formatter","json-schema-validator","json-to-csv","json-to-go-struct","json-to-json-schema","json-to-sql-insert","json-to-typescript","json-to-zod","jsonc-to-json","jsonpath-tester","jwk-pem-converter","jwks-verify","jwt-decoder","jwt-encoder","k8s-yaml-validator","keypair-generator","line-tools","log-timestamp-normalizer","markdown-table-generator","mime-lookup","nginx-config-formatter","number-base","openapi-to-ts","pan-validator","password-strength","pdf-info","pdf-merge","pdf-organize","pdf-rotate","pdf-split","pdf-watermark","pg-conn-string-parser","pg-explain-visualizer","protobuf-decoder","qr-generator","query-string-parser","redis-command-explainer","regex-tester","robots-txt-tester","s3-presigned-url-decoder","secret-generator","semver-checker","slugify","sql-formatter","sql-to-prisma","ssh-key-fingerprint","string-escape","text-diff","text-stats","timestamp-converter","timezone-converter","toml-json","totp-generator","transfer-time-calculator","unicode-inspector","upi-link-generator","upi-vpa-validator","url-encoder","url-parser","user-agent-parser","uuid-generator","webhook-signature-verifier","x509-decoder","xml-formatter","yaml-json"] as const;
 
 export async function loadTool(id: string): Promise<AnyTool | undefined> {
   return tools[id]?.();

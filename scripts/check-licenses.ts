@@ -18,6 +18,8 @@ const PERMISSIVE = new Set([
   "Unlicense",
   "MIT OR Apache-2.0",
   "Apache-2.0 OR MIT",
+  "Zlib",
+  "(MIT AND Zlib)", // pako (pdf-lib's deflate): zlib port, both licenses permissive
 ]);
 
 /** Build-time only, never shipped: license → package-name prefixes (platform builds share the prefix). */

@@ -139,7 +139,10 @@ export function ToolWorkspace({ tool, fields, initialResult, initialInput }: Too
     // Wipe every text buffer (for sensitive tools this includes secrets), keep option defaults.
     setValues((prev) => {
       const next = { ...prev };
-      for (const f of fields) if (f.kind === "string") next[f.name] = f.default ?? "";
+      for (const f of fields) {
+        if (f.meta.widget === "file") next[f.name] = f.kind === "string-array" ? [] : "";
+        else if (f.kind === "string") next[f.name] = f.default ?? "";
+      }
       return next;
     });
     if (tool.sensitive) setResult(undefined);

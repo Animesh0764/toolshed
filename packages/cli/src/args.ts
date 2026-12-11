@@ -8,18 +8,25 @@ export class UsageError extends Error {}
 export interface ParsedToolArgs {
   input: Record<string, unknown>;
   positional?: string;
+  /** All positionals; more than one only when the primary field takes a list of files. */
+  positionals: string[];
+  /** --out-dir: where produced files are written (default: current directory). */
+  outDir?: string;
   json: boolean;
   raw: boolean;
   help: boolean;
 }
 
 /** Build parseArgs options from the tool's input fields and parse argv into a tool input object. */
-export function parseToolArgs(argv: string[], fields: FieldInfo[]): ParsedToolArgs {
+export function parseToolArgs(argv: string[], fields: FieldInfo[], primary?: string): ParsedToolArgs {
   const options: NonNullable<ParseArgsConfig["options"]> = {
     json: { type: "boolean" },
     raw: { type: "boolean" },
     help: { type: "boolean", short: "h" },
+    "out-dir": { type: "string" },
   };
+  const primaryField = fields.find((f) => f.name === primary);
+  const multiPositional = primaryField?.meta.widget === "file" && primaryField.kind === "string-array";
   for (const f of fields) {
     const flag = kebab(f.name);
     if (f.kind === "boolean") {
@@ -55,7 +62,7 @@ export function parseToolArgs(argv: string[], fields: FieldInfo[]): ParsedToolAr
     throw new UsageError((e as Error).message.replace(/\. To specify a positional.*$/s, "."));
   }
   const v = parsed.values as Record<string, unknown>;
-  if (parsed.positionals.length > 1)
+  if (parsed.positionals.length > 1 && !multiPositional)
     throw new UsageError(`Expected at most one positional argument, got ${parsed.positionals.length}.`);
 
   const input: Record<string, unknown> = {};
@@ -82,9 +89,9 @@ export function parseToolArgs(argv: string[], fields: FieldInfo[]): ParsedToolAr
         input[f.name] = raw;
         break;
       case "string-array": {
-        // Repeatable flag; commas also separate values (--days MON,TUE).
+        // Repeatable flag; commas also separate values (--days MON,TUE), except file paths, which may contain commas.
         const list = (raw as string[])
-          .flatMap((x) => x.split(","))
+          .flatMap((x) => (f.meta.widget === "file" ? [x] : x.split(",")))
           .map((x) => x.trim())
           .filter(Boolean);
         const bad = f.options ? list.filter((x) => !f.options?.includes(x)) : [];
@@ -106,6 +113,8 @@ export function parseToolArgs(argv: string[], fields: FieldInfo[]): ParsedToolAr
   return {
     input,
     positional: parsed.positionals[0],
+    positionals: parsed.positionals,
+    outDir: typeof v["out-dir"] === "string" ? (v["out-dir"] as string) : undefined,
     json: Boolean(v.json),
     raw: Boolean(v.raw),
     help: Boolean(v.help),

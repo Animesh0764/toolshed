@@ -7696,6 +7696,231 @@
     }
   },
   {
+    "id": "image-to-pdf",
+    "name": "Images to PDF (JPG, PNG)",
+    "short": "Turn JPG and PNG images into a PDF, one image per page, without uploading them.",
+    "category": "files",
+    "keywords": [
+      "jpg to pdf",
+      "png to pdf",
+      "image to pdf",
+      "convert images to pdf",
+      "photos to pdf",
+      "scan to pdf",
+      "combine images into pdf"
+    ],
+    "aliases": [
+      "jpg-to-pdf",
+      "png-to-pdf",
+      "img2pdf"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "images",
+    "related": [
+      "pdf-merge",
+      "pdf-organize",
+      "pdf-info",
+      "qr-generator"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "JPG and PNG to PDF converter, without uploading",
+      "description": "Convert JPG and PNG images into one PDF, one image per page, at original size or fitted to A4 or Letter. Runs in your browser: images never leave your device.",
+      "intro": "Choose photos, scans or screenshots, put them in order, and download a single PDF. The conversion happens on your device, so nothing is uploaded.",
+      "body": "## How the PDF is built\n\nEach image becomes one page, in the order you list them. The image data is embedded as it is: JPGs are copied into the PDF without re-encoding, so there is no extra compression and no quality loss, and PNGs are stored losslessly. That also means the PDF is roughly the size of the images combined. Shrink very large photos first if you need a small file for an upload form.\n\n## Page size\n\n- **Fit** makes every page exactly the size of its image, one pixel to one point. Nothing is cropped or scaled; this is best for screenshots and for images you'll view on screen.\n- **A4** and **Letter** scale each image down (or up) to fit inside the page, keeping its proportions, and centre it. Orientation can follow each image (auto: wide images get landscape pages) or be fixed. Use this for scans you'll print or send to someone who expects standard pages.\n\nThe margin adds blank space around each image, in points: 36 is half an inch, 72 is one inch.\n\n## Supported images\n\nJPG/JPEG and PNG, including PNGs with transparency (transparent areas show as the white page). WebP, HEIC (iPhone photos), GIF and TIFF aren't supported by pdf-lib; convert them to JPG first. On an iPhone, setting Camera → Formats → Most Compatible saves photos as JPG. EXIF rotation isn't applied, so a phone photo that appears rotated in the PDF needs to be rotated before converting, or fixed afterwards with [Rotate PDF](/tools/pdf-rotate/).\n\n## Privacy, CLI and MCP\n\nThe work is done by [pdf-lib](https://pdf-lib.js.org/) in a Web Worker in your browser. No upload, no account, no watermark; the page makes no network requests while you use it.\n\n```sh\nnpx toolshed-cli image-to-pdf page1.jpg page2.jpg page3.png --page-size a4 --margin 36\n```\n\nThe CLI writes the PDF to the current directory; MCP writes it to a temporary folder and returns its path. To combine the result with other PDFs, use [Merge PDF](/tools/pdf-merge/).",
+      "faq": [
+        {
+          "q": "Are my images uploaded?",
+          "a": "No. They are read and converted in your browser with pdf-lib, and never sent to a server."
+        },
+        {
+          "q": "Will my photos lose quality?",
+          "a": "No. JPGs are embedded without re-encoding and PNGs losslessly, so the PDF holds the original image data."
+        },
+        {
+          "q": "Can I convert HEIC or WebP images?",
+          "a": "Not directly; pdf-lib supports JPG and PNG. Convert HEIC or WebP to JPG first, then build the PDF."
+        },
+        {
+          "q": "Why is my phone photo sideways in the PDF?",
+          "a": "Phones often store photos unrotated with an EXIF orientation tag, which isn't applied here. Rotate the image first, or rotate the page afterwards with the Rotate PDF tool."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "pdf-lib: embedding JPG and PNG images",
+        "url": "https://pdf-lib.js.org/#embed-png-and-jpeg-images"
+      }
+    ],
+    "examples": [
+      {
+        "name": "A PNG and a JPG, each page the image's size",
+        "input": {
+          "images": [
+            "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGMwC7lIEmIY1TCqYfhqAADfHlsQiNTKygAAAABJRU5ErkJggg==",
+            "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMABAQEBAQEBgQEBgkGBgYJDAkJCQkMDwwMDAwMDxIPDw8PDw8SEhISEhISEhUVFRUVFRkZGRkZHBwcHBwcHBwcHP/bAEMBBAUFBwcHDAcHDB0UEBQdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHf/dAAQAAv/aAAwDAQACEQMRAD8A8xooor+iD40KKKKAP//Q8xooor+iD40KKKKAP//Z"
+          ],
+          "pageSize": "fit"
+        }
+      },
+      {
+        "name": "Scan onto A4 with a half-inch margin",
+        "input": {
+          "images": [
+            "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAGAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgAGAAgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMABAQEBAQEBgQEBgkGBgYJDAkJCQkMDwwMDAwMDxIPDw8PDw8SEhISEhISEhUVFRUVFRkZGRkZHBwcHBwcHBwcHP/bAEMBBAUFBwcHDAcHDB0UEBQdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHf/dAAQAAv/aAAwDAQACEQMRAD8A8xooor+iD40KKKKAP//Q8xooor+iD40KKKKAP//Z"
+          ],
+          "pageSize": "a4",
+          "margin": 36,
+          "outputName": "scan"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "JPG or PNG images, one per page, in order (base64 content; the CLI takes file paths)",
+          "widget": "file",
+          "accept": "image/jpeg,image/png,.jpg,.jpeg,.png",
+          "label": "Images"
+        },
+        "pageSize": {
+          "default": "fit",
+          "description": "fit: each page is the image's size · a4 / letter: image scaled to fit the page",
+          "type": "string",
+          "enum": [
+            "fit",
+            "a4",
+            "letter"
+          ]
+        },
+        "orientation": {
+          "default": "auto",
+          "description": "Page orientation for A4 or Letter; auto follows each image",
+          "showWhen": {
+            "pageSize": [
+              "a4",
+              "letter"
+            ]
+          },
+          "type": "string",
+          "enum": [
+            "auto",
+            "portrait",
+            "landscape"
+          ]
+        },
+        "margin": {
+          "default": 0,
+          "description": "Margin around each image in points (72 = 1 inch)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 144
+        },
+        "outputName": {
+          "default": "images",
+          "description": "Name of the output file, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "images"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "type": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "image",
+              "type",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Each image and its pixel size"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The PDF"
+        }
+      },
+      "required": [
+        "summary",
+        "pages",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "indian-number-format",
     "name": "Indian Number Format (Lakh & Crore)",
     "short": "Format numbers in lakh/crore (12,34,567), convert them to words, and read 1.5 crore back.",
@@ -12382,6 +12607,1251 @@
     }
   },
   {
+    "id": "pdf-info",
+    "name": "PDF Info and Metadata Viewer",
+    "short": "See a PDF's page count, page sizes, metadata, version, encryption and form fields.",
+    "category": "files",
+    "keywords": [
+      "pdf info",
+      "pdf metadata viewer",
+      "pdf page count",
+      "pdf page size",
+      "check pdf version",
+      "pdf properties",
+      "is pdf encrypted"
+    ],
+    "aliases": [
+      "pdfinfo",
+      "pdf-metadata"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "file",
+    "related": [
+      "pdf-organize",
+      "pdf-split",
+      "pdf-merge",
+      "mime-lookup"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "PDF info: page count, size, metadata, no upload",
+      "description": "Check a PDF's page count, page sizes (A4, Letter, mm and points), title, author, producer, dates, PDF version, encryption and form fields. Runs in your browser.",
+      "intro": "Drop in a PDF to see what's inside before you send, print or upload it: pages and sizes, metadata, version, encryption and form fields. Nothing leaves your device.",
+      "body": "## What it shows\n\n- **Pages:** the count, and each page's size in points and millimetres, named when it matches a standard paper size (A3, A4, A5, Letter, Legal, Tabloid) with its orientation. Sizes take the page's rotation into account, so a portrait page rotated 90° is reported as landscape, the way viewers show it.\n- **Metadata:** title, author, subject, keywords, the creator application (for example Microsoft Word) and the producer (the software that wrote the PDF, such as macOS Quartz or Ghostscript), plus the creation and modification dates in ISO 8601.\n- **Version:** the PDF version from the file header (`%PDF-1.7`). Files updated incrementally can declare a newer version in their catalog; the header is what most validators report.\n- **Encryption:** whether the file is encrypted. That covers password-protected files and files that open without a password but restrict printing or copying.\n- **Form fields:** how many interactive (AcroForm) fields the document has. XFA forms from LiveCycle aren't counted.\n\n## Why check\n\nMetadata travels with the file. Before you send a contract, CV or report, check whether the author field still names a colleague, the title is a leftover template name, or the producer reveals software you'd rather not disclose. Page sizes catch the classic print problem of a Letter document sent to an A4 printer, or one stray landscape page in a portrait document. Upload forms often require a page limit, an unencrypted file or a specific PDF version, and this shows all three at once.\n\n## How it works\n\nThe file is parsed with [pdf-lib](https://pdf-lib.js.org/) in a Web Worker in your browser. Encrypted files can still be inspected, because metadata and page structure are usually readable; their text content isn't decrypted. Nothing is uploaded, and the page makes no network requests while you use it.\n\n```sh\nnpx toolshed-cli pdf-info report.pdf\nnpx toolshed-cli pdf-info report.pdf --json | jq .pageCount\n```\n\nTo change the pages afterwards, use the [page organizer](/tools/pdf-organize/), [Split PDF](/tools/pdf-split/) or [Merge PDF](/tools/pdf-merge/).",
+      "faq": [
+        {
+          "q": "How do I find out how many pages a PDF has without opening it?",
+          "a": "Drop it here, or run npx toolshed-cli pdf-info file.pdf. The page count, sizes and metadata are read from the file's structure."
+        },
+        {
+          "q": "Can it read password-protected PDFs?",
+          "a": "It reports that the file is encrypted and shows whatever structure and metadata are readable, but it doesn't decrypt the content."
+        },
+        {
+          "q": "Why are the dates missing?",
+          "a": "Creation and modification dates are optional. Some tools strip them on export, and some write them in a non-standard format that can't be parsed."
+        },
+        {
+          "q": "Is the file uploaded?",
+          "a": "No. It is read in your browser and never sent to a server."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "ISO 32000-2 (PDF 2.0)",
+        "url": "https://www.pdfa.org/resource/iso-32000-2/"
+      },
+      {
+        "label": "pdf-lib documentation",
+        "url": "https://pdf-lib.js.org/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "3-page A4 report",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G"
+        }
+      },
+      {
+        "name": "2-page US Letter invoice",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The PDF to inspect (base64 content; the CLI takes a file path)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF file"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "fileSize": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "File size in bytes"
+        },
+        "version": {
+          "description": "PDF version from the file header",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "encrypted": {
+          "type": "boolean",
+          "description": "Whether the file is password-protected or has permission restrictions"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keywords": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator": {
+          "description": "Application that created the original document",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "producer": {
+          "description": "Software that wrote the PDF",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created": {
+          "description": "Creation date (ISO 8601)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modified": {
+          "description": "Last modification date (ISO 8601)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formFields": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Interactive form fields (null if unreadable)"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "size": {
+                "type": "string"
+              },
+              "widthPt": {
+                "type": "number"
+              },
+              "heightPt": {
+                "type": "number"
+              },
+              "widthMm": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "heightMm": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "rotation": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "page",
+              "size",
+              "widthPt",
+              "heightPt",
+              "widthMm",
+              "heightMm",
+              "rotation"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Size and rotation of each page (first 500)"
+        }
+      },
+      "required": [
+        "summary",
+        "pageCount",
+        "fileSize",
+        "version",
+        "encrypted",
+        "title",
+        "author",
+        "subject",
+        "keywords",
+        "creator",
+        "producer",
+        "created",
+        "modified",
+        "formFields",
+        "pages"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "pdf-merge",
+    "name": "Merge PDF Files",
+    "short": "Combine several PDFs into one, in the order you choose, without uploading them.",
+    "category": "files",
+    "keywords": [
+      "merge pdf",
+      "combine pdf",
+      "join pdf files",
+      "pdf merger",
+      "merge pdf offline",
+      "concatenate pdf",
+      "pdf combine"
+    ],
+    "aliases": [
+      "merge-pdf",
+      "pdfmerge"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "files",
+    "related": [
+      "pdf-split",
+      "pdf-organize",
+      "image-to-pdf",
+      "pdf-info"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Merge PDF files online, without uploading",
+      "description": "Combine PDFs into one file in your browser. Files never leave your device: no upload, no account, no watermark. Also works from the CLI and MCP.",
+      "intro": "Choose two or more PDFs, put them in order and download one merged file. The merge runs on your device, so contracts, statements and scans are never uploaded anywhere.",
+      "body": "## How it works\n\nThe PDFs are read and merged by [pdf-lib](https://pdf-lib.js.org/), a JavaScript PDF library, running inside a Web Worker in your browser. Every page of every file is copied, in the order you list the files, into a new PDF that you download. Nothing is sent to a server: the page makes no network requests after it loads, which the request counter under the tool shows.\n\nPages are copied as they are, not re-rendered or re-compressed. Text stays selectable and searchable, images keep their original quality, and links inside a page keep working. The merged file is usually about the size of the inputs combined, sometimes smaller because shared fonts and objects are written once in compressed object streams.\n\n## What is kept and what isn't\n\n- **Kept:** page content, page sizes and orientation, rotation, annotations and links on the page, embedded fonts and images.\n- **Not kept:** the bookmarks (outline) of the inputs, document-level metadata such as title and author, and interactive form fields that are shared across pages may lose their behaviour. If you need a merged outline, add it in a desktop editor afterwards.\n- **Password-protected PDFs** can't be merged, because pdf-lib can't decrypt them. Remove the password first, for example by printing the document to a new PDF.\n\n## From the terminal or an AI agent\n\nThe same merge is available in the Toolshed CLI, where inputs are file paths and the result is written to the current directory:\n\n```sh\nnpx toolshed-cli pdf-merge cover.pdf report.pdf appendix.pdf --output-name final\n```\n\nThrough the MCP server, agents pass base64 content or local file paths, and the merged PDF is written to a temporary folder whose path is returned, so large files don't flood the agent's context.\n\n## Tips\n\nMerge order is the order of the list: reorder with the arrows before you run it. To drop or rearrange individual pages afterwards, use the [PDF page organizer](/tools/pdf-organize/). To pull pages back out into separate files, use [Split PDF](/tools/pdf-split/).",
+      "faq": [
+        {
+          "q": "Are my PDFs uploaded to a server?",
+          "a": "No. The merge runs in your browser with pdf-lib, inside a Web Worker. The page makes no network requests while you use it, and the files are not stored anywhere."
+        },
+        {
+          "q": "Is there a file size or page limit?",
+          "a": "There is no fixed limit. The work happens in your device's memory, so very large files (hundreds of MB) may be slow or fail on phones. Desktop browsers handle typical documents easily."
+        },
+        {
+          "q": "Will the quality drop?",
+          "a": "No. Pages are copied, not re-rendered, so text stays text and images keep their original resolution."
+        },
+        {
+          "q": "Can I merge password-protected PDFs?",
+          "a": "Not directly. pdf-lib can't decrypt PDFs, so remove the password first, then merge."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "pdf-lib documentation",
+        "url": "https://pdf-lib.js.org/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Report (3 pages) + invoice (2 pages)",
+        "input": {
+          "files": [
+            "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+            "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G"
+          ],
+          "outputName": "report-with-invoice"
+        }
+      },
+      {
+        "name": "Invoice first, report twice",
+        "input": {
+          "files": [
+            "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G",
+            "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+            "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G"
+          ]
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "PDF files to merge, in order (base64 content; the CLI takes file paths)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF files"
+        },
+        "outputName": {
+          "default": "merged",
+          "description": "Name of the merged file, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "files"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Pages in the merged PDF"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "pages": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "file",
+              "pages"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Pages taken from each input"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The merged PDF"
+        }
+      },
+      "required": [
+        "summary",
+        "pages",
+        "inputs",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "pdf-organize",
+    "name": "PDF Page Organizer",
+    "short": "Reorder, delete, duplicate or extract PDF pages into a new file, without uploading it.",
+    "category": "files",
+    "keywords": [
+      "reorder pdf pages",
+      "delete pages from pdf",
+      "remove pdf pages",
+      "rearrange pdf",
+      "extract pdf pages",
+      "organize pdf",
+      "reverse pdf pages"
+    ],
+    "aliases": [
+      "organize-pdf",
+      "pdf-pages",
+      "delete-pdf-pages"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "file",
+    "related": [
+      "pdf-split",
+      "pdf-merge",
+      "pdf-rotate",
+      "pdf-info"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Reorder, delete and extract PDF pages, no upload",
+      "description": "Rearrange PDF pages, delete pages, duplicate or reverse them, and save a new PDF. Runs in your browser, so the file never leaves your device.",
+      "intro": "Write the page order you want, list any pages to delete, and download the new PDF. It runs on your device, with nothing uploaded.",
+      "body": "## Two fields do everything\n\n**Order** is the list of pages for the new file, by their original numbers. Pages you don't list are dropped. **Remove** deletes pages by original number after the order is applied, which is handy when you want \"everything except page 7\".\n\n| You want | Order | Remove |\n|---|---|---|\n| Delete pages 2 and 5 | `all` | `2, 5` |\n| Keep only pages 4 to 9 | `4-9` | |\n| Move the last page of a 5-page file to the front | `last, 1-4` | |\n| Reverse the whole document | `last-1` | |\n| Duplicate page 1 at the end | `1-last, 1` | |\n| Interleave a duplex scan (fronts 1-5, backs 10-6) | `1, 10, 2, 9, 3, 8, 4, 7, 5, 6` | |\n| Odd pages only | `odd` | |\n\nRanges can run backwards (`9-4`), `last` means the final page, an open range (`8-`) runs to the end, and a page can appear more than once. The output lists the original number of every page in the new file, so you can check the order before you download the file.\n\n## How it works\n\nThe PDF is opened with [pdf-lib](https://pdf-lib.js.org/) inside a Web Worker, and the chosen pages are copied into a new document in your order. Copying keeps text selectable and images at full quality, and keeps each page's size and rotation. Bookmarks and document metadata from the original are not copied.\n\nNothing is uploaded. The page makes no network requests while you use it, which the request counter under the tool confirms.\n\n## CLI and MCP\n\n```sh\nnpx toolshed-cli pdf-organize deck.pdf --remove \"2, 5\"\nnpx toolshed-cli pdf-organize scan.pdf --order \"last-1\" --output-name reversed\n```\n\nThe CLI writes the result to the current directory; MCP writes it to a temporary folder and returns the path. Password-protected PDFs need their password removed first. To rotate pages, use [Rotate PDF](/tools/pdf-rotate/); to split one file into many, use [Split PDF](/tools/pdf-split/).",
+      "faq": [
+        {
+          "q": "How do I delete a page from a PDF?",
+          "a": "Leave Order as \"all\" and put the page number in Remove, for example \"3\". You can list several pages and ranges: \"3, 7-9\"."
+        },
+        {
+          "q": "How do I reverse the page order?",
+          "a": "Set Order to \"last-1\". A range written from high to low is copied in reverse."
+        },
+        {
+          "q": "Does it keep links and form fields?",
+          "a": "Links and annotations on each page are kept. Interactive form fields may lose their behaviour, and bookmarks (the outline) are not copied."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is processed in your browser and never sent anywhere."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "pdf-lib documentation",
+        "url": "https://pdf-lib.js.org/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Move page 3 to the front",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+          "order": "3, 1-2"
+        }
+      },
+      {
+        "name": "Delete page 2",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+          "order": "all",
+          "remove": "2"
+        }
+      },
+      {
+        "name": "Reverse the pages",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G",
+          "order": "last-1"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The PDF to rearrange (base64 content; the CLI takes a file path)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF file"
+        },
+        "order": {
+          "default": "all",
+          "description": "New page order; pages not listed are dropped. E.g. \"3, 1-2\", \"last-1\" (reverse), \"1, 1, 2\" (duplicate)",
+          "type": "string"
+        },
+        "remove": {
+          "default": "",
+          "description": "Pages to delete after ordering, by original number, e.g. \"2, 5-6\"",
+          "type": "string"
+        },
+        "outputName": {
+          "default": "organized",
+          "description": "Name of the output file, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Pages in the new PDF"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "description": "Original page number of each new page, in order"
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "description": "Original pages left out"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The new PDF"
+        }
+      },
+      "required": [
+        "summary",
+        "pageCount",
+        "order",
+        "removed",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "pdf-rotate",
+    "name": "Rotate PDF Pages",
+    "short": "Rotate all or some pages of a PDF by 90, 180 or 270 degrees, without uploading it.",
+    "category": "files",
+    "keywords": [
+      "rotate pdf",
+      "rotate pdf pages",
+      "turn pdf sideways",
+      "fix upside down pdf",
+      "pdf rotation",
+      "rotate pdf permanently",
+      "landscape pdf"
+    ],
+    "aliases": [
+      "rotate-pdf",
+      "pdfrotate"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "file",
+    "related": [
+      "pdf-organize",
+      "pdf-split",
+      "pdf-merge",
+      "pdf-info"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Rotate PDF pages and save, without uploading",
+      "description": "Rotate every page or selected pages of a PDF by 90, 180 or 270 degrees and save it. Runs in your browser, so the file never leaves your device.",
+      "intro": "Fix a sideways scan or an upside-down page: choose the PDF, pick the angle and the pages, and download the corrected file. Nothing is uploaded.",
+      "body": "## How rotation works in a PDF\n\nEvery PDF page can carry a `/Rotate` value, a multiple of 90 degrees, that tells viewers how to turn the page when they display or print it. This tool changes that value. The page content itself is not redrawn, so the rotation is lossless: text stays selectable and images keep their quality, and the file size barely changes.\n\nRotation is added to whatever rotation the page already has. Rotating a page that is already at 90° by another 90° leaves it at 180°. The output lists the final rotation of every page so you can check the result before opening it.\n\nViewers that let you rotate the view (most browsers and Preview) usually don't save the change, or save it only to their own settings. Writing `/Rotate` into the file makes the rotation stick everywhere: other viewers, printers, e-signature services and upload forms.\n\n## Choosing pages\n\nLeave pages as `all`, or list pages and ranges: `1, 3-5`, `8-last`, `even` or `odd`. Page numbers start at 1. Angles are clockwise; choose 270 to turn pages counter-clockwise.\n\nA common case: a double-sided scan where every second page came out upside down. Rotate `even` by 180 degrees.\n\n## Privacy\n\nThe PDF is processed by [pdf-lib](https://pdf-lib.js.org/) inside a Web Worker in your browser. There is no upload, no account and no watermark, and the page makes no network requests while you use it; the request counter under the tool shows that.\n\n## CLI and MCP\n\n```sh\nnpx toolshed-cli pdf-rotate scan.pdf --angle 180 --pages even\n```\n\nThe CLI writes `rotated.pdf` (or your `--output-name`) to the current directory. Through MCP, the file is written to a temporary folder and its path is returned.\n\nPassword-protected PDFs can't be rotated, because pdf-lib can't decrypt them. To change page order or remove pages as well, use the [page organizer](/tools/pdf-organize/).",
+      "faq": [
+        {
+          "q": "Does rotating reduce quality?",
+          "a": "No. Only the page's /Rotate value changes; the content isn't re-rendered or re-compressed."
+        },
+        {
+          "q": "Why does my viewer show the rotation but the file is unchanged?",
+          "a": "Many viewers rotate only the view. This tool writes the rotation into the PDF, so it shows the same way in every viewer and when printed."
+        },
+        {
+          "q": "Can I rotate just one page?",
+          "a": "Yes. Put its number in Pages, for example \"2\", or a list such as \"1, 4-6\"."
+        },
+        {
+          "q": "Is the file uploaded?",
+          "a": "No. Everything runs in your browser; nothing is sent to a server or stored."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "ISO 32000-2 (PDF 2.0): page objects and /Rotate",
+        "url": "https://www.pdfa.org/resource/iso-32000-2/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Turn every page 90° clockwise",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G",
+          "angle": "90",
+          "pages": "all"
+        }
+      },
+      {
+        "name": "Flip page 2 upside down",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+          "angle": "180",
+          "pages": "2"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The PDF to rotate (base64 content; the CLI takes a file path)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF file"
+        },
+        "angle": {
+          "default": "90",
+          "description": "Clockwise rotation; 270 turns pages counter-clockwise",
+          "type": "string",
+          "enum": [
+            "90",
+            "180",
+            "270"
+          ]
+        },
+        "pages": {
+          "default": "all",
+          "description": "Pages to rotate: \"all\", \"1, 3-5\", \"even\", \"odd\"",
+          "type": "string"
+        },
+        "outputName": {
+          "default": "rotated",
+          "description": "Name of the output file, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "rotated": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Pages rotated"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "rotation": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "page",
+              "rotation"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Final rotation of each page"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The rotated PDF"
+        }
+      },
+      "required": [
+        "summary",
+        "rotated",
+        "pages",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "pdf-split",
+    "name": "Split PDF",
+    "short": "Split a PDF into single pages, page ranges or equal chunks, without uploading it.",
+    "category": "files",
+    "keywords": [
+      "split pdf",
+      "extract pages from pdf",
+      "separate pdf pages",
+      "pdf splitter",
+      "split pdf by pages",
+      "pdf to single pages",
+      "cut pdf"
+    ],
+    "aliases": [
+      "split-pdf",
+      "pdfsplit"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "file",
+    "related": [
+      "pdf-merge",
+      "pdf-organize",
+      "pdf-rotate",
+      "pdf-info"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Split PDF into pages or ranges, without uploading",
+      "description": "Split a PDF into single pages, page ranges or chunks of N pages, in your browser. The file never leaves your device. Also available from the CLI and MCP.",
+      "intro": "Upload nothing: choose a PDF, list the ranges you want (or split every page, or every N pages) and download the parts. Everything runs on your device.",
+      "body": "## Three ways to split\n\n- **Ranges:** each comma-separated range becomes one file. `1-3, 4, 5-last` gives three files: pages 1 to 3, page 4, and page 5 to the end. Ranges may overlap or repeat pages, and a range written backwards (`5-1`) reverses the pages inside that file.\n- **Every page:** one file per page, numbered `document-01.pdf`, `document-02.pdf` and so on, zero-padded so they sort correctly.\n- **Chunks:** every N pages, for example 10-page parts of a long scan. The last part holds whatever is left.\n\nPage numbers start at 1. You can write `last` (or `end`) for the final page, leave a range open (`8-` means page 8 to the end), and use `odd` or `even` to pick alternate pages, which helps when a duplex scan came out as one file.\n\n## How it works\n\nThe PDF is opened with [pdf-lib](https://pdf-lib.js.org/) in a Web Worker in your browser, and the selected pages are copied into new documents. Pages are copied, not re-rendered, so text stays selectable and images keep their quality. Fonts and images a page uses are copied into each part that needs them, so the parts together can be larger than the original.\n\nNo data is sent anywhere: the page makes no network requests after it loads, as the request counter under the tool shows.\n\n## Limits\n\nPassword-protected PDFs can't be split, because pdf-lib can't decrypt them; remove the password first. Bookmarks (the outline) and document metadata are not carried into the parts. One run creates at most 500 files.\n\n## Command line and agents\n\n```sh\nnpx toolshed-cli pdf-split scan.pdf --mode chunks --chunk-size 10\nnpx toolshed-cli pdf-split contract.pdf --ranges \"1-2, 3-last\" --output-name contract\n```\n\nThe CLI writes the parts into the current directory. Through MCP, the parts are written to a temporary folder and their paths are returned. To keep some pages and drop the rest in a single file, the [page organizer](/tools/pdf-organize/) is simpler; to join files back together, use [Merge PDF](/tools/pdf-merge/).",
+      "faq": [
+        {
+          "q": "How do I extract a few pages into one PDF?",
+          "a": "Use ranges mode with a single range, such as \"4-7\", to get one file containing pages 4 to 7. To pick pages that aren't next to each other into one file, use the PDF page organizer instead."
+        },
+        {
+          "q": "Is the PDF uploaded?",
+          "a": "No. It is processed in your browser with pdf-lib. Nothing is sent to a server and nothing is stored."
+        },
+        {
+          "q": "Why are the parts bigger than I expected?",
+          "a": "Each part gets its own copy of the fonts and images its pages use. A font shared by every page is stored once in the original but once per part after splitting."
+        },
+        {
+          "q": "Can I split by bookmarks or file size?",
+          "a": "Not yet. Splitting is by page numbers: ranges, every page, or every N pages."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "pdf-lib documentation",
+        "url": "https://pdf-lib.js.org/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "Pages 1-2 and 3 into two files",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+          "mode": "ranges",
+          "ranges": "1-2, 3",
+          "outputName": "report"
+        }
+      },
+      {
+        "name": "Every page into its own file",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G",
+          "mode": "every-page",
+          "outputName": "invoice"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The PDF to split (base64 content; the CLI takes a file path)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF file"
+        },
+        "mode": {
+          "default": "ranges",
+          "description": "ranges: one file per range you list · every-page: one file per page · chunks: every N pages",
+          "type": "string",
+          "enum": [
+            "ranges",
+            "every-page",
+            "chunks"
+          ]
+        },
+        "ranges": {
+          "default": "1-2, 3-last",
+          "description": "Ranges, one output file each, e.g. \"1-3, 4, 5-last\"",
+          "showWhen": {
+            "mode": [
+              "ranges"
+            ]
+          },
+          "type": "string"
+        },
+        "chunkSize": {
+          "default": 2,
+          "description": "Pages per file",
+          "showWhen": {
+            "mode": [
+              "chunks"
+            ]
+          },
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "outputName": {
+          "default": "document",
+          "description": "Base name for the output files, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Pages in the input"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "pages": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "pages"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Which pages went into each file"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The split PDFs"
+        }
+      },
+      "required": [
+        "summary",
+        "pageCount",
+        "parts",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "pdf-watermark",
+    "name": "Add a Watermark to a PDF",
+    "short": "Stamp text such as CONFIDENTIAL or DRAFT across PDF pages, without uploading the file.",
+    "category": "files",
+    "keywords": [
+      "watermark pdf",
+      "add watermark to pdf",
+      "pdf confidential stamp",
+      "draft watermark pdf",
+      "stamp pdf",
+      "pdf text overlay",
+      "watermark pdf offline"
+    ],
+    "aliases": [
+      "watermark-pdf",
+      "pdf-stamp"
+    ],
+    "runtime": "pure",
+    "sensitive": true,
+    "heavy": true,
+    "status": "stable",
+    "primary": "file",
+    "related": [
+      "pdf-rotate",
+      "pdf-organize",
+      "pdf-merge",
+      "pdf-info"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Add a text watermark to a PDF, without uploading",
+      "description": "Stamp CONFIDENTIAL, DRAFT or any text across PDF pages, centred or tiled, with your own size, angle, colour and opacity. Runs in your browser, nothing uploaded.",
+      "intro": "Type the watermark, pick a layout, size, angle, colour and opacity, and download the stamped PDF. The file is processed on your device and never uploaded.",
+      "body": "## What the watermark is\n\nThe text is drawn on top of each selected page as real PDF text in Helvetica Bold, with the transparency you choose. Because it's vector text, it stays sharp at any zoom and adds only a few hundred bytes per page. The original page content is untouched underneath.\n\n- **Center** puts one large stamp in the middle of each page, rotated by the angle you set (45° gives the classic diagonal).\n- **Tiled** repeats the text in a grid across the whole page, which is harder to crop out of a screenshot.\n\nOpacity between 0.1 and 0.25 keeps the page readable; use 1 for a solid stamp. Colours are hex values such as `#808080` (grey) or `#c0392b` (red).\n\n## What a watermark does and doesn't protect\n\nA visible watermark deters casual sharing and makes the status of a document obvious: DRAFT, CONFIDENTIAL, COPY, or the name of the person it was sent to. It is not access control. Anyone with a PDF editor can remove text that was added on top of a page, and the content underneath is still extractable. For documents that must not leak, combine it with sharing controls you trust, and consider stamping each copy with the recipient's name so a leak can be traced.\n\n## Limits\n\nThe built-in PDF fonts cover the WinAnsi character set: Latin letters with accents, digits and common punctuation. Text in other scripts (Hindi, Chinese, Arabic, emoji) is rejected with a clear error rather than drawn as empty boxes. Password-protected PDFs need the password removed first.\n\n## Privacy, CLI and MCP\n\nThe PDF is processed by [pdf-lib](https://pdf-lib.js.org/) in a Web Worker in your browser; nothing is uploaded and the page makes no network requests while you use it.\n\n```sh\nnpx toolshed-cli pdf-watermark contract.pdf --text \"DRAFT\" --layout tiled --opacity 0.15\n```\n\nThe CLI writes the stamped file to the current directory; MCP writes it to a temporary folder and returns its path.",
+      "faq": [
+        {
+          "q": "Can the watermark be removed?",
+          "a": "By someone with a PDF editor, yes: it's text drawn on top of the page. It deters casual sharing and marks document status, but it is not copy protection."
+        },
+        {
+          "q": "Can I use non-Latin text?",
+          "a": "Not yet. The standard PDF fonts only cover Latin characters (WinAnsi). Other scripts are rejected with an error instead of being drawn as boxes."
+        },
+        {
+          "q": "Does it reduce quality or increase the size much?",
+          "a": "No. The original page isn't re-rendered, and the watermark is vector text that adds only a little to the file size."
+        },
+        {
+          "q": "Is the PDF uploaded?",
+          "a": "No. It is processed in your browser and never leaves your device."
+        }
+      ]
+    },
+    "references": [
+      {
+        "label": "pdf-lib documentation",
+        "url": "https://pdf-lib.js.org/"
+      }
+    ],
+    "examples": [
+      {
+        "name": "CONFIDENTIAL across every page",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgJBDET7+YrUgmc2t5vswnGFqFxhI+QHRE5RtPAQv98UMgzM480bWwd3if4VWm7YTPPzO3/ul/PauNVc2WojYfIrJJMfEd9IolzJtHVh/YWhiBZjPZhYFpadcFBS0yLcJwmjGqsfyR/wFfaOE35mjBwICmVuZHN0cmVhbQplbmRvYmoKCjcgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYsxCkJBEEP7nGJqwe9s/u7sLoiFqFjYCHMBka8oWiji+Z1CQiCPJC+sHTok+ZvyvmKxnx7f6XM7n+a9ZlpjsSZU8QuYxQ+IbShJblKtD62LP7EstFLVdpXxUm6oQcmqFepIRmMWaVyJ3+EzbB1H/ABlphwGCmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTkKPj4Kc3RyZWFtCnicLYqxCgIxEET7/YqtBc/JXLJJQCwOFQsbYX9A5JQTLRS57zeCDANvePOSwQVd0H+p75usDuNjHj/T5bwkgIJUiymhfhVG9aO0b0vQWDRb7UpVf8o60VKG7TNzJLgl2gqWLRF9z2bMfrRRv4svZOdyki9egRv0CmVuZHN0cmVhbQplbmRvYmoKCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9UeXBlIC9PYmpTdG0KL04gNgovRmlyc3QgMzIKL0xlbmd0aCAyODAKPj4Kc3RyZWFtCnicvVDRSgMxEHzPV+wP2OTSyyWBUmhLVRBRWkFBfEjvwhEpifRSqX/v7vW09FkpgZCZzM4OU4AACaqCMVgBJRRaAgKlwYAqJUwmjD99fXjgj671HeN3oengFZUCVqik2/T3G+OLtI8Zxmw6Zae5hctum1p2NICCxOeK6xQz4+v9JveQyILxues8/QC/9dtPn0PtGF/GOjUhtsCfQ5zFLvwQ5460ihbuPM4fN/KV79J+V2ME0vXO9Pg1v9LCmtIIbSyWMYTkLw+bd1/3UoLLQ75ZZ5f9QBB375vg5umArQg8yqqRNGDKYoRO2MosxpSps76hmDETITW09vfgVpeyMlJV5iLB9b8Fl0III5Q11UWC21Pwb2iOysYKZW5kc3RyZWFtCmVuZG9iagoKMTEgMCBvYmoKPDwKL1NpemUgMTIKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA1MAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMiBdCj4+CnN0cmVhbQp4nGNgYPj/n4mBi4EBRDCCCCYQwczIIAARY2FkuABhsTIyTmAAqgkAEsznGRgAnroE8AplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKOTc1CiUlRU9G",
+          "text": "CONFIDENTIAL"
+        }
+      },
+      {
+        "name": "Tiled red DRAFT on page 1",
+        "input": {
+          "file": "JVBERi0xLjcKJYGBgYEKCjUgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAxMTgKPj4Kc3RyZWFtCnicLYqxCgJBEEP7fMXUgjo7t2Z2QSzEEwsbYX5A5JQTLRTx+90DCYG8JC9sA7pI8rfJ+4blYXh8h894Oc9da8lFvVQxlbjCssQR7duUJBfxqX9inSt7J/es7LgytZ2pKxN9oi6Zto0t2UbijpihD5zwA05gG+YKZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDExNwo+PgpzdHJlYW0KeJwtisEKAjEQQ+/zFXMW1Gm2m7YgexBXPHgR5gdEVlH0oMh+vy1ICOQlecvWxVZB/4Z+brI+TM95+t4v52VJEczomRWmfhVE9aPUb1XQmDW1/iWbWDgmcs/Cjj0MO1gyBqZGHWB1Y0uD+kN8IaPLSX5NfRvkCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL09ialN0bQovTiA1Ci9GaXJzdCAyNgovTGVuZ3RoIDI1OAo+PgpzdHJlYW0KeJy1UNFKAzEQfM9X7A/IJuldLgel0JZWQURpBQXxIb0LR0pJpMlJ/Xuz19PSZ5FAyE5mZocRwEFCyWECuoAChFKgYFKUMJ0yfP76sIBPprOR4b1rI7xlDodN5tD9znAZep9AstmMXRRLk8whdOwsBUHka8Y6+MRw2+/SMBIoGC5MtPQDeGcPnza5xjBc+Sa0zneAL87PfXQ/wLUjraKFR5v15424sTH0xyZHIN7gTI9f85uK17rQvNJ1LmAMia+Pu71tBiqNq1O63SaT7AgQ9mBbZxbhlPvg+Sghoaol9TH3PiTqaejGp5yGpnLs6++R66qQSstS6X+OXF0ifwNq8JT9CmVuZHN0cmVhbQplbmRvYmoKCjkgMCBvYmoKPDwKL1NpemUgMTAKL1Jvb3QgMiAwIFIKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL1R5cGUgL1hSZWYKL0xlbmd0aCA0NAovVyBbIDEgMiAyIF0KL0luZGV4IFsgMCAxMCBdCj4+CnN0cmVhbQp4nCXIoREAIBADwUtAIGmc2qgG/ZDBrFigygwICg5NzH9dbJDWwwcud5sEowplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhyZWYKNzU3CiUlRU9G",
+          "text": "DRAFT",
+          "layout": "tiled",
+          "fontSize": 28,
+          "color": "#c0392b",
+          "opacity": 0.15,
+          "pages": "1"
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The PDF to watermark (base64 content; the CLI takes a file path)",
+          "widget": "file",
+          "accept": ".pdf,application/pdf",
+          "label": "PDF file"
+        },
+        "text": {
+          "default": "CONFIDENTIAL",
+          "description": "Watermark text (Latin characters)",
+          "widget": "text",
+          "type": "string"
+        },
+        "layout": {
+          "default": "center",
+          "description": "One large stamp per page, or repeated across it",
+          "type": "string",
+          "enum": [
+            "center",
+            "tiled"
+          ]
+        },
+        "fontSize": {
+          "default": 60,
+          "description": "Font size in points",
+          "type": "number",
+          "minimum": 6,
+          "maximum": 300
+        },
+        "angle": {
+          "default": 45,
+          "description": "Rotation in degrees, counter-clockwise",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "opacity": {
+          "default": 0.2,
+          "description": "Opacity from 0.05 (faint) to 1 (solid)",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "color": {
+          "default": "#808080",
+          "description": "Text colour as hex",
+          "widget": "text",
+          "type": "string"
+        },
+        "pages": {
+          "default": "all",
+          "description": "Pages to stamp: \"all\", \"1, 3-5\", \"even\", \"odd\"",
+          "type": "string"
+        },
+        "outputName": {
+          "default": "watermarked",
+          "description": "Name of the output file, without .pdf",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "watermarked": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Pages stamped"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Suggested file name"
+              },
+              "mimeType": {
+                "type": "string",
+                "description": "MIME type"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size in bytes"
+              },
+              "base64": {
+                "type": "string",
+                "description": "File content, base64-encoded"
+              }
+            },
+            "required": [
+              "name",
+              "mimeType",
+              "bytes",
+              "base64"
+            ],
+            "additionalProperties": false
+          },
+          "description": "The watermarked PDF"
+        }
+      },
+      "required": [
+        "summary",
+        "watermarked",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
     "id": "pg-conn-string-parser",
     "name": "Postgres Connection String Parser",
     "short": "Parse a PostgreSQL URL or key=value string; get JDBC, env vars, psql and more.",
@@ -16326,6 +17796,234 @@
         "otpauthUri",
         "qrSvg",
         "warnings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "transfer-time-calculator",
+    "name": "Transfer Time Calculator",
+    "short": "How long a download or upload takes, or the speed or size you need, with overhead.",
+    "category": "encoding",
+    "keywords": [
+      "download time calculator",
+      "upload time calculator",
+      "transfer time calculator",
+      "file transfer time",
+      "bandwidth calculator",
+      "mbps to mb/s",
+      "how long to download"
+    ],
+    "aliases": [
+      "transfer-time",
+      "download-time",
+      "upload-time"
+    ],
+    "runtime": "pure",
+    "sensitive": false,
+    "heavy": false,
+    "status": "stable",
+    "related": [
+      "byte-size-converter",
+      "timestamp-converter",
+      "iso8601-duration",
+      "number-base"
+    ],
+    "since": "2026-12-11",
+    "seo": {
+      "title": "Transfer time calculator: download and upload time",
+      "description": "Work out how long a download or upload takes, the speed you need to finish in time, or how much data fits, with Mbps vs MB/s and protocol overhead handled.",
+      "intro": "Enter a size and a connection speed to get the transfer time, or switch modes to find the speed you need or how much data moves in a given time.",
+      "body": "## Three questions, one formula\n\nTransfer time is size divided by throughput. This calculator solves that equation for whichever of the three you don't know:\n\n- **Time:** how long will a 40 GB backup take on a 100 Mbps uplink?\n- **Speed:** what bandwidth do I need to upload 50 GB overnight in 8 hours?\n- **Size:** how much can I copy in 10 minutes at 12.5 MB/s?\n\nIt also shows the same size at common link speeds (10 Mbps to 10 Gbps), so you can see what an upgrade would buy.\n\n## Bits versus bytes\n\nConnection speeds are sold in **bits** per second (Mbps, Gbps), while file sizes are in **bytes**. There are 8 bits in a byte, so a 100 Mbps line moves at most 12.5 megabytes per second. The calculator reads `Mbps`, `mbps`, `Mbit/s` and `megabits per second` as bits, and `MB/s` as bytes, which is what browsers and download managers display. When a speed is read as bytes, a note says so, because mixing the two up is the usual reason an estimate is 8 times off.\n\nSizes can be SI (1 GB = 1,000,000,000 bytes, used by networks and drive makers) or binary (1 GiB = 1,073,741,824 bytes, which Windows shows as \"GB\"). Write `GiB` to be explicit, or switch the convention.\n\n## Overhead\n\nA real transfer never reaches the line rate. On wired Ethernet with a 1500-byte MTU, TCP/IP and Ethernet framing use roughly 5% of the bandwidth, so the default overhead is 5%. Wi-Fi, VPNs, TLS on small requests and congested links lose more, often 10 to 30%. Set overhead to 0 to see the theoretical best case. The result also shows the effective speed after overhead.\n\nWhat overhead can't model: the other end's disk speed, server-side throttling, latency on many small files, and other traffic on the same line. Treat the result as the best you can expect on a clean link, and test with a real file when it matters.\n\n## Input formats\n\nSizes like `4.7 GB`, `700 MiB` or `2 TB`; speeds like `100 Mbps`, `1 Gbps` or `12.5 MB/s`; times like `2h`, `1h 30m`, `90 min`, `45 s` or `1:30:00`. The same calculation is available offline in the terminal:\n\n```sh\nnpx toolshed-cli transfer-time --size \"40 GB\" --speed \"20 Mbps\"\nnpx toolshed-cli transfer-time --solve speed --size \"50 GB\" --time 8h\n```\n\nFor converting a size between units, use the [byte size converter](/tools/byte-size-converter/).",
+      "faq": [
+        {
+          "q": "How long does it take to download 1 GB at 100 Mbps?",
+          "a": "About 80 seconds at the raw line rate (1 GB is 8,000 megabits), and about 84 seconds with 5% protocol overhead. Real downloads are often slower because of the server or Wi-Fi."
+        },
+        {
+          "q": "What is the difference between Mbps and MB/s?",
+          "a": "Mbps is megabits per second, used for connection speeds. MB/s is megabytes per second, used by download managers. Divide Mbps by 8 to get MB/s: 100 Mbps is 12.5 MB/s."
+        },
+        {
+          "q": "Why is my download slower than the calculation?",
+          "a": "The calculation assumes the whole line is yours and the other end can keep up. Wi-Fi, VPNs, a busy server, other devices on the network and many small files all reduce throughput. Raise the overhead to model them."
+        },
+        {
+          "q": "What overhead should I use?",
+          "a": "Around 5% for wired Ethernet, 10-30% for Wi-Fi, VPNs or long-distance links, and 0 to see the theoretical maximum."
+        }
+      ]
+    },
+    "references": [],
+    "examples": [
+      {
+        "name": "A 4.7 GB file on 100 Mbps",
+        "input": {
+          "solve": "time",
+          "size": "4.7 GB",
+          "speed": "100 Mbps",
+          "overhead": 5
+        }
+      },
+      {
+        "name": "Speed needed to upload 50 GB overnight (8 h)",
+        "input": {
+          "solve": "speed",
+          "size": "50 GB",
+          "time": "8h",
+          "overhead": 5
+        }
+      },
+      {
+        "name": "How much moves in 10 minutes at 12.5 MB/s",
+        "input": {
+          "solve": "size",
+          "speed": "12.5 MB/s",
+          "time": "10 min",
+          "overhead": 0
+        }
+      }
+    ],
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "solve": {
+          "default": "time",
+          "description": "What to calculate: time from size and speed, the speed needed, or how much fits in a time",
+          "type": "string",
+          "enum": [
+            "time",
+            "speed",
+            "size"
+          ]
+        },
+        "size": {
+          "default": "4.7 GB",
+          "description": "File or data size: \"4.7 GB\", \"700 MiB\", \"2 TB\"",
+          "placeholder": "4.7 GB",
+          "showWhen": {
+            "solve": [
+              "time",
+              "speed"
+            ]
+          },
+          "type": "string"
+        },
+        "speed": {
+          "default": "100 Mbps",
+          "description": "Connection speed: \"100 Mbps\", \"1 Gbps\", \"12.5 MB/s\"",
+          "placeholder": "100 Mbps",
+          "showWhen": {
+            "solve": [
+              "time",
+              "size"
+            ]
+          },
+          "type": "string"
+        },
+        "time": {
+          "default": "1h",
+          "description": "Available time: \"2h\", \"1h 30m\", \"90 min\", \"1:30:00\"",
+          "placeholder": "1h 30m",
+          "showWhen": {
+            "solve": [
+              "speed",
+              "size"
+            ]
+          },
+          "type": "string"
+        },
+        "overhead": {
+          "default": 5,
+          "description": "Protocol overhead in %: about 5 for wired TCP/IP, 10-30 for Wi-Fi or VPNs, 0 for raw line rate",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "convention": {
+          "default": "si",
+          "description": "How to read KB/MB/GB: powers of 1000 (networks, drives) or 1024 (Windows)",
+          "type": "string",
+          "enum": [
+            "si",
+            "binary"
+          ]
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string",
+          "description": "Transfer time, human-readable"
+        },
+        "seconds": {
+          "type": "number",
+          "description": "Transfer time in seconds"
+        },
+        "size": {
+          "type": "string",
+          "description": "Data size in SI and binary units"
+        },
+        "bytes": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "string",
+          "description": "Line speed in Mbps and MB/s"
+        },
+        "bitsPerSecond": {
+          "type": "number",
+          "description": "Line speed in bits per second"
+        },
+        "effectiveSpeed": {
+          "type": "string",
+          "description": "Speed after overhead"
+        },
+        "atOtherSpeeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "speed": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "speed",
+              "time"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Same size at common speeds, with the same overhead"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "time",
+        "seconds",
+        "size",
+        "bytes",
+        "speed",
+        "bitsPerSecond",
+        "effectiveSpeed",
+        "atOtherSpeeds",
+        "notes"
       ],
       "additionalProperties": false
     }

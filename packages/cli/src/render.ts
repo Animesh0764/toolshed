@@ -36,6 +36,7 @@ export function renderPretty(out: unknown): string {
     if (k === "summary" || k === "valid") continue;
     if (Array.isArray(v) && v.length === 0) continue;
     const title = pc.dim(`── ${LABELS[k] ?? k}`);
+    if (k === "files" && Array.isArray(v)) continue; // written to disk and listed by the caller
     if (k.endsWith("Svg") && typeof v === "string" && v.startsWith("<svg")) {
       // Markup is noise in a terminal; --json or --raw give the full SVG.
       lines.push(`${pc.dim(`${k}:`)} ${pc.dim(`<svg> ${v.length.toLocaleString("en-US")} bytes (use --json to get it)`)}`);

@@ -56,6 +56,8 @@ function Field({
   const id = useId();
   const common = { id, name: f.name, "aria-describedby": undefined as string | undefined };
 
+  if (f.meta.widget === "file") return <FileField id={id} field={f} value={value} onChange={onChange} isPrimary={isPrimary} />;
+
   if (f.kind === "boolean") {
     const on = Boolean(value);
     return (
@@ -257,5 +259,150 @@ function JsonField({ id, value, onChange }: { id: string; value: unknown; onChan
         }
       }}
     />
+  );
+}
+
+/** Base64 without a data: prefix; chunked so large files don't overflow the call stack. */
+async function readBase64(file: File): Promise<string> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+const approxBytes = (b64: string) => Math.floor((b64.replace(/=+$/, "").length * 3) / 4);
+
+export function formatSize(n: number): string {
+  if (n < 1000) return `${n} B`;
+  if (n < 1e6) return `${(n / 1e3).toFixed(n < 1e4 ? 1 : 0)} kB`;
+  return `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB`;
+}
+
+/**
+ * File picker + drop zone. Values are base64 strings (one, or a list for array fields), so the tool's
+ * run() stays pure and the same input works in the CLI and MCP. Names are display-only.
+ */
+function FileField({
+  id,
+  field: f,
+  value,
+  onChange,
+  isPrimary,
+}: {
+  id: string;
+  field: FieldInfo;
+  value: unknown;
+  onChange: (v: unknown) => void;
+  isPrimary: boolean;
+}) {
+  const multiple = f.kind === "string-array";
+  const list = multiple ? ((value as string[] | undefined) ?? []) : typeof value === "string" && value ? [value] : [];
+  const [names, setNames] = useState<{ b64: string; name: string }[]>([]);
+  const [over, setOver] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const nameOf = (b64: string, i: number) =>
+    names.find((n) => n.b64 === b64)?.name ?? (multiple ? `Example file ${i + 1}` : "Example file");
+
+  const add = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setBusy(true);
+    try {
+      const read = await Promise.all([...files].map(async (file) => ({ b64: await readBase64(file), name: file.name })));
+      setNames((prev) => [...prev, ...read]);
+      onChange(multiple ? [...list, ...read.map((r) => r.b64)] : read[0]?.b64);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const move = (i: number, d: -1 | 1) => {
+    const next = [...list];
+    const j = i + d;
+    if (j < 0 || j >= next.length) return;
+    [next[i], next[j]] = [next[j] as string, next[i] as string];
+    onChange(next);
+  };
+  const remove = (i: number) => onChange(multiple ? list.filter((_, k) => k !== i) : "");
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[12px] text-dim">
+        {label(f)}
+      </label>
+      <label
+        className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 text-center text-[13px] transition-colors duration-150 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus ${isPrimary ? "min-h-[120px]" : "min-h-[72px]"} ${over ? "border-accent bg-accent-dim" : "border-line-strong bg-input hover:border-accent"}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setOver(false);
+          void add(e.dataTransfer.files);
+        }}
+      >
+        <input
+          id={id}
+          name={f.name}
+          type="file"
+          className="sr-only"
+          accept={f.meta.accept}
+          multiple={multiple}
+          data-primary={isPrimary || undefined}
+          onChange={(e) => {
+            void add(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        <span className="text-fg">{busy ? "Reading…" : `Drop ${multiple ? "files" : "a file"} here or click to choose`}</span>
+        <span className="text-[12px] text-faint">Read on your device, never uploaded</span>
+      </label>
+      {list.length > 0 && (
+        <ol className="m-0 flex list-none flex-col gap-1 p-0">
+          {list.map((b64, i) => (
+            <li
+              // biome-ignore lint/suspicious/noArrayIndexKey: the same file may be listed twice
+              key={i}
+              data-file-item
+              className="flex items-center gap-2 rounded-md border border-line bg-elev px-2.5 py-1.5 text-[13px]"
+            >
+              {multiple && <span className="w-5 font-mono text-[12px] text-faint">{i + 1}</span>}
+              <span className="min-w-0 flex-1 truncate">{nameOf(b64, i)}</span>
+              <span className="font-mono text-[12px] text-faint">{formatSize(approxBytes(b64))}</span>
+              {multiple && (
+                <>
+                  <button
+                    type="button"
+                    className="hit relative px-1 text-dim hover:text-fg disabled:opacity-30"
+                    aria-label="Move up"
+                    disabled={i === 0}
+                    onClick={() => move(i, -1)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    className="hit relative px-1 text-dim hover:text-fg disabled:opacity-30"
+                    aria-label="Move down"
+                    disabled={i === list.length - 1}
+                    onClick={() => move(i, 1)}
+                  >
+                    ↓
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className="hit relative px-1 text-dim hover:text-err"
+                aria-label={`Remove ${nameOf(b64, i)}`}
+                onClick={() => remove(i)}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
   );
 }

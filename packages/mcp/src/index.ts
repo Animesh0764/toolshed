@@ -16,6 +16,7 @@ async function start() {
   --no-meta           don't register search_tools/describe_tool/run_tool
   --allow-network     let tools fetch URLs you give them (off by default)
   --log-level info    log tool names (never arguments) to stderr
+  --out-dir <path>    where tools that produce files (PDF tools) write them (default: a temp folder)
 
 Claude Code:  claude mcp add toolshed -- npx -y toolshed-mcp`;
 
@@ -27,6 +28,7 @@ Claude Code:  claude mcp add toolshed -- npx -y toolshed-mcp`;
       "no-meta": { type: "boolean" },
       "allow-network": { type: "boolean" },
       "log-level": { type: "string" },
+      "out-dir": { type: "string" },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean" },
     },
@@ -58,6 +60,7 @@ Claude Code:  claude mcp add toolshed -- npx -y toolshed-mcp`;
   }
   const log = values["log-level"] ? (m: string) => process.stderr.write(`[toolshed-mcp] ${m}\n`) : undefined;
   const server = await createServer({
+    ...(values["out-dir"] ? { outDir: values["out-dir"] } : {}),
     expose: split(values.expose),
     categories: categories as CategoryId[] | undefined,
     all: values.all,

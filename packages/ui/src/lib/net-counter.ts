@@ -26,6 +26,8 @@ export function startNetCounter(onChange: (count: number) => void): () => void {
       try {
         const u = new URL(e.name);
         if (u.origin === location.origin && EXCLUDED_PATHS.includes(u.pathname)) continue;
+        // The site's own hashed code (e.g. a Web Worker script, which reports as "other") carries no input.
+        if (u.origin === location.origin && /^\/_astro\/[^?#]+\.js$/.test(u.pathname) && !u.search) continue;
       } catch {
         /* count it */
       }

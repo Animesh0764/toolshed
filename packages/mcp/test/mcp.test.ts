@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { type AnyTool, createFixedContext, runTool } from "@toolshed/core";
+import { type AnyTool, createFixedContext, filesOf, producesFiles, runTool } from "@toolshed/core";
 import { meta } from "@toolshed/core/meta";
 import { tools } from "@toolshed/core/registry";
 import { describe, expect, it } from "vitest";
@@ -56,11 +57,21 @@ describe("mcp meta mode", () => {
           arguments: { id: m.id, input: ex.input as Record<string, unknown> },
         });
         expect(r.isError, `${m.id}: ${ex.name}`).toBeFalsy();
-        expect(tool.output.safeParse(r.structuredContent).success).toBe(true);
         const direct = await runTool(tool, ex.input);
         // Tools that read the clock or randomness give different output under the fixed test context; compare the rest exactly.
         const fixed = await runTool(tool, ex.input, createFixedContext());
         const deterministic = direct.ok && fixed.ok && JSON.stringify(direct.output) === JSON.stringify(fixed.output);
+        if (producesFiles(tool.output)) {
+          // Over MCP, produced files are written to disk: same names and sizes, a path instead of base64.
+          const sc = r.structuredContent as { files: { name: string; bytes: number; path: string }[] };
+          const want = direct.ok ? filesOf(direct.output) : [];
+          expect(sc.files.map((f) => f.name)).toEqual(want.map((f) => f.name));
+          for (const f of sc.files) expect(existsSync(f.path), f.path).toBe(true);
+          const rest = (o: unknown) => ({ ...(o as object), files: undefined });
+          if (deterministic) expect(rest(r.structuredContent)).toEqual(rest(direct.output));
+          continue;
+        }
+        expect(tool.output.safeParse(r.structuredContent).success).toBe(true);
         if (deterministic) expect(r.structuredContent).toEqual(direct.output);
       }
     }
