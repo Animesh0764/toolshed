@@ -42,6 +42,9 @@ export const pageTitle = (base: string) => (`${base} | ${SITE_NAME}`.length <= 6
 
 export const md = (s: string) => marked.parse(s, { async: false }) as string;
 
+/** Tools dated on or before the public launch were part of it; only later ones count as "new". */
+export const LAUNCH_DATE = "2026-12-08";
+
 export const newest = (n: number) =>
   [...meta].sort((a, b) => b.since.localeCompare(a.since) || a.name.localeCompare(b.name)).slice(0, n);
 

@@ -2,11 +2,14 @@
 import InstallSnippet from "../components/InstallSnippet.astro";
 import ToolList from "../components/ToolList.astro";
 import Base from "../layouts/Base.astro";
-import { categoriesWithTools, MOST_USED, meta, metaById, newest, SITE_NAME, toolsInCategory } from "../lib/data";
+import { categoriesWithTools, LAUNCH_DATE, MOST_USED, meta, metaById, newest, SITE_NAME, toolsInCategory } from "../lib/data";
 
 const site = Astro.site?.href ?? "/";
 const mostUsed = MOST_USED.map((id) => metaById[id]).filter((m) => !!m);
-const fresh = newest(6);
+// "This week" is relative to the build; the site rebuilds on every push. With nothing new, show the latest additions.
+const weekAgo = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+const thisWeek = meta.filter((m) => m.since >= weekAgo && m.since > LAUNCH_DATE).length;
+const fresh = newest(thisWeek ? Math.min(thisWeek, 8) : 6);
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -60,13 +63,18 @@ const jsonLd = [
     </section>
 
     <div class="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2">
+      <section aria-labelledby="new">
+        <div class="mb-3 flex items-baseline justify-between gap-3">
+          <h2 id="new" class="text-[11px] font-medium uppercase tracking-wider text-faint">
+            {thisWeek ? <>New this week <span class="font-mono normal-case tracking-normal text-accent">+{thisWeek}</span></> : "Recently added"}
+          </h2>
+          <a href="/changelog/" class="tap link text-[12px]">{thisWeek > fresh.length ? `All ${thisWeek} in the changelog →` : "Changelog →"}</a>
+        </div>
+        <ToolList tools={fresh} />
+      </section>
       <section aria-labelledby="most-used">
         <h2 id="most-used" class="mb-3 text-[11px] font-medium uppercase tracking-wider text-faint">Most used</h2>
         <ToolList tools={mostUsed} />
-      </section>
-      <section aria-labelledby="new">
-        <h2 id="new" class="mb-3 text-[11px] font-medium uppercase tracking-wider text-faint">New this week</h2>
-        <ToolList tools={fresh} />
       </section>
     </div>
 
