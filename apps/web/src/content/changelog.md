@@ -1,3 +1,17 @@
+## 2026-12-11
+
+- **New: PDF tools that never upload your files** (new "Files & PDF" category).
+  - **New:** Merge PDF. Combine PDFs in the order you choose, pages copied without re-rendering.
+  - **New:** Split PDF. By ranges, every page, or every N pages, with zero-padded file names.
+  - **New:** Rotate PDF Pages. 90, 180 or 270 degrees on all pages, a list, or odd/even pages; lossless.
+  - **New:** PDF Page Organizer. Reorder, delete, duplicate, reverse or extract pages with one page list.
+  - **New:** Add a Watermark to a PDF. CONFIDENTIAL, DRAFT or any text, centred or tiled, with size, angle, colour and opacity.
+  - **New:** Images to PDF. JPG and PNG to one PDF, at original size or fitted to A4 or Letter, embedded without re-encoding.
+  - **New:** PDF Info. Page count, page sizes in mm and points, metadata, PDF version, encryption and form fields.
+- **New:** Transfer Time Calculator. Download or upload time, the speed you need, or how much fits in a time, with Mbps vs MB/s and overhead.
+- **File input and output everywhere.** The web form takes drag-and-drop uploads, read on your device; the CLI takes file paths and writes results to disk without overwriting (`--out-dir`); MCP accepts local paths and returns the paths of written files instead of base64.
+- **For agents.** An installable agent skill at [/skill.md](/skill.md), an RFC 9727 API catalog at `/.well-known/api-catalog`, an MCP server card at `/.well-known/mcp/server-card.json`, and setup for Claude Desktop, VS Code, Windsurf and Gemini CLI on the [agents page](/agents/).
+
 ## 2026-12-10
 
 - **New tools (batch 2).**

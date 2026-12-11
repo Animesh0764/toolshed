@@ -77,6 +77,11 @@ for (const m of meta.filter((x) => x.runtime === "network")) {
 }
 // Markdown copies of tool pages are for LLMs; keep them out of search results so they never compete with the HTML page.
 blocks.push(["/tools/*.md", "  X-Robots-Tag: noindex"].join("\n"));
+// Discovery documents for agents (RFC 9727 API catalog, MCP server card): typed and readable cross-origin.
+blocks.push(
+  ["/.well-known/api-catalog", "  Content-Type: application/linkset+json", "  Access-Control-Allow-Origin: *"].join("\n"),
+);
+blocks.push(["/.well-known/mcp/*", "  Access-Control-Allow-Origin: *"].join("\n"));
 blocks.push(["/_astro/*", "  Cache-Control: public, max-age=31536000, immutable"].join("\n"));
 // The service worker must be revalidated on every load so updates roll out.
 blocks.push(["/sw.js", "  Cache-Control: no-cache"].join("\n"));

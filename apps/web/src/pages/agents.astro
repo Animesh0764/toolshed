@@ -3,8 +3,35 @@ import Base from "../layouts/Base.astro";
 import { meta, SITE_NAME } from "../lib/data";
 
 const agentTools = meta.filter((m) => m.runtime !== "browser");
+const stdio = { command: "npx", args: ["-y", "toolshed-mcp"] };
+const json = (o: unknown) => JSON.stringify(o, null, 2);
+const clients: { name: string; where?: string; config: string }[] = [
+  { name: "Claude Code", config: "claude mcp add toolshed -- npx -y toolshed-mcp" },
+  {
+    name: "Claude Desktop",
+    where: "Settings → Developer → Edit Config (claude_desktop_config.json)",
+    config: json({ mcpServers: { toolshed: stdio } }),
+  },
+  {
+    name: "Cursor",
+    where: "~/.cursor/mcp.json or .cursor/mcp.json in a project",
+    config: json({ mcpServers: { toolshed: stdio } }),
+  },
+  {
+    name: "VS Code (Copilot agent mode)",
+    where: ".vscode/mcp.json",
+    config: json({ servers: { toolshed: { type: "stdio", ...stdio } } }),
+  },
+  { name: "Windsurf", where: "~/.codeium/windsurf/mcp_config.json", config: json({ mcpServers: { toolshed: stdio } }) },
+  {
+    name: "Codex",
+    where: "~/.codex/config.toml",
+    config: `[mcp_servers.toolshed]\ncommand = "npx"\nargs = ["-y", "toolshed-mcp"]`,
+  },
+  { name: "Gemini CLI", where: "~/.gemini/settings.json", config: json({ mcpServers: { toolshed: stdio } }) },
+];
 ---
-<Base title={`MCP server & CLI for AI agents | ${SITE_NAME}`} description="Give Claude Code, Cursor, Codex or Windsurf deterministic developer tools over MCP: JWT verification, cron schedules, JSON formatting. One install command.">
+<Base title={`MCP server & CLI for AI agents | ${SITE_NAME}`} description="Give Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Codex or Gemini CLI deterministic developer tools over MCP, or as a CLI skill. One install command.">
   <div class="mx-auto max-w-[860px] px-4 pt-10">
     <h1 class="text-[26px] font-semibold tracking-tight">Use Toolshed from your AI agent</h1>
     <p class="mt-3 text-[14.5px] leading-relaxed text-dim">
@@ -13,17 +40,32 @@ const agentTools = meta.filter((m) => m.runtime !== "browser");
     </p>
 
     <h2 class="mt-10 text-[17px] font-semibold">Install</h2>
+    <p class="mt-2 text-[13.5px] text-dim">The server runs locally over stdio with <code class="font-mono text-fg">npx</code>, so Node.js 20 or newer is the only requirement. Pick your client:</p>
     <div class="mt-4 flex flex-col gap-5 text-[13px]">
-      <div class="flex flex-col gap-1.5"><span class="text-dim">Claude Code</span><pre class="code-block">claude mcp add toolshed -- npx -y toolshed-mcp</pre></div>
-      <div class="flex flex-col gap-1.5"><span class="text-dim">Cursor, Windsurf and other clients (mcp.json)</span><pre class="code-block">{`{
-  "mcpServers": {
-    "toolshed": { "command": "npx", "args": ["-y", "toolshed-mcp"] }
-  }
-}`}</pre></div>
-      <div class="flex flex-col gap-1.5"><span class="text-dim">Codex (~/.codex/config.toml)</span><pre class="code-block">{`[mcp_servers.toolshed]
-command = "npx"
-args = ["-y", "toolshed-mcp"]`}</pre></div>
+      {clients.map((c) => (
+        <div class="flex flex-col gap-1.5">
+          <span class="text-dim">{c.name}{c.where && <> · <code class="font-mono text-faint">{c.where}</code></>}</span>
+          <pre class="code-block">{c.config}</pre>
+        </div>
+      ))}
     </div>
+
+    <h2 class="mt-10 text-[17px] font-semibold">Agent skill (CLI, no MCP)</h2>
+    <div class="prose-ts mt-3">
+      <p>If your agent can run shell commands, the <a class="link" href="/skill.md">Toolshed skill</a> teaches it to use the CLI: how to find a tool, run it with <code>--json</code>, read exit codes and pass secrets safely. Install it for Claude Code (or any agent that reads <code>SKILL.md</code> files):</p>
+    </div>
+    <pre class="code-block mt-3">{`mkdir -p ~/.claude/skills/toolshed
+curl -fsSL https://toolshed.co.in/skill.md -o ~/.claude/skills/toolshed/SKILL.md`}</pre>
+
+    <h2 class="mt-10 text-[17px] font-semibold">Files (PDF tools)</h2>
+    <p class="mt-3 text-[13.5px] leading-relaxed text-dim">
+      Tools that take files accept an absolute local path (or base64 content) over MCP. Files they produce are written to disk, in a new temporary folder or the folder given with <code class="font-mono text-fg">--out-dir</code>, and the tool returns their paths instead of base64, so a 20 MB PDF never lands in your agent's context. In the CLI, pass paths and the result is written to the current directory.
+    </p>
+
+    <h2 class="mt-10 text-[17px] font-semibold">Discovery</h2>
+    <p class="mt-3 text-[13.5px] leading-relaxed text-dim">
+      Agents and crawlers can find all of this on their own: <a class="link" href="/llms.txt">/llms.txt</a> lists every tool with a Markdown page, <a class="link" href="/.well-known/api-catalog">/.well-known/api-catalog</a> is an RFC 9727 API catalog, and <a class="link" href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a> describes the MCP server (the MCP Registry's <code class="font-mono text-fg">server.json</code> plus its tools). The server is also listed in the official MCP Registry as <code class="font-mono text-fg">io.github.Animesh0764/toolshed</code>.
+    </p>
 
     <h2 class="mt-10 text-[17px] font-semibold">How it works</h2>
     <div class="prose-ts mt-3">
