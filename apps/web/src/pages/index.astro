@@ -31,8 +31,9 @@ const jsonLd = [
 >
   <div class="mx-auto max-w-[1240px] px-4">
     <section class="flex flex-col gap-5 pb-14 pt-16 md:pt-24">
-      <h1 class="max-w-[22ch] text-[34px] font-semibold leading-[1.1] tracking-tight md:text-[44px]">
-        Developer tools that run locally. Your AI agent can use them too.
+      <h1 class="max-w-[28ch] text-[32px] font-semibold leading-[1.12] tracking-tight md:text-[44px]">
+        One set of developer tools for your browser, your terminal and your AI&nbsp;agent.
+        <span class="mt-2 block text-[22px] font-medium leading-snug text-dim md:text-[28px]">All running locally, nothing uploaded.</span>
       </h1>
       <p class="max-w-[62ch] text-[15px] leading-relaxed text-dim">
         Decode and verify JWTs, explain cron schedules, format JSON and more. Nothing you paste leaves your browser,
@@ -63,14 +64,19 @@ const jsonLd = [
     </section>
 
     <div class="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-2">
-      <section aria-labelledby="new">
-        <div class="mb-3 flex items-baseline justify-between gap-3">
-          <h2 id="new" class="text-[11px] font-medium uppercase tracking-wider text-faint">
-            {thisWeek ? <>New this week <span class="font-mono normal-case tracking-normal text-accent">+{thisWeek}</span></> : "Recently added"}
+      <section aria-labelledby="new" class="-mx-1 rounded-lg border border-accent/40 bg-accent-dim px-4 pb-3 pt-3.5 sm:mx-0">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <h2 id="new" class="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-accent">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+            </span>
+            {thisWeek ? "New this week" : "Recently added"}
+            {thisWeek > 0 && <span class="rounded-full bg-accent px-1.5 py-px font-mono text-[11px] font-semibold normal-case tracking-normal text-bg">+{thisWeek}</span>}
           </h2>
           <a href="/changelog/" class="tap link text-[12px]">{thisWeek > fresh.length ? `All ${thisWeek} in the changelog →` : "Changelog →"}</a>
         </div>
-        <ToolList tools={fresh} />
+        <ToolList tools={fresh} dated />
       </section>
       <section aria-labelledby="most-used">
         <h2 id="most-used" class="mb-3 text-[11px] font-medium uppercase tracking-wider text-faint">Most used</h2>
